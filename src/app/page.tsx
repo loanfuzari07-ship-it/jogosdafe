@@ -433,16 +433,29 @@ export default function SPA() {
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
           <div className="step-transition w-full max-w-2xl py-10 space-y-8 text-center">
+             {/* Logo Section */}
+             <div className="flex justify-center mb-0">
+               <div className="relative w-16 h-16 md:w-20 md:h-20">
+                 <Image 
+                   src={logoImg}
+                   alt="Logo Divina Diversão"
+                   fill
+                   className="object-contain"
+                   priority
+                 />
+               </div>
+             </div>
+
              <h2 className="text-2xl md:text-4xl font-headline font-bold leading-tight px-2 text-foreground">
                Você gostaria de ter acesso aos 30 jogos bíblicos interativos e prontos para imprimir para viver esses momentos com seu filho em casa?
              </h2>
              <div className="grid gap-4 max-w-lg mx-auto w-full">
                <button 
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('final-processing'); }}
-                className="option-button group border-2 border-accent bg-accent/5 hover:bg-accent/10 text-sm md:text-lg ring-4 ring-accent/10"
+                className="option-button group border-2 border-accent bg-accent text-white hover:bg-accent/90 text-sm md:text-lg shadow-xl"
                >
-                 <span className="flex-1 font-bold text-accent">Sim, quero os jogos bíblicos</span>
-                 <div className="p-2 rounded-full bg-accent text-white group-hover:translate-x-1 transition-transform">
+                 <span className="flex-1 font-bold text-white">Sim, quero os jogos bíblicos</span>
+                 <div className="p-2 rounded-full bg-white text-accent group-hover:translate-x-1 transition-transform">
                    <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
                  </div>
                </button>
