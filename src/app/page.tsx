@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -18,7 +19,8 @@ import {
   Zap,
   Clock,
   Star,
-  Info
+  Info,
+  Loader2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -39,7 +41,7 @@ import {
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // Types
-type Step = 'intro' | 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'processing' | 'result' | 'final-q' | 'sales-page';
+type Step = 'intro' | 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'processing' | 'result' | 'final-q' | 'final-processing' | 'sales-page';
 
 interface QuizState {
   currentStep: Step;
@@ -58,6 +60,8 @@ export default function SPA() {
     answers: {},
   });
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isFinalProcessing, setIsFinalProcessing] = useState(false);
+  const [finalProcessingDone, setFinalProcessingDone] = useState(false);
   const [checks, setChecks] = useState([false, false, false]);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
@@ -79,6 +83,10 @@ export default function SPA() {
     if (next === 'q1') logEvent('start_quiz');
     if (next === 'result') logEvent('view_result');
     if (next === 'sales-page') logEvent('view_sales_page');
+
+    if (next === 'final-processing') {
+      startFinalProcessing();
+    }
   };
 
   const saveAnswer = (questionKey: string, value: string, nextStep: Step) => {
@@ -106,6 +114,18 @@ export default function SPA() {
         setIsProcessing(false);
       }, 600);
     }, 2400);
+  };
+
+  const startFinalProcessing = () => {
+    setIsFinalProcessing(true);
+    setFinalProcessingDone(false);
+    setTimeout(() => {
+      setFinalProcessingDone(true);
+      setTimeout(() => {
+        updateStep('sales-page');
+        setIsFinalProcessing(false);
+      }, 1000);
+    }, 3000);
   };
 
   const restart = () => {
@@ -413,33 +433,59 @@ export default function SPA() {
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
           <div className="step-transition w-full max-w-2xl py-10 space-y-8 text-center">
-             <div className="absolute top-6 right-6 z-10">
-              <button 
-                onClick={restart}
-                className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors"
-              >
-                Recomeçar
-              </button>
-            </div>
-             <h2 className="text-2xl md:text-4xl font-headline font-bold leading-tight px-2">
+             <h2 className="text-2xl md:text-4xl font-headline font-bold leading-tight px-2 text-foreground">
                Você gostaria de ter acesso aos 30 jogos bíblicos interativos e prontos para imprimir para viver esses momentos com seu filho em casa?
              </h2>
-             <div className="grid gap-4">
+             <div className="grid gap-4 max-w-lg mx-auto w-full">
                <button 
-                onClick={() => { logEvent('final_question_choice_a'); updateStep('sales-page'); }}
-                className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
+                onClick={() => { logEvent('final_question_choice_a'); updateStep('final-processing'); }}
+                className="option-button group border-2 border-accent bg-accent/5 hover:bg-accent/10 text-sm md:text-lg ring-4 ring-accent/10"
                >
-                 <span className="flex-1 font-bold">Sim, quero receber acesso aos jogos agora</span>
-                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
+                 <span className="flex-1 font-bold text-accent">Sim, quero os jogos bíblicos</span>
+                 <div className="p-2 rounded-full bg-accent text-white group-hover:translate-x-1 transition-transform">
+                   <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+                 </div>
                </button>
                <button 
-                onClick={() => { logEvent('final_question_choice_b'); updateStep('sales-page'); }}
+                onClick={() => { logEvent('final_question_choice_b'); updateStep('final-processing'); }}
                 className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
                >
-                 <span className="flex-1 font-bold">Quero ver os jogos e entender como funciona</span>
-                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
+                 <span className="flex-1 font-bold">Claro, quero ver como funciona</span>
+                 <div className="p-2 rounded-full bg-primary/10 text-primary group-hover:bg-accent group-hover:text-white transition-all">
+                   <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+                 </div>
                </button>
              </div>
+          </div>
+        )}
+
+        {/* FINAL PROCESSING SCREEN */}
+        {state.currentStep === 'final-processing' && (
+          <div className="step-transition w-full max-w-md py-12 space-y-10 text-center">
+             <div className="space-y-6">
+                <div className="flex justify-center">
+                  {finalProcessingDone ? (
+                    <div className="bg-success/10 p-4 rounded-full text-success animate-in zoom-in duration-500">
+                      <CheckCircle2 className="w-16 h-16" />
+                    </div>
+                  ) : (
+                    <div className="p-4 rounded-full bg-accent/10 text-accent animate-spin duration-[3000ms]">
+                      <Loader2 className="w-16 h-16" />
+                    </div>
+                  )}
+                </div>
+                <h2 className="text-2xl md:text-4xl font-headline font-bold text-foreground">
+                  {finalProcessingDone ? "Pronto!" : "Preparando seus jogos bíblicos..."}
+                </h2>
+                <div className="relative h-4 bg-white/50 rounded-full overflow-hidden shadow-inner">
+                  <div 
+                    className={`h-full bg-accent transition-all duration-[3000ms] ease-out rounded-full shadow-[0_0_15px_rgba(0,128,255,0.4)] ${isFinalProcessing ? 'w-full' : 'w-0'}`} 
+                  />
+                </div>
+             </div>
+             <p className="text-muted-foreground font-medium animate-pulse">
+                {finalProcessingDone ? "Redirecionando você..." : "Aguarde só um instante..."}
+             </p>
           </div>
         )}
 
