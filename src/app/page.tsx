@@ -729,14 +729,6 @@ export default function SPA() {
                       ))}
                     </ul>
                     <div className="bg-accent text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(0,128,255,0.4)] rotate-2">
-                      <div className="space-y-4">
-                        <h4 className="text-2xl md:text-3xl font-headline font-black leading-tight">
-                          "Ensina a criança no caminho em que deve andar, e até quando envelhecer não se desviará dele."
-                        </h4>
-                        <p className="text-primary font-black text-xl md:text-2xl">
-                          – Provérbios 22:6
-                        </p>
-                      </div>
                       <div className="space-y-8">
                         <div className="flex gap-6">
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
