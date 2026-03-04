@@ -17,7 +17,8 @@ import {
   ShieldCheck,
   PlusCircle,
   HelpCircle,
-  X
+  X,
+  AlertCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -227,52 +228,27 @@ export default function SPA() {
         )}
 
         {/* QUIZ SCREENS */}
-        {state.currentStep === 'q1' && (
+        {['q1', 'q2', 'q3', 'q4', 'q5'].includes(state.currentStep) && (
           <QuizQuestion 
-            title="Qual a idade do seu filho?"
-            options={["3 a 5 anos", "6 a 8 anos", "9 a 12 anos", "Mais de 12 anos"]}
-            onSelect={(val) => saveAnswer('q1', val, 'q2')}
-            stepNum={1}
-            totalSteps={5}
-            logoUrl={logoImg}
-          />
-        )}
-        {state.currentStep === 'q2' && (
-          <QuizQuestion 
-            title="Quanto tempo por dia seu filho costuma passar no celular, tablet ou TV?"
-            options={["Quase não usa", "Até 1 hora por dia", "Entre 1 e 3 horas", "Mais de 3 horas"]}
-            onSelect={(val) => saveAnswer('q2', val, 'q3')}
-            stepNum={2}
-            totalSteps={5}
-            logoUrl={logoImg}
-          />
-        )}
-        {state.currentStep === 'q3' && (
-          <QuizQuestion 
-            title="Seu filho demonstra interesse em ouvir histórias da Bíblia?"
-            options={["Sim, ele gosta bastante", "Às vezes se interessa", "Perde o interesse rápido", "Ainda não tem muito interesse"]}
-            onSelect={(val) => saveAnswer('q3', val, 'q4')}
-            stepNum={3}
-            totalSteps={5}
-            logoUrl={logoImg}
-          />
-        )}
-        {state.currentStep === 'q4' && (
-          <QuizQuestion 
-            title="Qual é o maior desafio ao ensinar a Bíblia para seu filho?"
-            options={["Ele se distrai facilmente", "Não sei como tornar o momento mais interessante", "Falta ideias de atividades", "Falta tempo para preparar algo"]}
-            onSelect={(val) => saveAnswer('q4', val, 'q5')}
-            stepNum={4}
-            totalSteps={5}
-            logoUrl={logoImg}
-          />
-        )}
-        {state.currentStep === 'q5' && (
-          <QuizQuestion 
-            title="Como você gostaria que seu filho aprendesse as histórias da Bíblia?"
-            options={["De forma divertida", "Participando mais das histórias", "Com atividades práticas", "Em momentos especiais em família"]}
-            onSelect={(val) => saveAnswer('q5', val, 'processing')}
-            stepNum={5}
+            title={
+              state.currentStep === 'q1' ? "Qual a idade do seu filho?" :
+              state.currentStep === 'q2' ? "Quanto tempo por dia seu filho costuma passar no celular, tablet ou TV?" :
+              state.currentStep === 'q3' ? "Seu filho demonstra interesse em ouvir histórias da Bíblia?" :
+              state.currentStep === 'q4' ? "Qual é o maior desafio ao ensinar a Bíblia para seu filho?" :
+              "Como você gostaria que seu filho aprendesse as histórias da Bíblia?"
+            }
+            options={
+              state.currentStep === 'q1' ? ["3 a 5 anos", "6 a 8 anos", "9 a 12 anos", "Mais de 12 anos"] :
+              state.currentStep === 'q2' ? ["Quase não usa", "Até 1 hora por dia", "Entre 1 e 3 horas", "Mais de 3 horas"] :
+              state.currentStep === 'q3' ? ["Sim, ele gosta bastante", "Às vezes se interessa", "Perde o interesse rápido", "Ainda não tem muito interesse"] :
+              state.currentStep === 'q4' ? ["Ele se distrai facilmente", "Não sei como tornar o momento mais interessante", "Falta ideias de atividades", "Falta tempo para preparar algo"] :
+              ["De forma divertida", "Participando mais das histórias", "Com atividades práticas", "Em momentos especiais em família"]
+            }
+            onSelect={(val) => {
+              const next: Record<string, Step> = { 'q1': 'q2', 'q2': 'q3', 'q3': 'q4', 'q4': 'q5', 'q5': 'processing' };
+              saveAnswer(state.currentStep, val, next[state.currentStep]);
+            }}
+            stepNum={['q1', 'q2', 'q3', 'q4', 'q5'].indexOf(state.currentStep) + 1}
             totalSteps={5}
             logoUrl={logoImg}
           />
@@ -306,55 +282,93 @@ export default function SPA() {
 
         {/* RESULT SCREEN */}
         {state.currentStep === 'result' && (
-          <div className="step-transition w-full space-y-8 py-6">
+          <div className="step-transition w-full space-y-8 py-6 max-w-3xl mx-auto">
              <div className="text-center space-y-4">
                 <div className="inline-block px-4 py-1 rounded-full bg-secondary/20 text-secondary font-bold text-xs md:text-sm tracking-widest uppercase">Seu Resultado</div>
-                <h2 className="text-3xl md:text-4xl font-headline font-bold leading-tight">O aprendizado do seu filho</h2>
-                <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto px-2">
-                  Pelas suas respostas, seu filho tende a aprender muito mais quando as histórias da Bíblia são vividas de forma interativa e divertida, e não apenas ouvindo.
-                  Quando as crianças participam das histórias, o interesse aumenta muito.
-                </p>
-                <p className="text-lg md:text-xl font-bold text-accent px-2">
-                  Por isso muitos pais estão usando jogos bíblicos interativos para transformar momentos simples em momentos especiais de fé em família.
+                <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">Seu resultado está pronto</h2>
+                <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-medium px-4">
+                  Com base nas suas respostas, encontramos uma forma simples e divertida de ajudar seu filho a se interessar mais pelas histórias da Bíblia.
                 </p>
              </div>
 
-             <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-primary/10 overflow-hidden relative">
-                <div className="grid md:grid-cols-2 gap-8 md:gap-10">
-                   <div className="space-y-4 md:space-y-6">
-                      <h3 className="text-xl md:text-2xl font-headline font-bold flex items-center gap-2">😓 Antes:</h3>
-                      <ul className="space-y-3 md:space-y-4">
-                        {["Crianças grudadas no celular", "Pai ou mãe sem ideias do que fazer", "A Bíblia parece algo 'chato' para os filhos", "Culpa por não conseguir ensinar mais sobre Deus"].map((t, i) => (
-                          <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm md:text-base">
-                            <span className="text-accent text-xl mt-1 leading-none">•</span>
-                            <span className="font-medium">{t}</span>
-                          </li>
-                        ))}
-                      </ul>
-                   </div>
-                   <div className="space-y-4 md:space-y-6">
-                      <h3 className="text-xl md:text-2xl font-headline font-bold flex items-center gap-2 text-success">✨ Depois:</h3>
-                      <ul className="space-y-3 md:space-y-4">
-                        {["Família reunida aprendendo e brincando juntos", "É só imprimir, abrir e começar", "As histórias da Bíblia viram momentos divertidos", "Alegria de ver seu filho se aproximando de Deus"].map((t, i) => (
-                          <li key={i} className="flex items-start gap-2 text-foreground text-sm md:text-base">
-                            <CheckCircle2 className="w-5 h-5 text-success mt-1 shrink-0" />
-                            <span className="font-bold">{t}</span>
-                          </li>
-                        ))}
-                      </ul>
-                   </div>
-                </div>
-             </div>
+             <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
+               <CardContent className="p-8 md:p-12 space-y-10">
+                  <div className="space-y-6 text-center md:text-left">
+                    <p className="text-xl md:text-2xl font-bold text-foreground leading-relaxed">
+                      Crianças aprendem muito mais quando participam das histórias, em vez de apenas ouvir.
+                    </p>
+                    <p className="text-lg md:text-xl text-foreground/80 font-medium leading-relaxed">
+                      Quando o aprendizado vira algo interativo e divertido, o interesse aumenta naturalmente.
+                    </p>
+                    <p className="text-lg md:text-xl font-bold text-accent">
+                      Por isso muitos pais estão usando jogos bíblicos interativos para transformar momentos simples em experiências especiais de fé em família.
+                    </p>
+                  </div>
 
-             <div className="text-center">
-                <Button 
-                  onClick={() => updateStep('final-q')}
-                  size="lg" 
-                  className="h-14 md:h-16 w-full md:w-auto px-12 text-lg md:text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
-                >
-                  Ver como começar
-                </Button>
-             </div>
+                  <div className="space-y-8">
+                    <div className="text-center">
+                      <h3 className="text-2xl md:text-3xl font-headline font-bold text-foreground">A mudança que você pode sentir</h3>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+                      {/* Antes Column */}
+                      <div className="bg-muted/30 p-8 rounded-[2rem] space-y-6 border-2 border-dashed border-muted">
+                        <h4 className="text-xl font-headline font-bold flex items-center gap-2">😓 Antes</h4>
+                        <ul className="space-y-4">
+                          {[
+                            "Crianças grudadas no celular",
+                            "Pai ou mãe sem ideias do que fazer",
+                            "A Bíblia parece algo chato para os filhos",
+                            "Sensação de culpa por não ensinar mais sobre Deus"
+                          ].map((item, i) => (
+                            <li key={i} className="flex items-start gap-3 text-muted-foreground font-medium text-sm md:text-base">
+                              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-muted-foreground/50" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Depois Column */}
+                      <div className="bg-secondary/5 p-8 rounded-[2rem] space-y-6 border-2 border-secondary/20">
+                        <h4 className="text-xl font-headline font-bold flex items-center gap-2 text-success">✨ Depois</h4>
+                        <ul className="space-y-4">
+                          {[
+                            "Família reunida aprendendo e brincando juntos",
+                            "É só imprimir, abrir e começar",
+                            "As histórias da Bíblia viram momentos divertidos",
+                            "Alegria de ver seu filho se aproximando de Deus"
+                          ].map((item, i) => (
+                            <li key={i} className="flex items-start gap-3 text-foreground font-bold text-sm md:text-base">
+                              <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-success" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-accent/5 p-6 md:p-8 rounded-[2rem] border border-accent/10 space-y-4 text-center">
+                    <p className="text-lg font-bold text-foreground/80 italic">
+                      "Esse tipo de atividade funciona porque as crianças aprendem melhor brincando."
+                    </p>
+                    <p className="text-lg font-bold text-accent">
+                      Quando elas participam da história, o aprendizado acontece de forma natural.
+                    </p>
+                  </div>
+
+                  <div className="text-center pt-4">
+                    <Button 
+                      onClick={() => updateStep('final-q')}
+                      size="lg" 
+                      className="h-16 md:h-20 w-full md:w-auto px-16 text-xl md:text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_10px_40px_rgba(0,128,255,0.3)] animate-pulse-cta"
+                    >
+                      Ver como começar
+                    </Button>
+                  </div>
+               </CardContent>
+             </Card>
           </div>
         )}
 
