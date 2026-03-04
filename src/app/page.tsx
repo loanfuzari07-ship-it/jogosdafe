@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -645,9 +644,6 @@ export default function SPA() {
                                className="object-cover"
                                sizes="(max-width: 768px) 256px, 320px"
                              />
-                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                               <p className="text-white font-bold text-lg">{img.description}</p>
-                             </div>
                           </div>
                         ))}
                       </div>
@@ -828,7 +824,7 @@ export default function SPA() {
                   <ShieldCheck className="w-14 h-14 md:w-20 md:h-20 text-success" />
                 </div>
                 <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 7 dias</h2>
-                <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 leading-relaxed">
+                <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 presidential leading-relaxed">
                   Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 7 dias. Simples e sem burocracia.
                 </p>
               </div>
