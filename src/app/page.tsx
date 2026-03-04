@@ -98,11 +98,13 @@ export default function SPA() {
     setChecks([false, false, false]);
     setTimeout(() => setChecks(prev => [true, prev[1], prev[2]]), 800);
     setTimeout(() => setChecks(prev => [prev[0], true, prev[2]]), 1600);
-    setTimeout(() => setChecks(prev => [prev[0], prev[1], true]), 2400);
     setTimeout(() => {
-      updateStep('result');
-      setIsProcessing(false);
-    }, 3000);
+      setChecks(prev => [prev[0], prev[1], true]);
+      setTimeout(() => {
+        updateStep('result');
+        setIsProcessing(false);
+      }, 600);
+    }, 2400);
   };
 
   const restart = () => {
@@ -167,7 +169,7 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Mockup - Removed frame/border/shadow */}
+                {/* Hero Image Mockup */}
                 <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] my-6">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
@@ -197,7 +199,7 @@ export default function SPA() {
                 <Button 
                   onClick={() => updateStep('q1')}
                   size="lg" 
-                  className="h-16 px-12 text-xl font-bold bg-accent hover:bg-accent/90 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95"
+                  className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95"
                 >
                   Começar <ArrowRight className="ml-2 w-6 h-6" />
                 </Button>
@@ -315,7 +317,7 @@ export default function SPA() {
                 <Button 
                   onClick={() => updateStep('final-q')}
                   size="lg" 
-                  className="h-16 px-12 text-xl font-bold bg-accent hover:bg-accent/90 rounded-full"
+                  className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
                 >
                   Ver como começar
                 </Button>
@@ -367,7 +369,7 @@ export default function SPA() {
                   <Button 
                     onClick={scrollToOffer}
                     size="lg" 
-                    className="h-16 px-12 text-xl font-bold bg-accent hover:bg-accent/90 rounded-full"
+                    className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
                   >
                     Quero acesso agora
                   </Button>
@@ -541,7 +543,7 @@ export default function SPA() {
                     <Button 
                       onClick={openCheckout}
                       size="lg" 
-                      className="h-20 w-full md:w-80 px-12 text-2xl font-bold bg-accent hover:bg-accent/90 rounded-full shadow-xl hover:shadow-2xl transition-all"
+                      className="h-20 w-full md:w-80 px-12 text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-xl hover:shadow-2xl transition-all"
                     >
                       Comprar agora
                     </Button>
@@ -595,7 +597,7 @@ export default function SPA() {
             <div className="fixed bottom-0 left-0 w-full p-4 z-50 md:hidden bg-white/80 backdrop-blur-md border-t border-primary/20">
                <Button 
                  onClick={scrollToOffer}
-                 className="w-full h-14 text-lg font-bold bg-accent hover:bg-accent/90 rounded-full shadow-lg"
+                 className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-lg"
                >
                  Quero acesso agora
                </Button>
@@ -628,7 +630,7 @@ export default function SPA() {
             </div>
             <Button 
               onClick={() => setIsCheckoutOpen(false)}
-              className="w-full h-14 text-lg font-bold bg-accent hover:bg-accent/90 rounded-full"
+              className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
             >
               Finalizar Compra
             </Button>
