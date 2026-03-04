@@ -169,13 +169,13 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* IMAGEM HERO ADICIONADA */}
-                <div className="relative w-full max-w-2xl mx-auto aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl border-4 border-white my-8">
+                {/* IMAGEM HERO INCORPORADA COMO MOCKUP */}
+                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] my-6">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
-                    className="object-cover"
+                    className="object-contain"
                     priority
                     data-ai-hint="biblical games"
                   />
