@@ -161,13 +161,13 @@ export default function SPA() {
           <div className="step-transition text-center space-y-8 pt-0 pb-10">
              <div className="space-y-4">
                 <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight">
-                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre.</span>
+                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Mockup */}
+                {/* Hero Image Mockup - Removed frame/border/shadow */}
                 <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] my-6">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
@@ -359,7 +359,7 @@ export default function SPA() {
                     <BookOpen className="w-10 h-10 text-primary" />
                   </div>
                   <h1 className="text-4xl md:text-7xl font-headline leading-tight">
-                    Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent">para sempre.</span>
+                    Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent">para sempre!</span>
                   </h1>
                   <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
                     Com 30 jogos bíblicos interativos e prontos para imprimir, você transforma o ensino da Palavra em momentos divertidos e especiais em família.
