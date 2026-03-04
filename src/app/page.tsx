@@ -18,7 +18,8 @@ import {
   PlusCircle,
   HelpCircle,
   X,
-  AlertCircle
+  AlertCircle,
+  Zap
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -147,8 +148,8 @@ export default function SPA() {
         </div>
       )}
 
-      {/* Restart Link (Quiz & Result) */}
-      {['q1', 'q2', 'q3', 'q4', 'q5', 'result', 'final-q'].includes(state.currentStep) && (
+      {/* Restart Link (Quiz & Final Q Only - Removed from Result as requested) */}
+      {['q1', 'q2', 'q3', 'q4', 'q5', 'final-q'].includes(state.currentStep) && (
         <div className="absolute top-6 right-6 z-10">
           <button 
             onClick={restart}
@@ -283,18 +284,45 @@ export default function SPA() {
         {/* RESULT SCREEN */}
         {state.currentStep === 'result' && (
           <div className="step-transition w-full space-y-8 py-6 max-w-3xl mx-auto">
-             <div className="text-center space-y-4">
+             <div className="text-center space-y-6">
+                {/* Logo Section */}
+                <div className="flex justify-center mb-0">
+                  <div className="relative w-16 h-16 md:w-20 md:h-20">
+                    <Image 
+                      src={logoImg}
+                      alt="Logo Divina Diversão"
+                      fill
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+                </div>
+
                 <h2 className="text-4xl md:text-6xl font-headline font-bold leading-tight text-foreground">
                    Seu resultado está pronto!
                 </h2>
-                <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-medium px-4">
-                  Com base nas suas respostas, encontramos uma forma simples e divertida de ajudar seu filho a se interessar mais pelas histórias da Bíblia.
-                </p>
+                <div className="space-y-4">
+                  <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-medium px-4">
+                    Com base nas suas respostas, encontramos uma forma simples e divertida de ajudar seu filho a se interessar mais pelas histórias da Bíblia.
+                  </p>
+                  
+                  {/* Compatibility Indicator */}
+                  <div className="flex justify-center py-2">
+                    <div className="bg-accent/10 border-2 border-accent/20 px-6 py-3 rounded-full flex items-center gap-3 shadow-sm group hover:scale-105 transition-transform cursor-default">
+                      <div className="bg-accent p-1.5 rounded-full">
+                        <Zap className="w-4 h-4 text-white fill-white" />
+                      </div>
+                      <span className="text-accent font-bold text-base md:text-lg">
+                        92% compatível com aprendizado interativo
+                      </span>
+                    </div>
+                  </div>
+                </div>
              </div>
 
              <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
                <CardContent className="p-8 md:p-12 space-y-10">
-                  <div className="space-y-6 text-center md:text-left">
+                  <div className="space-y-6 text-center md:text-left border-b border-primary/10 pb-10">
                     <p className="text-xl md:text-2xl font-bold text-foreground leading-relaxed">
                       Crianças aprendem muito mais quando participam das histórias, em vez de apenas ouvir.
                     </p>
@@ -384,14 +412,14 @@ export default function SPA() {
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('sales-page'); }}
                 className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
                >
-                 <span className="flex-1">Sim, quero receber acesso aos jogos agora</span>
+                 <span className="flex-1 font-bold">Sim, quero receber acesso aos jogos agora</span>
                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
                </button>
                <button 
                 onClick={() => { logEvent('final_question_choice_b'); updateStep('sales-page'); }}
                 className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
                >
-                 <span className="flex-1">Quero ver os jogos e entender como funciona</span>
+                 <span className="flex-1 font-bold">Quero ver os jogos e entender como funciona</span>
                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
                </button>
              </div>
@@ -662,41 +690,39 @@ export default function SPA() {
       </main>
 
       {/* Checkout Modal */}
-      <div className="hidden">
-        <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
-          <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
-            <div className="bg-accent p-6 text-center text-white font-headline font-bold text-2xl">
-              Quase lá!
-            </div>
-            <div className="p-8 space-y-6 text-center">
-              <div className="bg-background p-6 rounded-3xl border-2 border-primary/20 space-y-4">
-                <div className="text-2xl md:text-3xl font-headline font-bold text-accent">Checkout aqui</div>
-                <p className="text-muted-foreground font-medium">Esta é uma demonstração do processo de pagamento seguro.</p>
-                <div className="space-y-2">
-                  <div className="flex justify-between font-bold">
-                    <span>Produto</span>
-                    <span>R$ 29,90</span>
-                  </div>
-                  <div className="h-px bg-primary/20" />
-                  <div className="flex justify-between text-xs text-muted-foreground font-bold">
-                    <span>Acesso imediato</span>
-                    <span>Garantido</span>
-                  </div>
+      <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
+        <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
+          <div className="bg-accent p-6 text-center text-white font-headline font-bold text-2xl">
+            Quase lá!
+          </div>
+          <div className="p-8 space-y-6 text-center">
+            <div className="bg-background p-6 rounded-3xl border-2 border-primary/20 space-y-4">
+              <div className="text-2xl md:text-3xl font-headline font-bold text-accent">Checkout aqui</div>
+              <p className="text-muted-foreground font-medium">Esta é uma demonstração do processo de pagamento seguro.</p>
+              <div className="space-y-2">
+                <div className="flex justify-between font-bold">
+                  <span>Produto</span>
+                  <span>R$ 29,90</span>
+                </div>
+                <div className="h-px bg-primary/20" />
+                <div className="flex justify-between text-xs text-muted-foreground font-bold">
+                  <span>Acesso imediato</span>
+                  <span>Garantido</span>
                 </div>
               </div>
-              <Button 
-                onClick={() => setIsCheckoutOpen(false)}
-                className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
-              >
-                Finalizar Compra
-              </Button>
-              <DialogClose asChild>
-                <button className="text-sm font-bold text-muted-foreground hover:text-foreground">Voltar</button>
-              </DialogClose>
             </div>
-          </DialogContent>
-        </Dialog>
-      </div>
+            <Button 
+              onClick={() => setIsCheckoutOpen(false)}
+              className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
+            >
+              Finalizar Compra
+            </Button>
+            <DialogClose asChild>
+              <button className="text-sm font-bold text-muted-foreground hover:text-foreground">Voltar</button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
