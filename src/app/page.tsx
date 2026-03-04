@@ -64,9 +64,10 @@ export default function SPA() {
   const salesPageRef = useRef<HTMLDivElement>(null);
   const offerRef = useRef<HTMLDivElement>(null);
 
-  // Hydration fix
+  // Hydration fix - Always restart to intro on refresh
   useEffect(() => {
     setIsMounted(true);
+    setState({ currentStep: 'intro', answers: {} });
   }, []);
 
   const updateStep = (next: Step) => {
@@ -154,13 +155,10 @@ export default function SPA() {
       )}
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
         
         {state.currentStep === 'intro' && (
-          <div className="step-transition text-center space-y-8 py-10">
-             <div className="bg-primary/20 p-4 rounded-full w-20 h-20 mx-auto flex items-center justify-center">
-                <Smile className="w-12 h-12 text-primary" strokeWidth={2.5} />
-             </div>
+          <div className="step-transition text-center space-y-8 pt-0 pb-10">
              <div className="space-y-4">
                 <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight">
                   Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre.</span>
@@ -169,7 +167,7 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* IMAGEM HERO INCORPORADA COMO MOCKUP */}
+                {/* Hero Image Mockup */}
                 <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] my-6">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
