@@ -200,7 +200,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos especiais que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
