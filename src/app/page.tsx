@@ -19,7 +19,11 @@ import {
   Clock,
   Star,
   Info,
-  Loader2
+  Loader2,
+  Layers,
+  LayoutGrid,
+  Brain,
+  Trophy
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -543,26 +547,87 @@ export default function SPA() {
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-6">
-                    <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground">O que você recebe</h2>
-                    <p className="text-lg md:text-2xl text-foreground/80 font-bold max-w-3xl mx-auto">
-                      Você terá 30 jogos bíblicos interativos e prontos para imprimir, feitos para ajudar crianças a aprender as histórias da Bíblia de forma leve e divertida.
-                    </p>
+                    <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">
+                      São +30 jogos prontos para imprimir e jogar com toda a família
+                    </h2>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                    {[
-                      { icon: <Printer />, title: "Prontos para imprimir", desc: "Baixe e imprima em casa em segundos." },
-                      { icon: <CheckCircle2 />, title: "Fáceis de aplicar", desc: "Instruções claras para qualquer pai." },
-                      { icon: <Users />, title: "Feitos para crianças", desc: "Linguagem e visual ideal para 4 a 12 anos." },
-                      { icon: <Heart />, title: "Perfeitos em família", desc: "Crie conexão real com seus filhos." }
-                    ].map((item, i) => (
-                      <div key={i} className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-xl border border-primary/10 text-center space-y-4 hover:translate-y-[-10px] transition-transform">
-                         <div className="text-secondary w-14 h-14 md:w-16 md:h-16 mx-auto bg-secondary/10 rounded-2xl flex items-center justify-center shadow-inner">
-                           {React.cloneElement(item.icon as React.ReactElement, { className: "w-7 h-7 md:w-9 md:h-9" })}
-                         </div>
-                         <h4 className="font-black text-foreground text-xl md:text-2xl">{item.title}</h4>
-                         <p className="text-foreground/60 font-bold text-sm md:text-base">{item.desc}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4">
+                    {/* Category: Cartas e Cartelas */}
+                    <div className="bg-primary/5 p-10 rounded-[3rem] border-2 border-primary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
+                      <div className="flex items-center gap-4">
+                        <div className="bg-primary text-white p-4 rounded-2xl shadow-lg">
+                          <Layers className="w-8 h-8" />
+                        </div>
+                        <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Cartas e Cartelas</h3>
                       </div>
-                    ))}
+                      <ul className="space-y-4">
+                        {["Super Trunfo — Livros da Bíblia", "UNO da Fé", "Mico da Fé"].map((item, i) => (
+                          <li key={i} className="flex items-center gap-3 font-bold text-lg text-foreground/80">
+                            <div className="w-2 h-2 bg-primary rounded-full shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Category: Jogos de Tabuleiro */}
+                    <div className="bg-secondary/5 p-10 rounded-[3rem] border-2 border-secondary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
+                      <div className="flex items-center gap-4">
+                        <div className="bg-secondary text-white p-4 rounded-2xl shadow-lg">
+                          <LayoutGrid className="w-8 h-8" />
+                        </div>
+                        <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Tabuleiro</h3>
+                      </div>
+                      <ul className="space-y-4">
+                        {["Dominó Bíblico", "Bingo Bíblico", "Bingo de Jesus"].map((item, i) => (
+                          <li key={i} className="flex items-center gap-3 font-bold text-lg text-foreground/80">
+                            <div className="w-2 h-2 bg-secondary rounded-full shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Category: Memória e Associação */}
+                    <div className="bg-accent/5 p-10 rounded-[3rem] border-2 border-accent/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
+                      <div className="flex items-center gap-4">
+                        <div className="bg-accent text-white p-4 rounded-2xl shadow-lg">
+                          <Brain className="w-8 h-8" />
+                        </div>
+                        <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Memória e Associação</h3>
+                      </div>
+                      <ul className="space-y-4">
+                        {["Jogo da Memória Bíblica", "Encontre as Cenas", "3 Pistas"].map((item, i) => (
+                          <li key={i} className="flex items-center gap-3 font-bold text-lg text-foreground/80">
+                            <div className="w-2 h-2 bg-accent rounded-full shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Category: Quizzes e Desafios */}
+                    <div className="bg-success/5 p-10 rounded-[3rem] border-2 border-success/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
+                      <div className="flex items-center gap-4">
+                        <div className="bg-success text-white p-4 rounded-2xl shadow-lg">
+                          <Trophy className="w-8 h-8" />
+                        </div>
+                        <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Quizzes e Desafios</h3>
+                      </div>
+                      <ul className="space-y-4">
+                        {["Quiz Bíblico", "Quem Sou Eu?", "Verdade ou Mentira"].map((item, i) => (
+                          <li key={i} className="flex items-center gap-3 font-bold text-lg text-foreground/80">
+                            <div className="w-2 h-2 bg-success rounded-full shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="text-center pt-8">
+                    <p className="text-2xl md:text-4xl font-headline font-black text-accent animate-bounce">
+                      +15 jogos adicionais e muita diversão!
+                    </p>
                   </div>
                </div>
             </section>
