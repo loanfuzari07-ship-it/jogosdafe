@@ -5,12 +5,8 @@ import Image from 'next/image';
 import { 
   CheckCircle2, 
   ChevronRight, 
-  BookOpen, 
   Users, 
   Gamepad2, 
-  Smile, 
-  Star, 
-  Clock, 
   Heart, 
   ArrowRight,
   Printer,
@@ -19,7 +15,10 @@ import {
   HelpCircle,
   X,
   AlertCircle,
-  Zap
+  Zap,
+  Clock,
+  Star,
+  Info
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -148,18 +147,6 @@ export default function SPA() {
         </div>
       )}
 
-      {/* Restart Link (Quiz & Final Q Only) */}
-      {['q1', 'q2', 'q3', 'q4', 'q5', 'final-q'].includes(state.currentStep) && (
-        <div className="absolute top-6 right-6 z-10">
-          <button 
-            onClick={restart}
-            className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors"
-          >
-            Recomeçar
-          </button>
-        </div>
-      )}
-
       {/* Main Content Container */}
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
         
@@ -252,6 +239,7 @@ export default function SPA() {
             stepNum={['q1', 'q2', 'q3', 'q4', 'q5'].indexOf(state.currentStep) + 1}
             totalSteps={5}
             logoUrl={logoImg}
+            onRestart={restart}
           />
         )}
 
@@ -321,8 +309,8 @@ export default function SPA() {
              </div>
 
              <Card className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
-               <CardContent className="p-8 md:p-12 space-y-10">
-                  <div className="space-y-6 text-center md:text-left border-b border-primary/10 pb-10">
+               <CardContent className="p-8 md:p-12 space-y-12">
+                  <div className="space-y-6 text-center border-b border-primary/10 pb-10">
                     <p className="text-xl md:text-2xl font-bold text-foreground leading-relaxed">
                       Crianças aprendem muito mais quando participam das histórias, em vez de apenas ouvir.
                     </p>
@@ -334,24 +322,31 @@ export default function SPA() {
                     </p>
                   </div>
 
+                  {/* Antes e Depois Section */}
                   <div className="space-y-8">
                     <div className="text-center">
                       <h3 className="text-2xl md:text-3xl font-headline font-bold text-foreground">A mudança que você pode sentir</h3>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6 md:gap-10">
+                    <div className="grid md:grid-cols-2 gap-8 md:gap-10">
                       {/* Antes Column */}
-                      <div className="bg-muted/30 p-8 rounded-[2rem] space-y-6 border-2 border-dashed border-muted">
-                        <h4 className="text-xl font-headline font-bold flex items-center gap-2">😓 Antes</h4>
-                        <ul className="space-y-4">
+                      <div className="bg-destructive/5 p-8 rounded-[2.5rem] space-y-8 border-2 border-destructive/20 shadow-sm relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-20 h-20 bg-destructive/10 rounded-bl-full -mr-10 -mt-10" />
+                        <div className="text-center space-y-2">
+                          <div className="bg-destructive/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <AlertCircle className="w-6 h-6 text-destructive" />
+                          </div>
+                          <h4 className="text-2xl font-headline font-bold text-destructive tracking-wide uppercase">Antes</h4>
+                        </div>
+                        <ul className="space-y-5">
                           {[
                             "Crianças grudadas no celular",
                             "Pai ou mãe sem ideias do que fazer",
                             "A Bíblia parece algo chato para os filhos",
                             "Sensação de culpa por não ensinar mais sobre Deus"
                           ].map((item, i) => (
-                            <li key={i} className="flex items-start gap-3 text-muted-foreground font-medium text-sm md:text-base">
-                              <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-muted-foreground/50" />
+                            <li key={i} className="flex items-start gap-3 text-muted-foreground font-semibold text-sm md:text-base leading-snug">
+                              <X className="w-5 h-5 shrink-0 mt-0.5 text-destructive/50" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -359,17 +354,25 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column */}
-                      <div className="bg-secondary/5 p-8 rounded-[2rem] space-y-6 border-2 border-secondary/20">
-                        <h4 className="text-xl font-headline font-bold flex items-center gap-2 text-success">✨ Depois</h4>
-                        <ul className="space-y-4">
+                      <div className="bg-success/5 p-8 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-md relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-20 h-20 bg-success/10 rounded-bl-full -mr-10 -mt-10" />
+                        <div className="text-center space-y-2">
+                          <div className="bg-success/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <CheckCircle2 className="w-6 h-6 text-success" />
+                          </div>
+                          <h4 className="text-2xl font-headline font-bold text-success tracking-wide uppercase">Depois</h4>
+                        </div>
+                        <ul className="space-y-5">
                           {[
                             "Família reunida aprendendo e brincando juntos",
                             "É só imprimir, abrir e começar",
                             "As histórias da Bíblia viram momentos divertidos",
                             "Alegria de ver seu filho se aproximando de Deus"
                           ].map((item, i) => (
-                            <li key={i} className="flex items-start gap-3 text-foreground font-bold text-sm md:text-base">
-                              <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-success" />
+                            <li key={i} className="flex items-start gap-4 text-foreground font-bold text-sm md:text-base leading-snug">
+                              <div className="bg-success rounded-full p-0.5 mt-0.5">
+                                <CheckCircle2 className="w-4 h-4 text-white" />
+                              </div>
                               <span>{item}</span>
                             </li>
                           ))}
@@ -378,20 +381,26 @@ export default function SPA() {
                     </div>
                   </div>
 
-                  <div className="bg-accent/5 p-6 md:p-8 rounded-[2rem] border border-accent/10 space-y-4 text-center">
-                    <p className="text-lg font-bold text-foreground/80 italic">
-                      "Esse tipo de atividade funciona porque as crianças aprendem melhor brincando."
-                    </p>
-                    <p className="text-lg font-bold text-accent">
-                      Quando elas participam da história, o aprendizado acontece de forma natural.
-                    </p>
+                  {/* Reforço de Autoridade */}
+                  <div className="bg-accent/10 p-8 md:p-12 rounded-[2.5rem] border-2 border-accent/20 space-y-6 text-center shadow-inner">
+                    <div className="bg-accent w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 text-white shadow-lg">
+                      <Info className="w-8 h-8" />
+                    </div>
+                    <div className="space-y-4">
+                      <p className="text-xl md:text-2xl font-bold text-foreground/90 leading-tight">
+                        Esse tipo de atividade funciona porque as crianças aprendem melhor brincando.
+                      </p>
+                      <p className="text-lg md:text-xl font-black text-accent tracking-tight">
+                        Quando elas participam da história, o aprendizado acontece de forma natural.
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="text-center pt-4">
+                  <div className="text-center pt-6">
                     <Button 
                       onClick={() => updateStep('final-q')}
                       size="lg" 
-                      className="h-16 md:h-20 w-full md:w-auto px-16 text-xl md:text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_10px_40px_rgba(0,128,255,0.3)] animate-pulse-cta"
+                      className="h-16 md:h-20 w-full md:w-auto px-16 text-xl md:text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_10px_40px_rgba(0,128,255,0.4)] animate-pulse-cta"
                     >
                       Ver como começar
                     </Button>
@@ -404,6 +413,14 @@ export default function SPA() {
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
           <div className="step-transition w-full max-w-2xl py-10 space-y-8 text-center">
+             <div className="absolute top-6 right-6 z-10">
+              <button 
+                onClick={restart}
+                className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors"
+              >
+                Recomeçar
+              </button>
+            </div>
              <h2 className="text-2xl md:text-4xl font-headline font-bold leading-tight px-2">
                Você gostaria de ter acesso aos 30 jogos bíblicos interativos e prontos para imprimir para viver esses momentos com seu filho em casa?
              </h2>
@@ -734,14 +751,16 @@ function QuizQuestion({
   onSelect, 
   stepNum, 
   totalSteps,
-  logoUrl 
+  logoUrl,
+  onRestart
 }: { 
   title: string, 
   options: string[], 
   onSelect: (val: string) => void,
   stepNum: number,
   totalSteps: number,
-  logoUrl: string
+  logoUrl: string,
+  onRestart: () => void
 }) {
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -752,6 +771,16 @@ function QuizQuestion({
 
   return (
     <div className="step-transition w-full max-w-xl space-y-6 md:space-y-8 py-4 md:py-6">
+      {/* Restart Link (Quiz Only) */}
+      <div className="absolute top-6 right-6 z-10">
+        <button 
+          onClick={onRestart}
+          className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors"
+        >
+          Recomeçar
+        </button>
+      </div>
+
       {/* Logo inside Quiz */}
       <div className="flex justify-center mb-2">
         <div className="relative w-12 h-12 md:w-14 md:h-14">
