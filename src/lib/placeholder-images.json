@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-games",
+      "description": "Children playing with printed biblical games",
+      "imageUrl": "https://picsum.photos/seed/kids-biblical/800/600",
+      "imageHint": "children playing"
+    },
+    {
+      "id": "social-1",
+      "description": "Happy parent and child",
+      "imageUrl": "https://picsum.photos/seed/happy-parent/200/200",
+      "imageHint": "parent child"
+    }
+  ]
 }
