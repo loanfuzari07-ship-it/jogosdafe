@@ -289,9 +289,9 @@ export default function SPA() {
              </div>
              <div className="space-y-6 text-left">
                {[
-                 "Identificando a melhor forma de envolver seu filho com a Palavra",
+                 "Entendendo como seu filho aprende melhor",
                  "Selecionando atividades ideais para a idade dele",
-                 "Preparando uma recomendação especial para você"
+                 "Preparando uma forma divertida de aprender a Bíblia"
                ].map((text, i) => (
                  <div key={i} className="flex items-center gap-4 animate-fade-in" style={{ animationDelay: `${i * 800}ms`, opacity: checks[i] ? 1 : 0.3 }}>
                    <div className={`p-1 rounded-full ${checks[i] ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>
