@@ -16,7 +16,7 @@
     --secondary-foreground: 0 0% 15%;
     --muted: 48 10% 85%;
     --muted-foreground: 0 0% 45%;
-    --accent: 15 80% 45%; /* #CF4517 Red-Orange */
+    --accent: 210 100% 50%; /* #0080FF Divine Blue */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -24,7 +24,7 @@
     --success-foreground: 0 0% 100%;
     --border: 45 20% 85%;
     --input: 45 20% 85%;
-    --ring: 45 91% 60%;
+    --ring: 210 100% 50%;
     --radius: 1rem;
   }
 }
