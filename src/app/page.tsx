@@ -284,8 +284,9 @@ export default function SPA() {
         {state.currentStep === 'result' && (
           <div className="step-transition w-full space-y-8 py-6 max-w-3xl mx-auto">
              <div className="text-center space-y-4">
-                <div className="inline-block px-4 py-1 rounded-full bg-secondary/20 text-secondary font-bold text-xs md:text-sm tracking-widest uppercase">Seu Resultado</div>
-                <h2 className="text-4xl md:text-5xl font-headline font-bold leading-tight">Seu resultado está pronto</h2>
+                <h2 className="text-4xl md:text-6xl font-headline font-bold leading-tight text-foreground">
+                   Seu resultado está pronto!
+                </h2>
                 <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-medium px-4">
                   Com base nas suas respostas, encontramos uma forma simples e divertida de ajudar seu filho a se interessar mais pelas histórias da Bíblia.
                 </p>
@@ -661,39 +662,41 @@ export default function SPA() {
       </main>
 
       {/* Checkout Modal */}
-      <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
-        <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
-          <div className="bg-accent p-6 text-center text-white font-headline font-bold text-2xl">
-            Quase lá!
-          </div>
-          <div className="p-8 space-y-6 text-center">
-            <div className="bg-background p-6 rounded-3xl border-2 border-primary/20 space-y-4">
-              <div className="text-2xl md:text-3xl font-headline font-bold text-accent">Checkout aqui</div>
-              <p className="text-muted-foreground font-medium">Esta é uma demonstração do processo de pagamento seguro.</p>
-              <div className="space-y-2">
-                <div className="flex justify-between font-bold">
-                  <span>Produto</span>
-                  <span>R$ 29,90</span>
-                </div>
-                <div className="h-px bg-primary/20" />
-                <div className="flex justify-between text-xs text-muted-foreground font-bold">
-                  <span>Acesso imediato</span>
-                  <span>Garantido</span>
+      <div className="hidden">
+        <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
+          <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
+            <div className="bg-accent p-6 text-center text-white font-headline font-bold text-2xl">
+              Quase lá!
+            </div>
+            <div className="p-8 space-y-6 text-center">
+              <div className="bg-background p-6 rounded-3xl border-2 border-primary/20 space-y-4">
+                <div className="text-2xl md:text-3xl font-headline font-bold text-accent">Checkout aqui</div>
+                <p className="text-muted-foreground font-medium">Esta é uma demonstração do processo de pagamento seguro.</p>
+                <div className="space-y-2">
+                  <div className="flex justify-between font-bold">
+                    <span>Produto</span>
+                    <span>R$ 29,90</span>
+                  </div>
+                  <div className="h-px bg-primary/20" />
+                  <div className="flex justify-between text-xs text-muted-foreground font-bold">
+                    <span>Acesso imediato</span>
+                    <span>Garantido</span>
+                  </div>
                 </div>
               </div>
+              <Button 
+                onClick={() => setIsCheckoutOpen(false)}
+                className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
+              >
+                Finalizar Compra
+              </Button>
+              <DialogClose asChild>
+                <button className="text-sm font-bold text-muted-foreground hover:text-foreground">Voltar</button>
+              </DialogClose>
             </div>
-            <Button 
-              onClick={() => setIsCheckoutOpen(false)}
-              className="w-full h-14 text-lg font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
-            >
-              Finalizar Compra
-            </Button>
-            <DialogClose asChild>
-              <button className="text-sm font-bold text-muted-foreground hover:text-foreground">Voltar</button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
+          </DialogContent>
+        </Dialog>
+      </div>
     </div>
   );
 }
