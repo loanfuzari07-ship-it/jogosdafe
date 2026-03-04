@@ -148,7 +148,7 @@ export default function SPA() {
         </div>
       )}
 
-      {/* Restart Link (Quiz & Final Q Only - Removed from Result as requested) */}
+      {/* Restart Link (Quiz & Final Q Only) */}
       {['q1', 'q2', 'q3', 'q4', 'q5', 'final-q'].includes(state.currentStep) && (
         <div className="absolute top-6 right-6 z-10">
           <button 
@@ -298,12 +298,12 @@ export default function SPA() {
                   </div>
                 </div>
 
-                <h2 className="text-4xl md:text-6xl font-headline font-bold leading-tight text-foreground">
-                   Seu resultado está pronto!
+                <h2 className="text-3xl md:text-5xl font-headline font-bold leading-tight text-foreground px-4">
+                   Encontramos uma forma simples de envolver seu filho com a Bíblia!
                 </h2>
                 <div className="space-y-4">
                   <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-medium px-4">
-                    Com base nas suas respostas, encontramos uma forma simples e divertida de ajudar seu filho a se interessar mais pelas histórias da Bíblia.
+                    Com base nas suas respostas, atividades interativas podem tornar o aprendizado das histórias da Bíblia muito mais divertido e interessante para ele.
                   </p>
                   
                   {/* Compatibility Indicator */}
