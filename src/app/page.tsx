@@ -23,7 +23,9 @@ import {
   Layers,
   LayoutGrid,
   Brain,
-  Trophy
+  Trophy,
+  Mail,
+  Sparkles
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -361,7 +363,7 @@ export default function SPA() {
 
                     <div className="grid md:grid-cols-2 gap-8 md:gap-12">
                       {/* Antes Column */}
-                      <div className="bg-destructive/5 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-destructive/20 shadow-sm relative overflow-hidden">
+                      <div className="bg-destructive/5 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-destructive/20 shadow-sm relative overflow-hidden text-center">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-destructive/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-destructive/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
@@ -369,7 +371,7 @@ export default function SPA() {
                           </div>
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-destructive tracking-wide uppercase">Antes</h4>
                         </div>
-                        <ul className="space-y-6">
+                        <ul className="space-y-6 text-left inline-block">
                           {[
                             "Crianças grudadas no celular",
                             "Pai ou mãe sem ideias do que fazer",
@@ -385,7 +387,7 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column */}
-                      <div className="bg-success/5 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-lg relative overflow-hidden">
+                      <div className="bg-success/5 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-lg relative overflow-hidden text-center">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-success/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-success/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
@@ -393,7 +395,7 @@ export default function SPA() {
                           </div>
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-success tracking-wide uppercase">Depois</h4>
                         </div>
-                        <ul className="space-y-6">
+                        <ul className="space-y-6 text-left inline-block">
                           {[
                             "Família reunida aprendendo e brincando juntos",
                             "É só imprimir, abrir e começar",
@@ -652,27 +654,55 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* EXAMPLES SECTION - BACKGROUND COLOR */}
+            {/* HOW IT WORKS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Exemplos dos jogos</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {[
-                      { title: "Caça Palavras Bíblico", desc: "Estimule a leitura e reconhecimento de nomes bíblicos." },
-                      { title: "Quiz Bíblico Infantil", desc: "Perguntas rápidas e divertidas para testar o conhecimento." },
-                      { title: "Jogo da Memória Bíblico", desc: "Personagens e eventos marcantes para memorizar brincando." },
-                      { title: "Desafio dos Personagens", desc: "Adivinhas sobre os grandes nomes da Bíblia." },
-                      { title: "Complete a História", desc: "Exercício criativo para fixar os ensinamentos." },
-                      { title: "Labirinto da Fé", desc: "Ajude os personagens a chegarem em seus destinos bíblicos." }
-                    ].map((game, i) => (
-                      <Card key={i} className="border-none bg-white rounded-[2.5rem] hover:shadow-2xl transition-all cursor-default overflow-hidden group">
-                        <CardContent className="p-8 md:p-12 space-y-4">
-                          <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center text-primary font-black text-xl group-hover:bg-primary group-hover:text-white transition-colors">{i+1}</div>
-                          <h4 className="text-2xl md:text-3xl font-headline font-black">{game.title}</h4>
-                          <p className="text-foreground/70 text-base md:text-lg font-bold leading-relaxed">{game.desc}</p>
-                        </CardContent>
-                      </Card>
-                    ))}
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">E é tudo muito simples...</h2>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {/* Step 1 */}
+                    <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
+                      <CardContent className="p-10 md:p-12 space-y-6 text-center">
+                        <div className="w-20 h-20 bg-accent/10 rounded-[2rem] flex items-center justify-center text-accent mx-auto group-hover:bg-accent group-hover:text-white transition-all shadow-inner">
+                          <Mail className="w-10 h-10" />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">1. Receba Agora</h4>
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                            Receba todo o material no seu E-mail e <span className="text-success font-black">WhatsApp</span>
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Step 2 */}
+                    <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
+                      <CardContent className="p-10 md:p-12 space-y-6 text-center">
+                        <div className="w-20 h-20 bg-secondary/20 rounded-[2rem] flex items-center justify-center text-secondary mx-auto group-hover:bg-secondary group-hover:text-white transition-all shadow-inner">
+                          <Printer className="w-10 h-10" />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">2. Imprima Fácil</h4>
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                            Enviamos junto um guia simples de como imprimir e guardar pra não ter erros.
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Step 3 */}
+                    <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
+                      <CardContent className="p-10 md:p-12 space-y-6 text-center">
+                        <div className="w-20 h-20 bg-primary/20 rounded-[2rem] flex items-center justify-center text-primary mx-auto group-hover:bg-primary group-hover:text-white transition-all shadow-inner">
+                          <Sparkles className="w-10 h-10" />
+                        </div>
+                        <div className="space-y-4">
+                          <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">3. Divirtam-se</h4>
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                            Crie momentos inesquecíveis em família com muitas diversão e fé!
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                   <div className="bg-accent/10 p-8 rounded-[2.5rem] text-center border-2 border-accent/20">
                     <p className="font-black text-accent italic text-xl md:text-3xl leading-snug">
