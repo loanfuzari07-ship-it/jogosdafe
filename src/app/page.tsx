@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -158,14 +157,14 @@ export default function SPA() {
       )}
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
         
         {state.currentStep === 'intro' && (
-          <div className="step-transition text-center space-y-6 pt-2 pb-10">
+          <div className="step-transition text-center space-y-4 pt-2 pb-10">
              <div className="space-y-4">
                 {/* Logo Section */}
-                <div className="flex justify-center mb-2">
-                  <div className="relative w-20 h-20 overflow-hidden rounded-full">
+                <div className="flex justify-center mb-0">
+                  <div className="relative w-24 h-24 overflow-hidden rounded-full">
                     <Image 
                       src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
                       alt="Logo Divina Diversão"
@@ -176,7 +175,7 @@ export default function SPA() {
                   </div>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight px-4">
+                <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight px-4 mt-0">
                   Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -184,7 +183,7 @@ export default function SPA() {
                 </p>
 
                 {/* Hero Image Mockup (Clean) */}
-                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] mt-4">
+                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] mt-2">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
@@ -230,7 +229,6 @@ export default function SPA() {
             onSelect={(val) => saveAnswer('q1', val, 'q2')}
           />
         )}
-        {/* ... (rest of the quiz steps remain same, but I'll ensure full content) */}
         {state.currentStep === 'q2' && (
           <QuizQuestion 
             title="Quanto tempo por dia seu filho costuma passar no celular, tablet ou TV?"
