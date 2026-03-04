@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -157,20 +158,33 @@ export default function SPA() {
       )}
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center">
         
         {state.currentStep === 'intro' && (
-          <div className="step-transition text-center space-y-8 pt-0 pb-10">
+          <div className="step-transition text-center space-y-6 pt-2 pb-10">
              <div className="space-y-4">
-                <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight">
+                {/* Logo Section */}
+                <div className="flex justify-center mb-2">
+                  <div className="relative w-20 h-20 overflow-hidden rounded-full">
+                    <Image 
+                      src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
+                      alt="Logo Divina Diversão"
+                      fill
+                      className="object-cover"
+                      data-ai-hint="logo bible"
+                    />
+                  </div>
+                </div>
+
+                <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight px-4">
                   Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Mockup */}
-                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] my-6">
+                {/* Hero Image Mockup (Clean) */}
+                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] mt-4">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
@@ -216,6 +230,7 @@ export default function SPA() {
             onSelect={(val) => saveAnswer('q1', val, 'q2')}
           />
         )}
+        {/* ... (rest of the quiz steps remain same, but I'll ensure full content) */}
         {state.currentStep === 'q2' && (
           <QuizQuestion 
             title="Quanto tempo por dia seu filho costuma passar no celular, tablet ou TV?"
@@ -336,14 +351,14 @@ export default function SPA() {
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('sales-page'); }}
                 className="option-button group border-2 border-primary/20 hover:border-primary"
                >
-                 <span>Sim, quero receber acesso aos jogos agora</span>
+                 <span className="flex-1">Sim, quero receber acesso aos jogos agora</span>
                  <ChevronRight className="w-6 h-6 text-primary group-hover:translate-x-1 transition-transform" />
                </button>
                <button 
                 onClick={() => { logEvent('final_question_choice_b'); updateStep('sales-page'); }}
                 className="option-button group border-2 border-primary/20 hover:border-primary"
                >
-                 <span>Quero ver os jogos e entender como funciona</span>
+                 <span className="flex-1">Quero ver os jogos e entender como funciona</span>
                  <ChevronRight className="w-6 h-6 text-primary group-hover:translate-x-1 transition-transform" />
                </button>
              </div>
@@ -352,13 +367,20 @@ export default function SPA() {
 
         {/* SALES PAGE */}
         {state.currentStep === 'sales-page' && (
-          <div className="step-transition w-screen" ref={salesPageRef}>
+          <div className="step-transition w-full" ref={salesPageRef}>
             
             {/* HERO SECTION */}
             <section className="bg-white py-16 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8">
-                  <div className="bg-primary/20 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
-                    <BookOpen className="w-10 h-10 text-primary" />
+                  <div className="flex justify-center mb-4">
+                    <div className="relative w-16 h-16 overflow-hidden rounded-full">
+                      <Image 
+                        src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
+                        alt="Logo Divina Diversão"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                   <h1 className="text-4xl md:text-7xl font-headline leading-tight">
                     Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent">para sempre!</span>
@@ -665,7 +687,7 @@ function QuizQuestion({ title, options, onSelect }: { title: string, options: st
             onClick={() => handleSelect(opt)}
             className={`option-button ${selected === opt ? 'selected' : ''}`}
           >
-            <span>{opt}</span>
+            <span className="flex-1">{opt}</span>
             <ChevronRight className={`w-6 h-6 text-primary transition-opacity ${selected === opt ? 'opacity-100' : 'opacity-30'}`} />
           </button>
         ))}

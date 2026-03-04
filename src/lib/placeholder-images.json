@@ -17,6 +17,12 @@
       "description": "Imagem principal dos jogos bíblicos",
       "imageUrl": "https://i.imgur.com/5O1BtKA.png",
       "imageHint": "biblical games"
+    },
+    {
+      "id": "logo-imgur",
+      "description": "Logo do projeto Divina Diversão",
+      "imageUrl": "https://picsum.photos/seed/bible-logo/200/200",
+      "imageHint": "bible logo"
     }
   ]
 }
