@@ -157,14 +157,14 @@ export default function SPA() {
       )}
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center">
         
         {state.currentStep === 'intro' && (
-          <div className="step-transition text-center space-y-4 pt-2 pb-10">
-             <div className="space-y-4">
+          <div className="step-transition text-center space-y-2 md:space-y-4 pt-0 pb-10 w-full">
+             <div className="space-y-2 md:space-y-4">
                 {/* Logo Section */}
                 <div className="flex justify-center mb-0">
-                  <div className="relative w-20 h-20">
+                  <div className="relative w-16 h-16 md:w-20 md:h-20">
                     <Image 
                       src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
                       alt="Logo Divina Diversão"
@@ -175,48 +175,51 @@ export default function SPA() {
                   </div>
                 </div>
 
-                <h1 className="text-4xl md:text-6xl font-headline text-foreground leading-tight px-4 mt-0">
+                <h1 className="text-3xl md:text-6xl font-headline font-bold text-foreground leading-tight px-2 mt-0">
                   Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">para sempre!</span>
                 </h1>
-                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                <p className="text-lg md:text-xl text-foreground/80 font-medium max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
                 {/* Hero Image Mockup (Clean) */}
-                <div className="relative w-full max-w-3xl mx-auto aspect-[16/9] mt-2">
+                <div className="relative w-full aspect-[16/9] mt-1 md:mt-2">
                   <Image 
                     src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
                     priority
+                    sizes="(max-width: 768px) 100vw, 896px"
                     data-ai-hint="biblical games"
                   />
                 </div>
              </div>
-             <div className="bg-white p-6 rounded-3xl shadow-xl border border-primary/10 max-w-md mx-auto space-y-4">
+             
+             <div className="bg-white p-5 md:p-6 rounded-3xl shadow-xl border border-primary/10 max-w-md mx-auto space-y-3 md:space-y-4">
                 <div className="flex items-center gap-3 text-left">
                   <div className="bg-secondary/20 p-1.5 rounded-lg"><Users className="w-5 h-5 text-secondary" /></div>
-                  <span className="font-semibold text-foreground">Ideal para crianças de 4 a 10 anos</span>
+                  <span className="font-semibold text-foreground text-sm md:text-base">Ideal para crianças de 4 a 10 anos</span>
                 </div>
                 <div className="flex items-center gap-3 text-left">
                    <div className="bg-secondary/20 p-1.5 rounded-lg"><Gamepad2 className="w-5 h-5 text-secondary" /></div>
-                   <span className="font-semibold text-foreground">Atividades simples e envolventes</span>
+                   <span className="font-semibold text-foreground text-sm md:text-base">Atividades simples e envolventes</span>
                 </div>
                 <div className="flex items-center gap-3 text-left">
                    <div className="bg-secondary/20 p-1.5 rounded-lg"><Heart className="w-5 h-5 text-secondary" /></div>
-                   <span className="font-semibold text-foreground">Perfeito para momentos especiais em família</span>
+                   <span className="font-semibold text-foreground text-sm md:text-base">Perfeito para momentos especiais em família</span>
                 </div>
              </div>
-             <div className="space-y-3">
+
+             <div className="space-y-3 pt-2">
                 <Button 
                   onClick={() => updateStep('q1')}
                   size="lg" 
-                  className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95"
+                  className="h-14 md:h-16 w-full md:w-auto px-12 text-lg md:text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95"
                 >
-                  Começar <ArrowRight className="ml-2 w-6 h-6" />
+                  Começar <ArrowRight className="ml-2 w-5 h-5 md:w-6 md:h-6" />
                 </Button>
-                <p className="text-sm text-muted-foreground">Leva menos de 1 minuto</p>
+                <p className="text-xs md:text-sm text-muted-foreground font-medium">Leva menos de 1 minuto</p>
              </div>
           </div>
         )}
@@ -262,7 +265,7 @@ export default function SPA() {
         {state.currentStep === 'processing' && (
           <div className="step-transition w-full max-w-md py-10 space-y-10 text-center">
              <div className="space-y-4">
-               <h2 className="text-3xl font-headline text-foreground">Analisando suas respostas...</h2>
+               <h2 className="text-2xl md:text-3xl font-headline font-bold text-foreground">Analisando suas respostas...</h2>
                <div className="relative h-4 bg-white/50 rounded-full overflow-hidden">
                  <div className="h-full bg-primary animate-[progress_3s_ease-out_forwards]" style={{ width: '100%' }} />
                </div>
@@ -277,7 +280,7 @@ export default function SPA() {
                    <div className={`p-1 rounded-full ${checks[i] ? 'bg-success/20 text-success' : 'bg-muted text-muted-foreground'}`}>
                       <CheckCircle2 className="w-6 h-6" />
                    </div>
-                   <p className="font-semibold text-foreground">{text}</p>
+                   <p className="font-semibold text-foreground text-sm md:text-base">{text}</p>
                  </div>
                ))}
              </div>
@@ -286,37 +289,37 @@ export default function SPA() {
 
         {/* RESULT SCREEN */}
         {state.currentStep === 'result' && (
-          <div className="step-transition w-full space-y-10 py-6">
+          <div className="step-transition w-full space-y-8 py-6">
              <div className="text-center space-y-4">
-                <div className="inline-block px-4 py-1 rounded-full bg-secondary/20 text-secondary font-bold text-sm tracking-widest uppercase">Seu Resultado</div>
-                <h2 className="text-3xl md:text-4xl font-headline">O aprendizado do seu filho</h2>
-                <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                <div className="inline-block px-4 py-1 rounded-full bg-secondary/20 text-secondary font-bold text-xs md:text-sm tracking-widest uppercase">Seu Resultado</div>
+                <h2 className="text-3xl md:text-4xl font-headline font-bold leading-tight">O aprendizado do seu filho</h2>
+                <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto px-2">
                   Pelas suas respostas, seu filho tende a aprender muito mais quando as histórias da Bíblia são vividas de forma interativa e divertida, e não apenas ouvindo.
                   Quando as crianças participam das histórias, o interesse aumenta muito.
                 </p>
-                <p className="text-lg font-bold text-primary">
+                <p className="text-lg md:text-xl font-bold text-primary px-2">
                   Por isso muitos pais estão usando jogos bíblicos interativos para transformar momentos simples em momentos especiais de fé em família.
                 </p>
              </div>
 
-             <div className="bg-white rounded-3xl p-8 shadow-xl border border-primary/10 overflow-hidden relative">
-                <div className="grid md:grid-cols-2 gap-10">
-                   <div className="space-y-6">
-                      <h3 className="text-2xl font-headline flex items-center gap-2">😓 Antes:</h3>
-                      <ul className="space-y-4">
+             <div className="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-primary/10 overflow-hidden relative">
+                <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+                   <div className="space-y-4 md:space-y-6">
+                      <h3 className="text-xl md:text-2xl font-headline font-bold flex items-center gap-2">😓 Antes:</h3>
+                      <ul className="space-y-3 md:space-y-4">
                         {["Crianças grudadas no celular", "Pai ou mãe sem ideias do que fazer", "A Bíblia parece algo 'chato' para os filhos", "Culpa por não conseguir ensinar mais sobre Deus"].map((t, i) => (
-                          <li key={i} className="flex items-start gap-2 text-muted-foreground">
+                          <li key={i} className="flex items-start gap-2 text-muted-foreground text-sm md:text-base">
                             <span className="text-accent text-xl mt-1 leading-none">•</span>
                             <span className="font-medium">{t}</span>
                           </li>
                         ))}
                       </ul>
                    </div>
-                   <div className="space-y-6">
-                      <h3 className="text-2xl font-headline flex items-center gap-2 text-success">✨ Depois:</h3>
-                      <ul className="space-y-4">
+                   <div className="space-y-4 md:space-y-6">
+                      <h3 className="text-xl md:text-2xl font-headline font-bold flex items-center gap-2 text-success">✨ Depois:</h3>
+                      <ul className="space-y-3 md:space-y-4">
                         {["Família reunida aprendendo e brincando juntos", "É só imprimir, abrir e começar", "As histórias da Bíblia viram momentos divertidos", "Alegria de ver seu filho se aproximando de Deus"].map((t, i) => (
-                          <li key={i} className="flex items-start gap-2 text-foreground">
+                          <li key={i} className="flex items-start gap-2 text-foreground text-sm md:text-base">
                             <CheckCircle2 className="w-5 h-5 text-success mt-1 shrink-0" />
                             <span className="font-bold">{t}</span>
                           </li>
@@ -330,7 +333,7 @@ export default function SPA() {
                 <Button 
                   onClick={() => updateStep('final-q')}
                   size="lg" 
-                  className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
+                  className="h-14 md:h-16 w-full md:w-auto px-12 text-lg md:text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
                 >
                   Ver como começar
                 </Button>
@@ -341,23 +344,23 @@ export default function SPA() {
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
           <div className="step-transition w-full max-w-2xl py-10 space-y-8 text-center">
-             <h2 className="text-3xl md:text-4xl font-headline leading-tight">
+             <h2 className="text-2xl md:text-4xl font-headline font-bold leading-tight px-2">
                Você gostaria de ter acesso aos 30 jogos bíblicos interativos e prontos para imprimir para viver esses momentos com seu filho em casa?
              </h2>
              <div className="grid gap-4">
                <button 
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('sales-page'); }}
-                className="option-button group border-2 border-primary/20 hover:border-primary"
+                className="option-button group border-2 border-primary/20 hover:border-primary text-sm md:text-lg"
                >
                  <span className="flex-1">Sim, quero receber acesso aos jogos agora</span>
-                 <ChevronRight className="w-6 h-6 text-primary group-hover:translate-x-1 transition-transform" />
+                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:translate-x-1 transition-transform" />
                </button>
                <button 
                 onClick={() => { logEvent('final_question_choice_b'); updateStep('sales-page'); }}
-                className="option-button group border-2 border-primary/20 hover:border-primary"
+                className="option-button group border-2 border-primary/20 hover:border-primary text-sm md:text-lg"
                >
                  <span className="flex-1">Quero ver os jogos e entender como funciona</span>
-                 <ChevronRight className="w-6 h-6 text-primary group-hover:translate-x-1 transition-transform" />
+                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:translate-x-1 transition-transform" />
                </button>
              </div>
           </div>
@@ -368,9 +371,9 @@ export default function SPA() {
           <div className="step-transition w-full" ref={salesPageRef}>
             
             {/* HERO SECTION */}
-            <section className="bg-white py-16 px-4">
-               <div className="max-w-5xl mx-auto text-center space-y-8">
-                  <div className="flex justify-center mb-4">
+            <section className="bg-white py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto text-center space-y-6 md:space-y-8">
+                  <div className="flex justify-center mb-2">
                     <div className="relative w-14 h-14">
                       <Image 
                         src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
@@ -380,16 +383,16 @@ export default function SPA() {
                       />
                     </div>
                   </div>
-                  <h1 className="text-4xl md:text-7xl font-headline leading-tight">
+                  <h1 className="text-3xl md:text-7xl font-headline font-bold leading-tight">
                     Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent">para sempre!</span>
                   </h1>
-                  <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
+                  <p className="text-lg md:text-2xl text-foreground/80 font-medium max-w-3xl mx-auto">
                     Com 30 jogos bíblicos interativos e prontos para imprimir, você transforma o ensino da Palavra em momentos divertidos e especiais em família.
                   </p>
                   <Button 
                     onClick={scrollToOffer}
                     size="lg" 
-                    className="h-16 px-12 text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
+                    className="h-14 md:h-16 w-full md:w-auto px-12 text-lg md:text-xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full"
                   >
                     Quero acesso agora
                   </Button>
@@ -397,26 +400,26 @@ export default function SPA() {
             </section>
 
             {/* WHAT YOU GET */}
-            <section className="bg-background py-16 px-4">
-               <div className="max-w-5xl mx-auto space-y-12">
+            <section className="bg-background py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto space-y-10 md:space-y-12">
                   <div className="text-center space-y-4">
-                    <h2 className="text-3xl md:text-5xl font-headline">O que você recebe</h2>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <h2 className="text-2xl md:text-5xl font-headline font-bold">O que você recebe</h2>
+                    <p className="text-base md:text-lg text-foreground/80 font-medium max-w-2xl mx-auto">
                       Você terá 30 jogos bíblicos interativos e prontos para imprimir, feitos para ajudar crianças a aprender as histórias da Bíblia de forma leve e divertida.
                     </p>
                   </div>
-                  <div className="grid md:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                     {[
                       { icon: <Printer />, title: "Prontos para imprimir" },
                       { icon: <CheckCircle2 />, title: "Fáceis de aplicar" },
                       { icon: <Users />, title: "Feitos para crianças" },
                       { icon: <Heart />, title: "Perfeitos em família" }
                     ].map((item, i) => (
-                      <div key={i} className="bg-white p-6 rounded-3xl shadow-sm border border-primary/10 text-center space-y-3">
-                         <div className="text-secondary w-12 h-12 mx-auto bg-secondary/10 rounded-full flex items-center justify-center">
-                           {React.cloneElement(item.icon as React.ReactElement, { className: "w-6 h-6" })}
+                      <div key={i} className="bg-white p-5 md:p-6 rounded-3xl shadow-sm border border-primary/10 text-center space-y-2 md:space-y-3">
+                         <div className="text-secondary w-10 h-10 md:w-12 md:h-12 mx-auto bg-secondary/10 rounded-full flex items-center justify-center">
+                           {React.cloneElement(item.icon as React.ReactElement, { className: "w-5 h-5 md:w-6 md:h-6" })}
                          </div>
-                         <h4 className="font-bold text-foreground">{item.title}</h4>
+                         <h4 className="font-bold text-foreground text-sm md:text-base">{item.title}</h4>
                       </div>
                     ))}
                   </div>
@@ -424,10 +427,10 @@ export default function SPA() {
             </section>
 
             {/* EXAMPLES SECTION */}
-            <section className="bg-white py-16 px-4">
-               <div className="max-w-5xl mx-auto space-y-12">
-                  <h2 className="text-3xl md:text-5xl font-headline text-center">Exemplos dos jogos</h2>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <section className="bg-white py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto space-y-10 md:space-y-12">
+                  <h2 className="text-2xl md:text-5xl font-headline font-bold text-center">Exemplos dos jogos</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[
                       { title: "Caça Palavras Bíblico", desc: "Estimule a leitura e reconhecimento de nomes bíblicos." },
                       { title: "Quiz Bíblico Infantil", desc: "Perguntas rápidas e divertidas para testar o conhecimento." },
@@ -436,24 +439,24 @@ export default function SPA() {
                       { title: "Complete a História", desc: "Exercício criativo para fixar os ensinamentos." }
                     ].map((game, i) => (
                       <Card key={i} className="border-none bg-background rounded-3xl hover:shadow-lg transition-all cursor-default">
-                        <CardContent className="p-8 space-y-3">
+                        <CardContent className="p-6 md:p-8 space-y-3">
                           <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center text-primary font-bold">{i+1}</div>
-                          <h4 className="text-xl font-headline">{game.title}</h4>
-                          <p className="text-muted-foreground">{game.desc}</p>
+                          <h4 className="text-lg md:text-xl font-headline font-bold">{game.title}</h4>
+                          <p className="text-foreground/70 text-sm md:text-base">{game.desc}</p>
                         </CardContent>
                       </Card>
                     ))}
                   </div>
-                  <p className="text-center font-bold text-accent italic">E muitos outros jogos simples e envolventes.</p>
+                  <p className="text-center font-bold text-accent italic text-base md:text-lg">E muitos outros jogos simples e envolventes.</p>
                </div>
             </section>
 
             {/* BENEFITS */}
-            <section className="bg-secondary/5 py-16 px-4">
-               <div className="max-w-5xl mx-auto space-y-12">
-                  <h2 className="text-3xl md:text-5xl font-headline text-center">Benefícios</h2>
+            <section className="bg-secondary/5 py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto space-y-10 md:space-y-12">
+                  <h2 className="text-2xl md:text-5xl font-headline font-bold text-center">Benefícios</h2>
                   <div className="grid md:grid-cols-2 gap-8 items-center">
-                    <ul className="space-y-6">
+                    <ul className="space-y-4 md:space-y-6">
                       {[
                         "Tornar o aprendizado da Bíblia mais interessante",
                         "Criar momentos especiais em família",
@@ -462,26 +465,26 @@ export default function SPA() {
                         "Ensinar valores cristãos de forma leve"
                       ].map((benefit, i) => (
                         <li key={i} className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border-l-4 border-secondary">
-                          <CheckCircle2 className="w-6 h-6 text-secondary shrink-0" />
-                          <span className="font-bold text-lg">{benefit}</span>
+                          <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-secondary shrink-0" />
+                          <span className="font-bold text-base md:text-lg">{benefit}</span>
                         </li>
                       ))}
                     </ul>
                     <div className="bg-accent text-white p-8 rounded-[2rem] space-y-6 shadow-2xl rotate-1">
-                      <h4 className="text-2xl font-headline">Resumo Rápido</h4>
+                      <h4 className="text-2xl font-headline font-bold">Resumo Rápido</h4>
                       <div className="space-y-4">
                         <div className="flex gap-3">
                           <div className="bg-white/20 p-1.5 rounded-lg h-fit"><X className="w-5 h-5" /></div>
                           <div>
-                            <span className="block font-bold opacity-80 uppercase text-xs">Antes</span>
-                            <p className="font-medium">Distração e tédio ao falar de Deus.</p>
+                            <span className="block font-bold opacity-80 uppercase text-xs tracking-wider">Antes</span>
+                            <p className="font-medium text-sm md:text-base">Distração e tédio ao falar de Deus.</p>
                           </div>
                         </div>
                         <div className="flex gap-3">
                           <div className="bg-white/20 p-1.5 rounded-lg h-fit"><CheckCircle2 className="w-5 h-5" /></div>
                           <div>
-                            <span className="block font-bold opacity-80 uppercase text-xs">Depois</span>
-                            <p className="font-medium">Alegria e conexão espiritual real.</p>
+                            <span className="block font-bold opacity-80 uppercase text-xs tracking-wider">Depois</span>
+                            <p className="font-medium text-sm md:text-base">Alegria e conexão espiritual real.</p>
                           </div>
                         </div>
                       </div>
@@ -491,10 +494,10 @@ export default function SPA() {
             </section>
 
             {/* TESTIMONIALS */}
-            <section className="bg-white py-16 px-4">
-               <div className="max-w-5xl mx-auto space-y-12">
-                  <h2 className="text-3xl md:text-5xl font-headline text-center">Pais disseram:</h2>
-                  <div className="grid sm:grid-cols-2 gap-6">
+            <section className="bg-white py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto space-y-10 md:space-y-12">
+                  <h2 className="text-2xl md:text-5xl font-headline font-bold text-center">Pais disseram:</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     {[
                       "Meu filho começou a pedir para fazer as atividades.",
                       "Finalmente um jeito simples de viver a Bíblia em casa.",
@@ -502,8 +505,8 @@ export default function SPA() {
                       "As histórias ficaram muito mais fáceis de conversar com as crianças."
                     ].map((quote, i) => (
                       <div key={i} className="bg-background p-6 rounded-3xl relative">
-                        <Star className="absolute top-4 right-4 text-primary fill-primary w-5 h-5" />
-                        <p className="text-lg italic font-medium">"{quote}"</p>
+                        <Star className="absolute top-4 right-4 text-primary fill-primary w-4 h-4 md:w-5 md:h-5" />
+                        <p className="text-base md:text-lg italic font-medium">"{quote}"</p>
                       </div>
                     ))}
                   </div>
@@ -511,20 +514,20 @@ export default function SPA() {
             </section>
 
             {/* BONUS */}
-            <section className="bg-background py-16 px-4">
-               <div className="max-w-5xl mx-auto space-y-12">
-                  <h2 className="text-3xl md:text-5xl font-headline text-center">Bônus Exclusivos</h2>
-                  <div className="grid sm:grid-cols-2 gap-8">
+            <section className="bg-background py-12 md:py-16 px-4">
+               <div className="max-w-5xl mx-auto space-y-10 md:space-y-12">
+                  <h2 className="text-2xl md:text-5xl font-headline font-bold text-center">Bônus Exclusivos</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     {[
                       { icon: <PlusCircle />, title: "10 Atividades Bíblicas Extras", desc: "Ainda mais formas de manter os pequenos envolvidos por semanas." },
                       { icon: <Heart />, title: "Cartões de Versículos para Crianças", desc: "Versículos curtos e marcantes para memorizar em qualquer lugar." }
                     ].map((bonus, i) => (
                       <div key={i} className="bg-white p-8 rounded-[2rem] border-2 border-primary border-dashed relative">
-                        <div className="absolute -top-4 -left-4 bg-primary text-foreground font-black px-4 py-1 rounded-full text-sm">BÔNUS {i+1}</div>
+                        <div className="absolute -top-4 -left-4 bg-primary text-foreground font-black px-4 py-1 rounded-full text-xs md:text-sm">BÔNUS {i+1}</div>
                         <div className="space-y-4">
-                          <div className="text-primary">{React.cloneElement(bonus.icon as React.ReactElement, { className: "w-10 h-10" })}</div>
-                          <h4 className="text-2xl font-headline">{bonus.title}</h4>
-                          <p className="text-muted-foreground">{bonus.desc}</p>
+                          <div className="text-primary">{React.cloneElement(bonus.icon as React.ReactElement, { className: "w-8 h-8 md:w-10 md:h-10" })}</div>
+                          <h4 className="text-xl md:text-2xl font-headline font-bold">{bonus.title}</h4>
+                          <p className="text-foreground/70 text-sm md:text-base font-medium">{bonus.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -533,41 +536,41 @@ export default function SPA() {
             </section>
 
             {/* OFFER BOX */}
-            <section id="offer" ref={offerRef} className="bg-white py-16 px-4">
-               <div className="max-w-3xl mx-auto bg-primary/10 rounded-[3rem] p-8 md:p-12 border-4 border-primary space-y-10 text-center relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-bl-full -mr-10 -mt-10" />
+            <section id="offer" ref={offerRef} className="bg-white py-12 md:py-16 px-4">
+               <div className="max-w-3xl mx-auto bg-primary/10 rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 border-4 border-primary space-y-8 md:space-y-10 text-center relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-primary/20 rounded-bl-full -mr-10 -mt-10" />
                   
-                  <div className="space-y-4 relative z-10">
-                    <h2 className="text-3xl md:text-5xl font-headline">Garanta seu acesso hoje</h2>
-                    <p className="font-bold text-accent">Oferta por tempo limitado</p>
+                  <div className="space-y-3 md:space-y-4 relative z-10">
+                    <h2 className="text-2xl md:text-5xl font-headline font-bold leading-tight">Garanta seu acesso hoje</h2>
+                    <p className="font-bold text-accent tracking-wide text-sm md:text-base uppercase">Oferta por tempo limitado</p>
                   </div>
 
-                  <div className="space-y-6 max-w-md mx-auto relative z-10">
+                  <div className="space-y-4 md:space-y-6 max-w-md mx-auto relative z-10">
                     {[
                       "30 Jogos Bíblicos Para Imprimir",
                       "Bônus: 10 Atividades Bíblicas Extras",
                       "Bônus: Cartões de Versículos para Crianças"
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-3 text-left bg-white p-4 rounded-2xl shadow-sm">
-                        <CheckCircle2 className="w-6 h-6 text-success shrink-0" />
-                        <span className="font-bold">{item}</span>
+                        <CheckCircle2 className="w-5 h-5 md:w-6 md:h-6 text-success shrink-0" />
+                        <span className="font-bold text-sm md:text-base">{item}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="space-y-6 relative z-10">
                     <div className="space-y-1">
-                      <span className="text-muted-foreground line-through text-lg">De R$ 67,00 por</span>
-                      <div className="text-6xl font-headline text-accent">R$ 29,90</div>
+                      <span className="text-muted-foreground line-through text-base md:text-lg font-medium">De R$ 67,00 por</span>
+                      <div className="text-5xl md:text-6xl font-headline font-bold text-accent">R$ 29,90</div>
                     </div>
                     <Button 
                       onClick={openCheckout}
                       size="lg" 
-                      className="h-20 w-full md:w-80 px-12 text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-xl hover:shadow-2xl transition-all"
+                      className="h-16 md:h-20 w-full md:w-80 px-12 text-xl md:text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-xl hover:shadow-2xl transition-all"
                     >
                       Comprar agora
                     </Button>
-                    <p className="text-sm font-bold flex items-center justify-center gap-2 text-muted-foreground">
+                    <p className="text-xs md:text-sm font-bold flex items-center justify-center gap-2 text-muted-foreground">
                       <Clock className="w-4 h-4" /> Acesso imediato após a compra
                     </p>
                   </div>
@@ -575,20 +578,20 @@ export default function SPA() {
             </section>
 
             {/* GUARANTEE */}
-            <section className="bg-background py-16 px-4 text-center">
-              <div className="max-w-2xl mx-auto space-y-6">
-                <ShieldCheck className="w-16 h-16 text-success mx-auto" />
-                <h2 className="text-3xl font-headline">Garantia de 7 dias</h2>
-                <p className="text-xl text-muted-foreground">
+            <section className="bg-background py-12 md:py-16 px-4 text-center">
+              <div className="max-w-2xl mx-auto space-y-4 md:space-y-6">
+                <ShieldCheck className="w-12 h-12 md:w-16 md:h-16 text-success mx-auto" />
+                <h2 className="text-2xl md:text-3xl font-headline font-bold">Garantia de 7 dias</h2>
+                <p className="text-lg md:text-xl text-foreground/80 font-medium px-2">
                   Se não for para você, é só pedir reembolso dentro de 7 dias. Simples, rápido e sem burocracia.
                 </p>
               </div>
             </section>
 
             {/* FAQ */}
-            <section className="bg-white py-16 px-4">
-              <div className="max-w-3xl mx-auto space-y-12">
-                <h2 className="text-3xl md:text-5xl font-headline text-center">Perguntas frequentes</h2>
+            <section className="bg-white py-12 md:py-16 px-4">
+              <div className="max-w-3xl mx-auto space-y-8 md:space-y-12">
+                <h2 className="text-2xl md:text-5xl font-headline font-bold text-center">Perguntas frequentes</h2>
                 <Accordion type="single" collapsible className="w-full">
                   {[
                     { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem com instruções claras." },
@@ -597,8 +600,8 @@ export default function SPA() {
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-2 border-primary/10">
-                      <AccordionTrigger className="text-lg font-bold hover:text-primary text-left">{item.q}</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground text-lg leading-relaxed">
+                      <AccordionTrigger className="text-base md:text-lg font-bold hover:text-primary text-left">{item.q}</AccordionTrigger>
+                      <AccordionContent className="text-foreground/70 text-base md:text-lg leading-relaxed font-medium">
                         {item.a}
                       </AccordionContent>
                     </AccordionItem>
@@ -608,9 +611,9 @@ export default function SPA() {
             </section>
 
             {/* Footer */}
-            <footer className="bg-background py-10 px-4 border-t border-primary/10 text-center text-muted-foreground space-y-4">
-               <p className="font-bold text-primary font-headline text-2xl">Divina Diversão</p>
-               <p className="text-sm">© 2024 Todos os direitos reservados.</p>
+            <footer className="bg-background py-8 md:py-10 px-4 border-t border-primary/10 text-center text-muted-foreground space-y-3">
+               <p className="font-bold text-primary font-headline text-xl md:text-2xl">Divina Diversão</p>
+               <p className="text-xs md:text-sm font-medium">© 2024 Todos os direitos reservados.</p>
             </footer>
 
             {/* Mobile Sticky CTA */}
@@ -629,20 +632,20 @@ export default function SPA() {
       {/* Checkout Modal */}
       <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
         <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
-          <div className="bg-primary p-6 text-center text-foreground font-headline text-2xl">
+          <div className="bg-primary p-6 text-center text-foreground font-headline font-bold text-2xl">
             Quase lá!
           </div>
           <div className="p-8 space-y-6 text-center">
             <div className="bg-background p-6 rounded-3xl border-2 border-primary/20 space-y-4">
-              <div className="text-3xl font-headline text-accent">Checkout aqui</div>
-              <p className="text-muted-foreground">Esta é uma demonstração do processo de pagamento seguro.</p>
+              <div className="text-2xl md:text-3xl font-headline font-bold text-accent">Checkout aqui</div>
+              <p className="text-muted-foreground font-medium">Esta é uma demonstração do processo de pagamento seguro.</p>
               <div className="space-y-2">
                 <div className="flex justify-between font-bold">
                   <span>Produto</span>
                   <span>R$ 29,90</span>
                 </div>
                 <div className="h-px bg-primary/20" />
-                <div className="flex justify-between text-xs text-muted-foreground">
+                <div className="flex justify-between text-xs text-muted-foreground font-bold">
                   <span>Acesso imediato</span>
                   <span>Garantido</span>
                 </div>
@@ -674,19 +677,19 @@ function QuizQuestion({ title, options, onSelect }: { title: string, options: st
   };
 
   return (
-    <div className="step-transition w-full max-w-xl space-y-10 py-10">
-      <h2 className="text-3xl md:text-4xl font-headline text-center leading-tight">
+    <div className="step-transition w-full max-w-xl space-y-8 md:space-y-10 py-6 md:py-10">
+      <h2 className="text-2xl md:text-4xl font-headline font-bold text-center leading-tight px-2">
         {title}
       </h2>
-      <div className="grid gap-4">
+      <div className="grid gap-3 md:gap-4">
         {options.map((opt, i) => (
           <button
             key={i}
             onClick={() => handleSelect(opt)}
-            className={`option-button ${selected === opt ? 'selected' : ''}`}
+            className={`option-button text-sm md:text-lg ${selected === opt ? 'selected' : ''}`}
           >
-            <span className="flex-1">{opt}</span>
-            <ChevronRight className={`w-6 h-6 text-primary transition-opacity ${selected === opt ? 'opacity-100' : 'opacity-30'}`} />
+            <span className="flex-1 font-bold">{opt}</span>
+            <ChevronRight className={`w-5 h-5 md:w-6 md:h-6 text-primary transition-opacity ${selected === opt ? 'opacity-100' : 'opacity-30'}`} />
           </button>
         ))}
       </div>
