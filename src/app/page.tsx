@@ -162,7 +162,7 @@ export default function SPA() {
       {['q1', 'q2', 'q3', 'q4', 'q5'].includes(state.currentStep) && (
         <div className="fixed top-0 left-0 w-full z-50 h-2 bg-white/50 backdrop-blur-sm">
           <div 
-            className="progress-bar-inner" 
+            className="progress-bar-inner h-full bg-accent transition-all duration-500 ease-out rounded-full shadow-[0_0_10px_rgba(0,128,255,0.5)]" 
             style={{ width: `${currentProgress()}%` }}
           />
         </div>
@@ -179,7 +179,7 @@ export default function SPA() {
              <div className="space-y-4 md:space-y-6">
                 {/* Logo Section */}
                 <div className="flex justify-center mb-0">
-                  <div className="relative w-20 h-20 md:w-28 md:h-28">
+                  <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
                       alt="Logo Divina Diversão"
@@ -193,7 +193,7 @@ export default function SPA() {
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
                   Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
-                <p className="text-lg md:text-2xl text-foreground/80 font-bold max-w-2xl mx-auto px-4">
+                <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
@@ -314,7 +314,7 @@ export default function SPA() {
                    Encontramos uma forma simples de envolver seu filho com a Bíblia!
                 </h2>
                 <div className="space-y-4">
-                  <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto font-bold px-4">
+                  <p className="text-lg md:text-xl text-foreground/90 max-w-2xl mx-auto font-bold px-4">
                     Com base nas suas respostas, atividades interativas podem tornar o aprendizado das histórias da Bíblia muito mais divertido e interessante para ele.
                   </p>
                   
@@ -458,8 +458,8 @@ export default function SPA() {
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('final-processing'); }}
                 className="option-button group !bg-accent !border-accent !p-6 md:!p-8 shadow-2xl active:scale-[0.98] transition-all"
                >
-                 <span className="flex-1 font-black text-white text-xl md:text-2xl">Sim, quero os jogos bíblicos</span>
-                 <div className="p-3 rounded-full bg-white text-accent group-hover:translate-x-2 transition-transform shadow-md">
+                 <span className="flex-1 font-black text-white text-xl md:text-2xl text-center">Sim, quero os jogos bíblicos</span>
+                 <div className="p-3 rounded-full bg-white text-accent group-hover:translate-x-2 transition-transform shadow-md ml-4">
                    <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
                  </div>
                </button>
@@ -510,11 +510,11 @@ export default function SPA() {
         {state.currentStep === 'sales-page' && (
           <div className="step-transition w-full" ref={salesPageRef}>
             
-            {/* HERO SECTION */}
-            <section className="bg-white py-16 md:py-24 px-4">
+            {/* HERO SECTION WITH GRADIENT */}
+            <section className="bg-gradient-to-b from-accent/15 via-accent/5 to-white py-16 md:py-24 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-12">
                   <div className="flex justify-center mb-4">
-                    <div className="relative w-20 h-20 md:w-24 md:h-24">
+                    <div className="relative w-24 h-24 md:w-32 md:h-32">
                       <Image 
                         src={logoImg}
                         alt="Logo Divina Diversão"
@@ -526,7 +526,7 @@ export default function SPA() {
                   <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
                     Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent">para sempre!</span>
                   </h1>
-                  <p className="text-xl md:text-3xl text-foreground/80 font-bold max-w-4xl mx-auto leading-relaxed">
+                  <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
                     Com 30 jogos bíblicos interativos e prontos para imprimir, você transforma o ensino da Palavra em momentos divertidos e especiais em família.
                   </p>
                   <Button 
@@ -540,7 +540,7 @@ export default function SPA() {
             </section>
 
             {/* WHAT YOU GET */}
-            <section className="bg-background py-16 md:py-24 px-4">
+            <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-6">
                     <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground">O que você recebe</h2>
@@ -568,7 +568,7 @@ export default function SPA() {
             </section>
 
             {/* EXAMPLES SECTION */}
-            <section className="bg-white py-16 md:py-24 px-4">
+            <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Exemplos dos jogos</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -580,7 +580,7 @@ export default function SPA() {
                       { title: "Complete a História", desc: "Exercício criativo para fixar os ensinamentos." },
                       { title: "Labirinto da Fé", desc: "Ajude os personagens a chegarem em seus destinos bíblicos." }
                     ].map((game, i) => (
-                      <Card key={i} className="border-none bg-background rounded-[2.5rem] hover:shadow-2xl transition-all cursor-default overflow-hidden group">
+                      <Card key={i} className="border-none bg-white rounded-[2.5rem] hover:shadow-2xl transition-all cursor-default overflow-hidden group">
                         <CardContent className="p-8 md:p-12 space-y-4">
                           <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center text-primary font-black text-xl group-hover:bg-primary group-hover:text-white transition-colors">{i+1}</div>
                           <h4 className="text-2xl md:text-3xl font-headline font-black">{game.title}</h4>
@@ -598,7 +598,7 @@ export default function SPA() {
             </section>
 
             {/* BENEFITS */}
-            <section className="bg-secondary/5 py-16 md:py-24 px-4">
+            <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Benefícios Reais</h2>
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -610,7 +610,7 @@ export default function SPA() {
                         "Diminuir drasticamente o tempo de tela",
                         "Ensinar valores cristãos de forma leve e natural"
                       ].map((benefit, i) => (
-                        <li key={i} className="flex items-center gap-6 bg-white p-6 md:p-8 rounded-[2rem] shadow-lg border-l-8 border-secondary group hover:translate-x-4 transition-all">
+                        <li key={i} className="flex items-center gap-6 bg-background p-6 md:p-8 rounded-[2rem] shadow-lg border-l-8 border-secondary group hover:translate-x-4 transition-all">
                           <div className="bg-secondary/20 p-2 rounded-full group-hover:bg-secondary group-hover:text-white transition-all">
                             <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8" />
                           </div>
@@ -642,7 +642,7 @@ export default function SPA() {
             </section>
 
             {/* TESTIMONIALS */}
-            <section className="bg-white py-16 md:py-24 px-4">
+            <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Pais que já transformaram seus lares:</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
@@ -652,7 +652,7 @@ export default function SPA() {
                       "Foi só imprimir e já virou nosso momento favorito em família da semana.",
                       "As histórias ficaram muito mais fáceis de conversar. Ele entende tudo!"
                     ].map((quote, i) => (
-                      <div key={i} className="bg-background p-10 rounded-[3rem] relative shadow-inner group hover:bg-accent/5 transition-colors">
+                      <div key={i} className="bg-white p-10 rounded-[3rem] relative shadow-inner group hover:bg-accent/5 transition-colors">
                         <Star className="absolute top-8 right-8 text-primary fill-primary w-6 h-6 md:w-8 md:h-8 animate-pulse" />
                         <p className="text-lg md:text-2xl italic font-bold leading-relaxed text-foreground/80">"{quote}"</p>
                       </div>
@@ -662,7 +662,7 @@ export default function SPA() {
             </section>
 
             {/* BONUS */}
-            <section className="bg-background py-16 md:py-24 px-4">
+            <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Bônus Exclusivos para Você</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
@@ -670,7 +670,7 @@ export default function SPA() {
                       { icon: <PlusCircle />, title: "10 Atividades Bíblicas Extras", desc: "Ainda mais formas de manter os pequenos envolvidos por semanas seguidas." },
                       { icon: <Heart />, title: "Cartões de Versículos para Crianças", desc: "Versículos curtos e marcantes para memorizar em qualquer lugar com ilustrações lindas." }
                     ].map((bonus, i) => (
-                      <div key={i} className="bg-white p-10 md:p-14 rounded-[3rem] border-4 border-primary border-dashed relative shadow-2xl hover:scale-[1.02] transition-transform">
+                      <div key={i} className="bg-background p-10 md:p-14 rounded-[3rem] border-4 border-primary border-dashed relative shadow-2xl hover:scale-[1.02] transition-transform">
                         <div className="absolute -top-6 -left-6 bg-primary text-foreground font-black px-6 py-2 rounded-full text-sm md:text-base shadow-lg z-10">BÔNUS EXCLUSIVO {i+1}</div>
                         <div className="space-y-6">
                           <div className="text-primary bg-primary/10 w-20 h-20 rounded-3xl flex items-center justify-center shadow-inner">
