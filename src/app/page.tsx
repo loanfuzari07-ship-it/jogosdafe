@@ -704,11 +704,6 @@ export default function SPA() {
                       </CardContent>
                     </Card>
                   </div>
-                  <div className="bg-accent/10 p-8 rounded-[2.5rem] text-center border-2 border-accent/20">
-                    <p className="font-black text-accent italic text-xl md:text-3xl leading-snug">
-                      E muitos outros jogos simples e envolventes prontos para usar!
-                    </p>
-                  </div>
                </div>
             </section>
 
