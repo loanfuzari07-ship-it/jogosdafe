@@ -23,6 +23,60 @@
       "description": "Logo do projeto Divina Diversão",
       "imageUrl": "https://i.imgur.com/kCt4367.png",
       "imageHint": "bible logo"
+    },
+    {
+      "id": "vitrine-1",
+      "description": "Jogo Bíblico 1",
+      "imageUrl": "https://i.imgur.com/UkDozZR.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-2",
+      "description": "Jogo Bíblico 2",
+      "imageUrl": "https://i.imgur.com/ykeTNc3.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-3",
+      "description": "Jogo Bíblico 3",
+      "imageUrl": "https://i.imgur.com/zReXy8x.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-4",
+      "description": "Jogo Bíblico 4",
+      "imageUrl": "https://i.imgur.com/QXTqEG5.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-5",
+      "description": "Jogo Bíblico 5",
+      "imageUrl": "https://i.imgur.com/tYHRM8C.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-6",
+      "description": "Jogo Bíblico 6",
+      "imageUrl": "https://i.imgur.com/AqQYR78.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-7",
+      "description": "Jogo Bíblico 7",
+      "imageUrl": "https://i.imgur.com/kaQVXnE.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-8",
+      "description": "Jogo Bíblico 8",
+      "imageUrl": "https://i.imgur.com/ASzpRcZ.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-9",
+      "description": "Jogo Bíblico 9",
+      "imageUrl": "https://i.imgur.com/36Sk0fJ.png",
+      "imageHint": "biblical game"
     }
   ]
 }

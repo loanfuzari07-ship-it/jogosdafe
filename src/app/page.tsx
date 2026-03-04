@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -159,6 +160,9 @@ export default function SPA() {
 
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || '';
   const isSalesPage = state.currentStep === 'sales-page';
+
+  // Vitrine Images
+  const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
@@ -624,10 +628,30 @@ export default function SPA() {
                       </ul>
                     </div>
                   </div>
-                  <div className="text-center pt-8">
+                  <div className="text-center pt-8 space-y-8">
                     <p className="text-2xl md:text-4xl font-headline font-black text-accent animate-bounce">
                       +15 jogos adicionais e muita diversão!
                     </p>
+                    
+                    {/* Image Showcase (Marquee) */}
+                    <div className="relative w-full overflow-hidden py-4">
+                      <div className="animate-marquee flex items-center gap-6">
+                        {[...vitrineImages, ...vitrineImages].map((img, i) => (
+                          <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
+                             <Image 
+                               src={img.imageUrl}
+                               alt={img.description}
+                               fill
+                               className="object-cover"
+                               sizes="(max-width: 768px) 256px, 320px"
+                             />
+                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                               <p className="text-white font-bold text-lg">{img.description}</p>
+                             </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                </div>
             </section>
