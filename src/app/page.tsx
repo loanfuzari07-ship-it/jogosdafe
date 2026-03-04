@@ -751,7 +751,7 @@ export default function SPA() {
             </section>
 
             {/* OFFER BOX - BACKGROUND COLOR TO SEPARATE FROM BONUS */}
-            <section id="offer" offerRef={offerRef} className="bg-background py-16 md:py-24 px-4">
+            <section id="offer" ref={offerRef} className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
                   <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
                   
