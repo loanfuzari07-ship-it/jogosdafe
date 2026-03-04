@@ -164,13 +164,13 @@ export default function SPA() {
              <div className="space-y-4">
                 {/* Logo Section */}
                 <div className="flex justify-center mb-0">
-                  <div className="relative w-24 h-24 overflow-hidden rounded-full">
+                  <div className="relative w-20 h-20">
                     <Image 
                       src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
                       alt="Logo Divina Diversão"
                       fill
-                      className="object-cover"
-                      data-ai-hint="logo bible"
+                      className="object-contain"
+                      priority
                     />
                   </div>
                 </div>
@@ -371,12 +371,12 @@ export default function SPA() {
             <section className="bg-white py-16 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8">
                   <div className="flex justify-center mb-4">
-                    <div className="relative w-16 h-16 overflow-hidden rounded-full">
+                    <div className="relative w-14 h-14">
                       <Image 
                         src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
                         alt="Logo Divina Diversão"
                         fill
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                   </div>
