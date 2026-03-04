@@ -367,7 +367,7 @@ export default function SPA() {
                         <div className="absolute top-0 right-0 w-24 h-24 bg-destructive/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-destructive/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
-                            <AlertCircle className="w-8 h-8 text-destructive" />
+                            <X className="w-8 h-8 text-destructive" />
                           </div>
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-destructive tracking-wide uppercase">Antes</h4>
                         </div>
@@ -728,7 +728,7 @@ export default function SPA() {
                         </li>
                       ))}
                     </ul>
-                    <div className="bg-accent text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(0,128,255,0.4)] rotate-2">
+                    <div className="bg-orange-500 text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(249,115,22,0.4)] rotate-2">
                       <div className="space-y-8">
                         <div className="flex gap-6">
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
