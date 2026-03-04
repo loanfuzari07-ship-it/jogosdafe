@@ -325,7 +325,7 @@ export default function SPA() {
                   {/* Antes e Depois Section */}
                   <div className="space-y-8">
                     <div className="text-center">
-                      <h3 className="text-2xl md:text-3xl font-headline font-bold text-foreground">A mudança que você pode sentir</h3>
+                      <h3 className="text-2xl md:text-3xl font-headline font-bold text-foreground">A mudança que você vai sentir</h3>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8 md:gap-10">
@@ -402,7 +402,7 @@ export default function SPA() {
                       size="lg" 
                       className="h-16 md:h-20 w-full md:w-auto px-16 text-xl md:text-2xl font-bold bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_10px_40px_rgba(0,128,255,0.4)] animate-pulse-cta"
                     >
-                      Ver como começar
+                      Continuar <ArrowRight className="ml-2 w-6 h-6 md:w-8 md:h-8" />
                     </Button>
                   </div>
                </CardContent>
