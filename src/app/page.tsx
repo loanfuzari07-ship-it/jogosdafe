@@ -710,7 +710,7 @@ export default function SPA() {
             {/* BENEFITS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Benefícios Reais</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Os Jogos Bíblicos foram criados exatamente para:</h2>
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <ul className="space-y-6 md:space-y-8">
                       {[
@@ -729,7 +729,14 @@ export default function SPA() {
                       ))}
                     </ul>
                     <div className="bg-accent text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(0,128,255,0.4)] rotate-2">
-                      <h4 className="text-3xl md:text-5xl font-headline font-black">Resumo Rápido</h4>
+                      <div className="space-y-4">
+                        <h4 className="text-2xl md:text-3xl font-headline font-black leading-tight">
+                          "Ensina a criança no caminho em que deve andar, e até quando envelhecer não se desviará dele."
+                        </h4>
+                        <p className="text-primary font-black text-xl md:text-2xl">
+                          – Provérbios 22:6
+                        </p>
+                      </div>
                       <div className="space-y-8">
                         <div className="flex gap-6">
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
@@ -742,7 +749,7 @@ export default function SPA() {
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><CheckCircle2 className="w-8 h-8" /></div>
                           <div className="space-y-2">
                             <span className="block font-black opacity-80 uppercase text-sm tracking-widest">Depois</span>
-                            <p className="font-bold text-lg md:text-2xl leading-tight">Alegria contagiante, união familiar e sede de aprender sobre Deus.</p>
+                            <p className="font-bold text-lg md:text-2xl leading-tight">Diversão garantida, união familiar e muita vontade de aprender sobre Deus.</p>
                           </div>
                         </div>
                       </div>
