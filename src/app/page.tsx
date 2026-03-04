@@ -45,8 +45,6 @@ interface QuizState {
   finalChoice?: string;
 }
 
-const STORAGE_KEY = 'divina_diversao_quiz_state';
-
 // Event Logger
 const logEvent = (name: string, data?: any) => {
   console.log(`[Event: ${name}]`, data || '');
@@ -65,25 +63,10 @@ export default function SPA() {
   const salesPageRef = useRef<HTMLDivElement>(null);
   const offerRef = useRef<HTMLDivElement>(null);
 
-  // Hydration fix & persistence
+  // Hydration fix
   useEffect(() => {
     setIsMounted(true);
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        setState(parsed);
-      } catch (e) {
-        console.error("Failed to parse saved state", e);
-      }
-    }
   }, []);
-
-  useEffect(() => {
-    if (isMounted) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-  }, [state, isMounted]);
 
   const updateStep = (next: Step) => {
     setState(prev => ({ ...prev, currentStep: next }));
@@ -110,6 +93,7 @@ export default function SPA() {
 
   const startProcessing = () => {
     setIsProcessing(true);
+    setChecks([false, false, false]);
     setTimeout(() => setChecks(prev => [true, prev[1], prev[2]]), 800);
     setTimeout(() => setChecks(prev => [prev[0], true, prev[2]]), 1600);
     setTimeout(() => setChecks(prev => [prev[0], prev[1], true]), 2400);
@@ -122,7 +106,6 @@ export default function SPA() {
   const restart = () => {
     const newState: QuizState = { currentStep: 'intro', answers: {} };
     setState(newState);
-    localStorage.removeItem(STORAGE_KEY);
     logEvent('restart_quiz');
   };
 
