@@ -199,7 +199,7 @@ export default function SPA() {
              <div className="bg-white p-5 md:p-6 rounded-3xl shadow-xl border border-primary/10 max-w-md mx-auto space-y-3 md:space-y-4">
                 <div className="flex items-center gap-3 text-left">
                   <div className="bg-secondary/20 p-1.5 rounded-lg"><Users className="w-5 h-5 text-secondary" /></div>
-                  <span className="font-semibold text-foreground text-sm md:text-base">Ideal para crianças de 4 a 10 anos</span>
+                  <span className="font-semibold text-foreground text-sm md:text-base">Ideal para crianças de 4 a 12 anos</span>
                 </div>
                 <div className="flex items-center gap-3 text-left">
                    <div className="bg-secondary/20 p-1.5 rounded-lg"><Gamepad2 className="w-5 h-5 text-secondary" /></div>
@@ -595,7 +595,7 @@ export default function SPA() {
                 <Accordion type="single" collapsible className="w-full">
                   {[
                     { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem com instruções claras." },
-                    { q: "Para qual idade os jogos são indicados?", a: "A maioria das atividades é focada em crianças de 4 a 10 anos, mas crianças menores podem participar com ajuda e as maiores adoram os desafios competitivos." },
+                    { q: "Para qual idade os jogos são indicados?", a: "A maioria das atividades é focada em crianças de 4 a 12 anos, mas crianças menores podem participar com ajuda e as maiores adoram os desafios competitivos." },
                     { q: "Como vou receber os jogos?", a: "Você receberá o acesso imediato em seu e-mail após a confirmação do pagamento. Os jogos estão em formato PDF, prontos para baixar e imprimir." },
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
                   ].map((item, i) => (
