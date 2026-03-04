@@ -539,7 +539,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* WHAT YOU GET */}
+            {/* WHAT YOU GET - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-6">
@@ -567,7 +567,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* EXAMPLES SECTION */}
+            {/* EXAMPLES SECTION - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Exemplos dos jogos</h2>
@@ -597,7 +597,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* BENEFITS */}
+            {/* BENEFITS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Benefícios Reais</h2>
@@ -641,7 +641,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* TESTIMONIALS */}
+            {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Pais que já transformaram seus lares:</h2>
@@ -661,7 +661,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* BONUS */}
+            {/* BONUS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Bônus Exclusivos para Você</h2>
@@ -685,8 +685,8 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* OFFER BOX */}
-            <section id="offer" ref={offerRef} className="bg-white py-16 md:py-24 px-4">
+            {/* OFFER BOX - BACKGROUND COLOR TO SEPARATE FROM BONUS */}
+            <section id="offer" ref={offerRef} className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
                   <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
                   
@@ -732,9 +732,9 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* GUARANTEE */}
-            <section className="bg-background py-16 md:py-24 px-4 text-center">
-              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-white p-12 md:p-20 rounded-[4rem] shadow-2xl border-4 border-success/10">
+            {/* GUARANTEE - WHITE BACKGROUND */}
+            <section className="bg-white py-16 md:py-24 px-4 text-center">
+              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background p-12 md:p-20 rounded-[4rem] shadow-2xl border-4 border-success/10">
                 <div className="bg-success/10 w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center mx-auto shadow-inner">
                   <ShieldCheck className="w-14 h-14 md:w-20 md:h-20 text-success" />
                 </div>
@@ -745,8 +745,8 @@ export default function SPA() {
               </div>
             </section>
 
-            {/* FAQ */}
-            <section className="bg-white py-16 md:py-24 px-4">
+            {/* FAQ - BACKGROUND COLOR */}
+            <section className="bg-background py-16 md:py-24 px-4">
               <div className="max-w-4xl mx-auto space-y-12 md:space-y-20">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground">Dúvidas Frequentes</h2>
                 <Accordion type="single" collapsible className="w-full space-y-4">
@@ -756,7 +756,7 @@ export default function SPA() {
                     { q: "Como vou receber os jogos?", a: "Você receberá o acesso imediato em seu e-mail após a confirmação do pagamento. Os jogos estão em formato PDF, prontos para baixar e imprimir." },
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
                   ].map((item, i) => (
-                    <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem]">
+                    <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem] bg-white">
                       <AccordionTrigger className="text-lg md:text-2xl font-black hover:text-accent text-left no-underline">{item.q}</AccordionTrigger>
                       <AccordionContent className="text-foreground/70 text-lg md:text-xl leading-relaxed font-bold pb-6">
                         {item.a}
@@ -768,7 +768,7 @@ export default function SPA() {
             </section>
 
             {/* Footer */}
-            <footer className="bg-background py-12 md:py-20 px-4 border-t-8 border-primary/10 text-center text-muted-foreground space-y-6">
+            <footer className="bg-white py-12 md:py-20 px-4 border-t-8 border-primary/10 text-center text-muted-foreground space-y-6">
                <div className="flex flex-col items-center gap-4">
                   <div className="relative w-16 h-16 md:w-20 md:h-20">
                     <Image 
