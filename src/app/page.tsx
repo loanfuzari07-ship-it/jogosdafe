@@ -1,7 +1,7 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { 
   CheckCircle2, 
   ChevronRight, 
@@ -35,6 +35,7 @@ import {
   DialogTitle,
   DialogClose
 } from "@/components/ui/dialog";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 // Types
 type Step = 'intro' | 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'processing' | 'result' | 'final-q' | 'sales-page';
@@ -167,6 +168,18 @@ export default function SPA() {
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
+
+                {/* IMAGEM HERO ADICIONADA */}
+                <div className="relative w-full max-w-2xl mx-auto aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl border-4 border-white my-8">
+                  <Image 
+                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
+                    alt="Divina Diversão - Jogos Bíblicos"
+                    fill
+                    className="object-cover"
+                    priority
+                    data-ai-hint="biblical games"
+                  />
+                </div>
              </div>
              <div className="bg-white p-6 rounded-3xl shadow-xl border border-primary/10 max-w-md mx-auto space-y-4">
                 <div className="flex items-center gap-3 text-left">

@@ -11,6 +11,12 @@
       "description": "Happy parent and child",
       "imageUrl": "https://picsum.photos/seed/happy-parent/200/200",
       "imageHint": "parent child"
+    },
+    {
+      "id": "hero-imgur",
+      "description": "Imagem principal dos jogos bíblicos",
+      "imageUrl": "https://i.imgur.com/5O1BtKA.png",
+      "imageHint": "biblical games"
     }
   ]
 }
