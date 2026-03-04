@@ -46,13 +46,18 @@
 }
 
 .option-button {
-  @apply w-full text-left p-4 rounded-2xl border-2 border-transparent bg-white shadow-sm transition-all hover:border-primary hover:shadow-md active:scale-[0.98] font-semibold text-lg flex items-center justify-between;
+  @apply w-full text-left p-4 rounded-2xl border-2 border-primary/10 bg-white shadow-sm transition-all hover:border-accent hover:shadow-md active:scale-[0.98] font-semibold text-lg flex items-center justify-between;
 }
 
 .option-button.selected {
-  @apply border-primary bg-primary/5 shadow-inner;
+  @apply border-accent bg-accent/5 shadow-inner;
 }
 
 .progress-bar-inner {
-  @apply h-full bg-primary transition-all duration-500 ease-out rounded-full;
+  @apply h-full bg-accent transition-all duration-500 ease-out rounded-full shadow-[0_0_10px_rgba(0,128,255,0.5)];
+}
+
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
 }

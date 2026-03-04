@@ -132,6 +132,8 @@ export default function SPA() {
 
   if (!isMounted) return null;
 
+  const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || '';
+
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
       {/* Fixed Progress Bar (Quiz Only) */}
@@ -157,7 +159,7 @@ export default function SPA() {
       )}
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center">
+      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-4 pb-12 flex flex-col items-center">
         
         {state.currentStep === 'intro' && (
           <div className="step-transition text-center space-y-2 md:space-y-4 pt-0 pb-10 w-full">
@@ -166,7 +168,7 @@ export default function SPA() {
                 <div className="flex justify-center mb-0">
                   <div className="relative w-16 h-16 md:w-20 md:h-20">
                     <Image 
-                      src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
+                      src={logoImg}
                       alt="Logo Divina Diversão"
                       fill
                       className="object-contain"
@@ -230,6 +232,9 @@ export default function SPA() {
             title="Qual a idade do seu filho?"
             options={["3 a 5 anos", "6 a 8 anos", "9 a 12 anos", "Mais de 12 anos"]}
             onSelect={(val) => saveAnswer('q1', val, 'q2')}
+            stepNum={1}
+            totalSteps={5}
+            logoUrl={logoImg}
           />
         )}
         {state.currentStep === 'q2' && (
@@ -237,6 +242,9 @@ export default function SPA() {
             title="Quanto tempo por dia seu filho costuma passar no celular, tablet ou TV?"
             options={["Quase não usa", "Até 1 hora por dia", "Entre 1 e 3 horas", "Mais de 3 horas"]}
             onSelect={(val) => saveAnswer('q2', val, 'q3')}
+            stepNum={2}
+            totalSteps={5}
+            logoUrl={logoImg}
           />
         )}
         {state.currentStep === 'q3' && (
@@ -244,6 +252,9 @@ export default function SPA() {
             title="Seu filho demonstra interesse em ouvir histórias da Bíblia?"
             options={["Sim, ele gosta bastante", "Às vezes se interessa", "Perde o interesse rápido", "Ainda não tem muito interesse"]}
             onSelect={(val) => saveAnswer('q3', val, 'q4')}
+            stepNum={3}
+            totalSteps={5}
+            logoUrl={logoImg}
           />
         )}
         {state.currentStep === 'q4' && (
@@ -251,6 +262,9 @@ export default function SPA() {
             title="Qual é o maior desafio ao ensinar a Bíblia para seu filho?"
             options={["Ele se distrai facilmente", "Não sei como tornar o momento mais interessante", "Falta ideias de atividades", "Falta tempo para preparar algo"]}
             onSelect={(val) => saveAnswer('q4', val, 'q5')}
+            stepNum={4}
+            totalSteps={5}
+            logoUrl={logoImg}
           />
         )}
         {state.currentStep === 'q5' && (
@@ -258,6 +272,9 @@ export default function SPA() {
             title="Como você gostaria que seu filho aprendesse as histórias da Bíblia?"
             options={["De forma divertida", "Participando mais das histórias", "Com atividades práticas", "Em momentos especiais em família"]}
             onSelect={(val) => saveAnswer('q5', val, 'processing')}
+            stepNum={5}
+            totalSteps={5}
+            logoUrl={logoImg}
           />
         )}
 
@@ -267,7 +284,7 @@ export default function SPA() {
              <div className="space-y-4">
                <h2 className="text-2xl md:text-3xl font-headline font-bold text-foreground">Analisando suas respostas...</h2>
                <div className="relative h-4 bg-white/50 rounded-full overflow-hidden">
-                 <div className="h-full bg-primary animate-[progress_3s_ease-out_forwards]" style={{ width: '100%' }} />
+                 <div className="h-full bg-accent animate-[progress_3s_linear_forwards]" style={{ width: '100%' }} />
                </div>
              </div>
              <div className="space-y-6 text-left">
@@ -297,7 +314,7 @@ export default function SPA() {
                   Pelas suas respostas, seu filho tende a aprender muito mais quando as histórias da Bíblia são vividas de forma interativa e divertida, e não apenas ouvindo.
                   Quando as crianças participam das histórias, o interesse aumenta muito.
                 </p>
-                <p className="text-lg md:text-xl font-bold text-primary px-2">
+                <p className="text-lg md:text-xl font-bold text-accent px-2">
                   Por isso muitos pais estão usando jogos bíblicos interativos para transformar momentos simples em momentos especiais de fé em família.
                 </p>
              </div>
@@ -350,17 +367,17 @@ export default function SPA() {
              <div className="grid gap-4">
                <button 
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('sales-page'); }}
-                className="option-button group border-2 border-primary/20 hover:border-primary text-sm md:text-lg"
+                className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
                >
                  <span className="flex-1">Sim, quero receber acesso aos jogos agora</span>
-                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:translate-x-1 transition-transform" />
+                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
                </button>
                <button 
                 onClick={() => { logEvent('final_question_choice_b'); updateStep('sales-page'); }}
-                className="option-button group border-2 border-primary/20 hover:border-primary text-sm md:text-lg"
+                className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
                >
                  <span className="flex-1">Quero ver os jogos e entender como funciona</span>
-                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:translate-x-1 transition-transform" />
+                 <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-accent group-hover:translate-x-1 transition-transform" />
                </button>
              </div>
           </div>
@@ -376,7 +393,7 @@ export default function SPA() {
                   <div className="flex justify-center mb-2">
                     <div className="relative w-14 h-14">
                       <Image 
-                        src={PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || ''}
+                        src={logoImg}
                         alt="Logo Divina Diversão"
                         fill
                         className="object-contain"
@@ -600,7 +617,7 @@ export default function SPA() {
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-2 border-primary/10">
-                      <AccordionTrigger className="text-base md:text-lg font-bold hover:text-primary text-left">{item.q}</AccordionTrigger>
+                      <AccordionTrigger className="text-base md:text-lg font-bold hover:text-accent text-left">{item.q}</AccordionTrigger>
                       <AccordionContent className="text-foreground/70 text-base md:text-lg leading-relaxed font-medium">
                         {item.a}
                       </AccordionContent>
@@ -612,7 +629,7 @@ export default function SPA() {
 
             {/* Footer */}
             <footer className="bg-background py-8 md:py-10 px-4 border-t border-primary/10 text-center text-muted-foreground space-y-3">
-               <p className="font-bold text-primary font-headline text-xl md:text-2xl">Divina Diversão</p>
+               <p className="font-bold text-accent font-headline text-xl md:text-2xl">Divina Diversão</p>
                <p className="text-xs md:text-sm font-medium">© 2024 Todos os direitos reservados.</p>
             </footer>
 
@@ -632,7 +649,7 @@ export default function SPA() {
       {/* Checkout Modal */}
       <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
         <DialogContent className="sm:max-w-md rounded-[2rem] p-0 overflow-hidden border-none">
-          <div className="bg-primary p-6 text-center text-foreground font-headline font-bold text-2xl">
+          <div className="bg-accent p-6 text-center text-white font-headline font-bold text-2xl">
             Quase lá!
           </div>
           <div className="p-8 space-y-6 text-center">
@@ -668,7 +685,21 @@ export default function SPA() {
 }
 
 // Subcomponents for cleaner architecture
-function QuizQuestion({ title, options, onSelect }: { title: string, options: string[], onSelect: (val: string) => void }) {
+function QuizQuestion({ 
+  title, 
+  options, 
+  onSelect, 
+  stepNum, 
+  totalSteps,
+  logoUrl 
+}: { 
+  title: string, 
+  options: string[], 
+  onSelect: (val: string) => void,
+  stepNum: number,
+  totalSteps: number,
+  logoUrl: string
+}) {
   const [selected, setSelected] = useState<string | null>(null);
 
   const handleSelect = (option: string) => {
@@ -677,19 +708,39 @@ function QuizQuestion({ title, options, onSelect }: { title: string, options: st
   };
 
   return (
-    <div className="step-transition w-full max-w-xl space-y-8 md:space-y-10 py-6 md:py-10">
-      <h2 className="text-2xl md:text-4xl font-headline font-bold text-center leading-tight px-2">
-        {title}
-      </h2>
+    <div className="step-transition w-full max-w-xl space-y-6 md:space-y-8 py-4 md:py-6">
+      {/* Logo inside Quiz */}
+      <div className="flex justify-center mb-2">
+        <div className="relative w-12 h-12 md:w-14 md:h-14">
+          <Image 
+            src={logoUrl}
+            alt="Logo Divina Diversão"
+            fill
+            className="object-contain"
+          />
+        </div>
+      </div>
+
+      <div className="text-center space-y-2">
+        <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent font-bold text-xs uppercase tracking-widest">
+          Pergunta {stepNum} de {totalSteps}
+        </span>
+        <h2 className="text-2xl md:text-3xl font-headline font-bold leading-tight px-2 text-foreground">
+          {title}
+        </h2>
+      </div>
+
       <div className="grid gap-3 md:gap-4">
         {options.map((opt, i) => (
           <button
             key={i}
             onClick={() => handleSelect(opt)}
-            className={`option-button text-sm md:text-lg ${selected === opt ? 'selected' : ''}`}
+            className={`option-button text-sm md:text-lg group ${selected === opt ? 'selected' : ''}`}
           >
             <span className="flex-1 font-bold">{opt}</span>
-            <ChevronRight className={`w-5 h-5 md:w-6 md:h-6 text-primary transition-opacity ${selected === opt ? 'opacity-100' : 'opacity-30'}`} />
+            <div className={`p-2 rounded-full transition-all ${selected === opt ? 'bg-accent text-white' : 'bg-primary/10 text-primary group-hover:bg-accent group-hover:text-white'}`}>
+              <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
+            </div>
           </button>
         ))}
       </div>
