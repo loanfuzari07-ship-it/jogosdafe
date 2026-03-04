@@ -452,7 +452,7 @@ export default function SPA() {
              <div className="grid gap-4 max-w-lg mx-auto w-full">
                <button 
                 onClick={() => { logEvent('final_question_choice_a'); updateStep('final-processing'); }}
-                className="option-button group border-2 border-accent bg-accent text-white hover:bg-accent/90 text-sm md:text-lg shadow-xl"
+                className="option-button group !bg-accent !border-accent shadow-xl active:scale-[0.98] transition-all"
                >
                  <span className="flex-1 font-bold text-white">Sim, quero os jogos bíblicos</span>
                  <div className="p-2 rounded-full bg-white text-accent group-hover:translate-x-1 transition-transform">
@@ -461,9 +461,9 @@ export default function SPA() {
                </button>
                <button 
                 onClick={() => { logEvent('final_question_choice_b'); updateStep('final-processing'); }}
-                className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg"
+                className="option-button group border-2 border-primary/20 hover:border-accent text-sm md:text-lg bg-white"
                >
-                 <span className="flex-1 font-bold">Claro, quero ver como funciona</span>
+                 <span className="flex-1 font-bold text-foreground">Claro, quero ver como funciona</span>
                  <div className="p-2 rounded-full bg-primary/10 text-primary group-hover:bg-accent group-hover:text-white transition-all">
                    <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />
                  </div>
@@ -866,7 +866,7 @@ function QuizQuestion({
           <button
             key={i}
             onClick={() => handleSelect(opt)}
-            className={`option-button text-sm md:text-lg group ${selected === opt ? 'selected' : ''}`}
+            className={`option-button bg-white text-sm md:text-lg group ${selected === opt ? 'selected' : ''}`}
           >
             <span className="flex-1 font-bold">{opt}</span>
             <div className={`p-2 rounded-full transition-all ${selected === opt ? 'bg-accent text-white' : 'bg-primary/10 text-primary group-hover:bg-accent group-hover:text-white'}`}>
