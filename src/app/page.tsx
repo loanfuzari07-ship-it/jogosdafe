@@ -225,7 +225,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">especiais</span> que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos especiais que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
@@ -412,7 +412,7 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column */}
-                      <div className="bg-orange-500 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-orange-600/20 shadow-lg relative overflow-hidden text-center text-white">
+                      <div className="bg-success p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-lg relative overflow-hidden text-center text-white">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-white/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
@@ -428,7 +428,7 @@ export default function SPA() {
                             "Diversão garantida, união familiar e muita vontade de aprender sobre Deus."
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-4 text-white font-black text-base md:text-lg leading-snug">
-                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-orange-500">
+                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-success">
                                 <CheckCircle2 className="w-5 h-5" />
                               </div>
                               <span>{item}</span>
@@ -440,7 +440,7 @@ export default function SPA() {
                   </div>
 
                   {/* Reforço de Autoridade */}
-                  <div className="bg-orange-500 text-white p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner relative">
+                  <div className="bg-success text-white p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner relative">
                     <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-white shadow-xl">
                       <Zap className="w-10 h-10 fill-white" />
                     </div>
@@ -512,7 +512,7 @@ export default function SPA() {
 
         {/* FINAL PROCESSING SCREEN */}
         {state.currentStep === 'final-processing' && (
-          <div className="step-transition w-full max-w-md py-12 space-y-10 text-center px-4">
+          <div className="step-transition w-full max-md py-12 space-y-10 text-center px-4">
              <div className="space-y-8">
                 <div className="flex justify-center">
                   {finalProcessingDone ? (
@@ -753,7 +753,7 @@ export default function SPA() {
                         </li>
                       ))}
                     </ul>
-                    <div className="bg-orange-500 text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(249,115,22,0.4)] rotate-2">
+                    <div className="bg-success text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(51,168,31,0.4)] rotate-2">
                       <div className="space-y-8">
                         <div className="flex gap-6">
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
