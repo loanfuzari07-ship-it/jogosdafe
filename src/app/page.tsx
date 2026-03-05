@@ -214,7 +214,7 @@ export default function SPA() {
           <div className="step-transition text-center space-y-6 md:space-y-8 pt-0 pb-10 w-full">
              <div className="space-y-4 md:space-y-6">
                 {/* Logo Section */}
-                <div className="flex justify-center mb-0">
+                <div className="flex justify-center mb-0 mt-0">
                   <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
@@ -552,7 +552,7 @@ export default function SPA() {
             {/* HERO SECTION WITH GRADIENT */}
             <section className="bg-gradient-to-b from-accent/15 via-accent/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-12">
-                  <div className="flex justify-center mb-0">
+                  <div className="flex justify-center mb-0 mt-0">
                     <div className="relative w-24 h-24 md:w-32 md:h-32">
                       <Image 
                         src={logoImg}
@@ -705,7 +705,7 @@ export default function SPA() {
                         </div>
                         <div className="space-y-4">
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">1. Receba Agora</h4>
-                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold scholar-line-relaxed">
                             Receba todo o material no seu E-mail e <span className="text-success font-black">WhatsApp</span>
                           </p>
                         </div>
@@ -966,12 +966,12 @@ export default function SPA() {
                       size="lg" 
                       className="h-auto min-h-20 md:min-h-28 w-full md:w-[32rem] py-6 px-10 md:px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 whitespace-normal leading-tight"
                     >
-                      Quero garantir meu Kit Divina Diversão agora
+                      QUERO GARANTIR MEU KIT AGORA
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
                         <ShieldCheck className="w-5 h-5 md:w-6 md:h-6 text-success" />
-                        <span>100% Seguro</span>
+                        <span>Pagamento único • 100% Seguro</span>
                       </div>
                     </div>
                   </div>
@@ -1166,7 +1166,7 @@ function QuizQuestion({
         </button>
       </div>
 
-      <div className="flex justify-center mb-0">
+      <div className="flex justify-center mb-0 mt-0">
         <div className="relative w-20 h-20 md:w-24 md:h-24">
           <Image 
             src={logoUrl}
