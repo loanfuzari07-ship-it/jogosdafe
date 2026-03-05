@@ -156,6 +156,11 @@ export default function SPA() {
     setIsCheckoutOpen(true);
   };
 
+  const handleCheckoutRedirect = () => {
+    logEvent('click_cta_checkout_redirect');
+    window.location.href = 'https://pay.wiapy.com/3HL8yRrfWx';
+  };
+
   const currentProgress = () => {
     const steps: Step[] = ['q1', 'q2', 'q3', 'q4', 'q5'];
     const idx = steps.indexOf(state.currentStep);
@@ -234,7 +239,7 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Section - Removed Box Container */}
+                {/* Hero Image Section - Full Display */}
                 <div className="flex justify-center w-full pt-4">
                   <div className="relative w-full max-w-[600px] aspect-[4/3] mx-auto group hover:scale-[1.02] transition-transform">
                     <Image 
@@ -566,7 +571,7 @@ export default function SPA() {
                     </div>
                   </div>
                   <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">Momentos Inesquecíveis</span> com Seu Filho
+                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-normal">Momentos Inesquecíveis</span> com Seu Filho
                   </h1>
                   <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
                     Veja abaixo alguns dos jogos na prática 👇
@@ -965,7 +970,7 @@ export default function SPA() {
                       <div className="text-6xl md:text-9xl font-headline font-black text-accent drop-shadow-sm">R$ 29,90</div>
                     </div>
                     <Button 
-                      onClick={openCheckout}
+                      onClick={handleCheckoutRedirect}
                       size="lg" 
                       className="h-auto min-h-20 md:min-h-28 w-full md:w-[32rem] py-6 px-10 md:px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 whitespace-normal leading-tight"
                     >
@@ -984,7 +989,7 @@ export default function SPA() {
             {/* GUARANTEE */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
-                <div className="relative w-40 h-40 md:w-48 md:h-48 mx-auto">
+                <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia de 30 Dias"
@@ -1093,7 +1098,7 @@ export default function SPA() {
         )}
       </main>
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal (Keep for legacy or other uses, though CTA now redirects) */}
       <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
         <DialogContent className="sm:max-w-md rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="bg-accent p-8 text-center text-white font-headline font-black text-3xl">
@@ -1116,7 +1121,7 @@ export default function SPA() {
               </div>
             </div>
             <Button 
-              onClick={() => setIsCheckoutOpen(false)}
+              onClick={handleCheckoutRedirect}
               className="w-full h-16 text-xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-xl hover:scale-105 transition-transform"
             >
               Ir para Pagamento
