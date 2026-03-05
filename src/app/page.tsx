@@ -293,7 +293,12 @@ export default function SPA() {
             }
             onSelect={(val) => {
               const next: Record<string, Step> = { 'q1': 'q2', 'q2': 'q3', 'q3': 'q4', 'q4': 'q5', 'q5': 'processing' };
-              saveAnswer(state.currentStep, val, next[state.currentStep]);
+              onSelect(val);
+              setTimeout(() => {
+                const n = next[state.currentStep];
+                if (n === 'processing') startProcessing();
+                updateStep(n);
+              }, 300);
             }}
             stepNum={['q1', 'q2', 'q3', 'q4', 'q5'].indexOf(state.currentStep) + 1}
             totalSteps={5}
@@ -997,10 +1002,13 @@ export default function SPA() {
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Dúvidas Frequentes</h2>
                 <Accordion type="single" collapsible className="w-full space-y-4">
                   {[
-                    { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem com instruções claras." },
-                    { q: "Para qual idade os jogos são indicados?", a: "A maioria das atividades é focada em crianças de 4 a 12 anos, mas crianças menores podem participar com ajuda e as maiores adoram os desafios competitivos." },
-                    { q: "Como vou receber os jogos?", a: "Você receberá o acesso imediato em seu e-mail após a confirmação do pagamento. Os jogos estão em formato PDF, prontos para baixar e imprimir." },
-                    { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
+                    { q: "Esses jogos realmente ajudam as crianças a aprender a Bíblia?", a: "Sim. As crianças aprendem muito mais quando participam ativamente das histórias. Os jogos foram pensados justamente para transformar o ensino bíblico em momentos divertidos e fáceis de entender." },
+                    { q: "Preciso comprar algum material especial?", a: "Não. Os jogos são prontos para imprimir e podem ser utilizados com materiais simples que você já tem em casa, como papel, tesoura e canetas." },
+                    { q: "Para qual idade os jogos são indicados?", a: "Os jogos foram pensados principalmente para crianças de 4 a 12 anos, podendo ser adaptados facilmente para diferentes idades." },
+                    { q: "Eu preciso ter experiência ensinando a Bíblia?", a: "Não. Os jogos são simples e fáceis de aplicar. Mesmo que você nunca tenha ensinado antes, conseguirá usar as atividades sem dificuldade." },
+                    { q: "Como recebo o material?", a: "Assim que o pagamento for confirmado, você receberá o material digital diretamente no seu e-mail e também pelo WhatsApp. Além disso, você receberá um guia simples ensinando como imprimir os jogos corretamente para começar a usar com seu filho." },
+                    { q: "Por quanto tempo terei acesso?", a: "O material é seu e poderá ser utilizado sempre que quiser. Você poderá baixar e imprimir os jogos quantas vezes desejar." },
+                    { q: "E se eu não gostar?", a: "Você terá 30 dias de garantia. Se por qualquer motivo achar que o material não é para você, basta solicitar o reembolso dentro desse período." }
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem] bg-white">
                       <AccordionTrigger className="text-lg md:text-2xl font-black hover:text-accent text-left no-underline">{item.q}</AccordionTrigger>
@@ -1105,7 +1113,7 @@ function QuizQuestion({
 
   const handleSelect = (option: string) => {
     setSelected(option);
-    setTimeout(() => onSelect(option), 300);
+    onSelect(option);
   };
 
   return (
@@ -1164,4 +1172,3 @@ function QuizQuestion({
     </div>
   );
 }
-
