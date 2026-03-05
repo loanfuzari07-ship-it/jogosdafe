@@ -562,7 +562,7 @@ export default function SPA() {
                     </div>
                   </div>
                   <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">Momentos Inesquecíveis</span> com Seu Filho
+                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">Momentos Inesquecíveis</span> com Seu Filho
                   </h1>
                   <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
                     Veja abaixo alguns dos jogos na prática 👇
@@ -970,7 +970,7 @@ export default function SPA() {
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
-                <div className="relative w-48 h-48 mx-auto">
+                <div className="relative w-64 h-64 md:w-48 md:h-48 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia de 30 Dias"
@@ -1077,16 +1077,6 @@ export default function SPA() {
                   </div>
                </div>
             </footer>
-
-            {/* Mobile Sticky CTA */}
-            <div className="fixed bottom-0 left-0 w-full p-4 z-50 md:hidden bg-white/80 backdrop-blur-md border-t-2 border-primary/20">
-               <Button 
-                 onClick={scrollToOffer}
-                 className="w-full h-16 text-xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-2xl"
-               >
-                 Quero acesso agora
-               </Button>
-            </div>
           </div>
         )}
       </main>
