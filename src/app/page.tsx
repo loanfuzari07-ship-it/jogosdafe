@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -173,6 +174,7 @@ export default function SPA() {
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl || '';
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl || '';
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
+  const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl || '';
 
   // Online Games Bonus Images
   const onlineGames = [
@@ -231,7 +233,7 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-new-imgur')?.imageUrl || ''}
+                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
@@ -904,9 +906,22 @@ export default function SPA() {
                   
                   <div className="space-y-4 md:space-y-6 relative z-10">
                     <div className="space-y-2">
-                      <p className="text-accent font-black text-lg md:text-2xl uppercase tracking-wider">Opção 1 (minha recomendação)</p>
-                      <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">Garanta agora seu acesso ao Kit Divina Diversão</h2>
+                      <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
+                        Garanta agora seu acesso ao <span className="text-orange-500">Kit Divina Diversão</span>
+                      </h2>
                     </div>
+
+                    {/* New Highlight Image */}
+                    <div className="relative w-full aspect-[16/9] max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl">
+                       <Image 
+                         src={offerDisplayImg}
+                         alt="Kit Divina Diversão"
+                         fill
+                         className="object-cover"
+                         sizes="(max-width: 768px) 100vw, 896px"
+                       />
+                    </div>
+
                     <p className="font-black text-accent tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full">Oferta Especial de Lançamento</p>
                   </div>
 

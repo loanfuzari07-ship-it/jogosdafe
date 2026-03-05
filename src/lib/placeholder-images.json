@@ -161,6 +161,12 @@
       "description": "Jogo Online José do Egito",
       "imageUrl": "https://i.imgur.com/r3RfxPw.png",
       "imageHint": "ancient egypt"
+    },
+    {
+      "id": "offer-display",
+      "description": "Display dos itens do Kit Divina Diversão",
+      "imageUrl": "https://i.imgur.com/nZglMkp.png",
+      "imageHint": "biblical kit"
     }
   ]
 }
