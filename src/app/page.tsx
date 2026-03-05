@@ -219,7 +219,7 @@ export default function SPA() {
                   <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
-                      alt="Logo Divina Diversão"
+                      alt="Logo Kit Divina Diversão"
                       fill
                       className="object-contain"
                       priority
@@ -234,16 +234,16 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Section */}
+                {/* Hero Image Section - Removed Box Container */}
                 <div className="flex justify-center w-full pt-4">
-                  <div className="relative w-full max-w-[500px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white mx-auto group hover:scale-[1.02] transition-transform">
+                  <div className="relative w-full max-w-[600px] aspect-[4/3] mx-auto group hover:scale-[1.02] transition-transform">
                     <Image 
                       src={heroImg}
                       alt="Kit Divina Diversão Hero"
                       fill
                       className="object-contain"
                       priority
-                      sizes="(max-width: 768px) 100vw, 500px"
+                      sizes="(max-width: 768px) 100vw, 600px"
                     />
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export default function SPA() {
                   <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
-                      alt="Logo Divina Diversão"
+                      alt="Logo Kit Divina Diversão"
                       fill
                       className="object-contain"
                       priority
@@ -418,7 +418,7 @@ export default function SPA() {
                         </ul>
                       </div>
 
-                      {/* Depois Column - Verde Suave */}
+                      {/* Depois Column */}
                       <div className="bg-secondary/10 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
@@ -446,7 +446,7 @@ export default function SPA() {
                     </div>
                   </div>
 
-                  {/* Reforço de Autoridade - Verde Suave */}
+                  {/* Reforço de Autoridade */}
                   <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
@@ -483,7 +483,7 @@ export default function SPA() {
                <div className="relative w-24 h-24 md:w-32 md:h-32">
                  <Image 
                    src={logoImg}
-                   alt="Logo Divina Diversão"
+                   alt="Logo Kit Divina Diversão"
                    fill
                    className="object-contain"
                    priority
@@ -552,14 +552,14 @@ export default function SPA() {
         {state.currentStep === 'sales-page' && (
           <div className="step-transition w-full" ref={salesPageRef}>
             
-            {/* HERO SECTION WITH GRADIENT */}
+            {/* HERO SECTION */}
             <section className="bg-gradient-to-b from-accent/15 via-accent/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-12">
                   <div className="flex justify-center mb-0 mt-0">
                     <div className="relative w-24 h-24 md:w-32 md:h-32">
                       <Image 
                         src={logoImg}
-                        alt="Logo Divina Diversão"
+                        alt="Logo Kit Divina Diversão"
                         fill
                         className="object-contain"
                       />
@@ -591,7 +591,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* WHAT YOU GET - WHITE BACKGROUND */}
+            {/* WHAT YOU GET */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-6">
@@ -695,7 +695,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* HOW IT WORKS - BACKGROUND COLOR */}
+            {/* HOW IT WORKS */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">E é tudo muito simples...</h2>
@@ -708,7 +708,7 @@ export default function SPA() {
                         </div>
                         <div className="space-y-4">
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">1. Receba Agora</h4>
-                          <p className="text-foreground/70 text-lg md:text-xl font-bold scholar-line-relaxed">
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
                             Receba todo o material no seu E-mail e <span className="text-success font-black">WhatsApp</span>
                           </p>
                         </div>
@@ -748,7 +748,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* BENEFITS - WHITE BACKGROUND */}
+            {/* BENEFITS */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Divina Diversão foi criado exatamente para:</h2>
@@ -791,7 +791,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* TESTIMONIALS - BACKGROUND COLOR */}
+            {/* TESTIMONIALS */}
             <section className="bg-background py-16 md:py-24 px-4 text-center">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
@@ -810,7 +810,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* BONUS - WHITE BACKGROUND */}
+            {/* BONUS */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-4">
@@ -915,7 +915,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* OFFER BOX - BACKGROUND COLOR TO SEPARATE FROM BONUS */}
+            {/* OFFER BOX */}
             <section id="offer" ref={offerRef} className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
                   <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
@@ -925,8 +925,8 @@ export default function SPA() {
                       Garanta agora seu Kit Divina Diversão
                     </h2>
 
-                    {/* Full Image Display */}
-                    <div className="relative w-full aspect-[4/3]">
+                    {/* Full Image Display - Width Total Mobile */}
+                    <div className="relative w-full aspect-[4/3] -mx-4 md:mx-0 w-[calc(100%+2rem)] md:w-full">
                        <Image 
                          src={offerDisplayImg}
                          alt="Kit Divina Diversão"
@@ -981,7 +981,7 @@ export default function SPA() {
                </div>
             </section>
 
-            {/* GUARANTEE - WHITE BACKGROUND */}
+            {/* GUARANTEE */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
                 <div className="relative w-40 h-40 md:w-48 md:h-48 mx-auto">
@@ -1001,7 +1001,7 @@ export default function SPA() {
               </div>
             </section>
 
-            {/* FAQ - BACKGROUND COLOR */}
+            {/* FAQ */}
             <section className="bg-background py-16 md:py-24 px-4">
               <div className="max-w-4xl mx-auto space-y-12 md:space-y-20">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Dúvidas Frequentes</h2>
@@ -1053,7 +1053,7 @@ export default function SPA() {
                   <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
-                      alt="Logo Divina Diversão"
+                      alt="Logo Kit Divina Diversão"
                       fill
                       className="object-contain"
                     />
@@ -1066,7 +1066,6 @@ export default function SPA() {
                </div>
 
                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 border-y border-white/10 py-12">
-                  {/* Links Column */}
                   <div className="space-y-6">
                     <h4 className="text-lg font-black uppercase tracking-widest opacity-60">Links</h4>
                     <ul className="space-y-4">
@@ -1075,7 +1074,6 @@ export default function SPA() {
                     </ul>
                   </div>
 
-                  {/* Support Column */}
                   <div className="space-y-6">
                     <h4 className="text-lg font-black uppercase tracking-widest opacity-60">Suporte</h4>
                     <ul className="space-y-4">
@@ -1173,7 +1171,7 @@ function QuizQuestion({
         <div className="relative w-20 h-20 md:w-24 md:h-24">
           <Image 
             src={logoUrl}
-            alt="Logo Divina Diversão"
+            alt="Logo Kit Divina Diversão"
             fill
             className="object-contain"
           />
