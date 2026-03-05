@@ -29,7 +29,8 @@ import {
   Sparkles,
   Smartphone,
   Monitor,
-  Tablet
+  Tablet,
+  Check
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -412,11 +413,11 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column - Verde Suave */}
-                      <div className="bg-secondary/20 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/30 shadow-lg relative overflow-hidden text-center">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/30 rounded-bl-full -mr-12 -mt-12" />
+                      <div className="bg-secondary/10 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
-                          <div className="bg-secondary/40 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
-                            <CheckCircle2 className="w-8 h-8 text-foreground" />
+                          <div className="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
+                            <Check className="w-8 h-8 text-secondary" />
                           </div>
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground tracking-wide uppercase">Depois</h4>
                         </div>
@@ -428,8 +429,8 @@ export default function SPA() {
                             "Diversão garantida, união familiar e muita vontade de aprender sobre Deus."
                           ].map((item, i) => (
                             <li key={i} className="flex items-start gap-4 text-foreground font-black text-base md:text-lg leading-snug">
-                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-secondary-foreground">
-                                <CheckCircle2 className="w-5 h-5" />
+                              <div className="bg-white rounded-full p-1.5 mt-0.5 shadow-sm text-secondary">
+                                <Check className="w-5 h-5" />
                               </div>
                               <span>{item}</span>
                             </li>
@@ -440,7 +441,7 @@ export default function SPA() {
                   </div>
 
                   {/* Reforço de Autoridade - Verde Suave */}
-                  <div className="bg-secondary/20 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/20 relative">
+                  <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
                     </div>
@@ -1163,3 +1164,4 @@ function QuizQuestion({
     </div>
   );
 }
+
