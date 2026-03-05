@@ -166,6 +166,7 @@ export default function SPA() {
   if (!isMounted) return null;
 
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || '';
+  const heroImg = PlaceHolderImages.find(img => img.id === 'hero-new-imgur')?.imageUrl || 'https://i.imgur.com/5O1BtKA.png';
   const isSalesPage = state.currentStep === 'sales-page';
 
   // Vitrine Images
@@ -233,21 +234,18 @@ export default function SPA() {
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Vturb Video Player */}
+                {/* Hero Image Section */}
                 <div className="flex justify-center w-full pt-4">
-                  <div 
-                    className="w-full max-w-[400px]"
-                    dangerouslySetInnerHTML={{
-                      __html: `
-                        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script> 
-                        <div id="ifr_69a9bdfe6975d631dcdff295_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> 
-                          <div style="position: relative; padding: 133.33333333333331% 0 0 0;" id="ifr_69a9bdfe6975d631dcdff295_aspect"> 
-                            <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_69a9bdfe6975d631dcdff295" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/15c55340-cc1a-4abb-9c8a-da5918cd9642/players/69a9bdfe6975d631dcdff295/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
-                          </div> 
-                        </div>
-                      `
-                    }}
-                  />
+                  <div className="relative w-full max-w-[500px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white mx-auto group hover:scale-[1.02] transition-transform">
+                    <Image 
+                      src={heroImg}
+                      alt="Kit Divina Diversão Hero"
+                      fill
+                      className="object-contain"
+                      priority
+                      sizes="(max-width: 768px) 100vw, 500px"
+                    />
+                  </div>
                 </div>
              </div>
              
