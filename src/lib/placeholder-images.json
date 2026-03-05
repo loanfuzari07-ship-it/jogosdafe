@@ -101,6 +101,24 @@
       "description": "Jogo Bíblico 13",
       "imageUrl": "https://i.imgur.com/xBqf6ap.png",
       "imageHint": "biblical game"
+    },
+    {
+      "id": "bonus-1",
+      "description": "Álbum de Figurinhas Heróis da Fé",
+      "imageUrl": "https://i.imgur.com/UkDozZR.png",
+      "imageHint": "biblical stickers album"
+    },
+    {
+      "id": "bonus-2",
+      "description": "Meu Primeiro Guia de Oração",
+      "imageUrl": "https://i.imgur.com/CFS8rJH.png",
+      "imageHint": "prayer guide for kids"
+    },
+    {
+      "id": "bonus-3",
+      "description": "Cartões de Memorização",
+      "imageUrl": "https://i.imgur.com/Kmm6K7f.png",
+      "imageHint": "bible memory cards"
     }
   ]
 }

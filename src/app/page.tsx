@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -164,6 +165,11 @@ export default function SPA() {
 
   // Vitrine Images
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
+  
+  // Bonus Images
+  const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl || '';
+  const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl || '';
+  const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
@@ -200,7 +206,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos especiais que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">especiais</span> que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
@@ -773,20 +779,45 @@ export default function SPA() {
             {/* BONUS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Bônus Exclusivos para Você</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                  <div className="text-center space-y-4">
+                    <h2 className="text-3xl md:text-6xl font-headline font-black">Bônus Exclusivos para Você</h2>
+                    <p className="text-xl md:text-2xl text-foreground/70 font-bold">Levando hoje você garante alguns bônus especiais:</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                     {[
-                      { icon: <PlusCircle />, title: "10 Atividades Bíblicas Extras", desc: "Ainda mais formas de manter os pequenos envolvidos por semanas seguidas." },
-                      { icon: <Heart />, title: "Cartões de Versículos para Crianças", desc: "Versículos curtos e marcantes para memorizar em qualquer lugar com ilustrações lindas." }
+                      { 
+                        id: 'bonus-1',
+                        title: "Albúm de Figurinhas Heróis da Fé", 
+                        desc: "Figurinhas Incríveis para colar, aprender e se inspirar! Com todos os considerados Heróis da Fé",
+                        img: bonus1Img
+                      },
+                      { 
+                        id: 'bonus-2',
+                        title: "Meu Primeiro Guia de Oração", 
+                        desc: "Um super guia divertido ensinando a criança a orar, com atividades para desenvolver o Espiritual.",
+                        img: bonus2Img
+                      },
+                      { 
+                        id: 'bonus-3',
+                        title: "Cartões de Memorização", 
+                        desc: "Cartões de memorização Bíblica, para sua criança ter a Palavra de Deus na ponta da língua.",
+                        img: bonus3Img
+                      }
                     ].map((bonus, i) => (
-                      <div key={i} className="bg-background p-10 md:p-14 rounded-[3rem] border-4 border-primary border-dashed relative shadow-2xl hover:scale-[1.02] transition-transform">
-                        <div className="absolute -top-6 -left-6 bg-primary text-foreground font-black px-6 py-2 rounded-full text-sm md:text-base shadow-lg z-10">BÔNUS EXCLUSIVO {i+1}</div>
-                        <div className="space-y-6">
-                          <div className="text-primary bg-primary/10 w-20 h-20 rounded-3xl flex items-center justify-center shadow-inner">
-                            {React.cloneElement(bonus.icon as React.ReactElement, { className: "w-10 h-10 md:w-12 md:h-12" })}
+                      <div key={i} className="bg-background p-8 rounded-[3rem] border-4 border-primary border-dashed relative shadow-2xl hover:scale-[1.02] transition-transform flex flex-col items-center">
+                        <div className="absolute -top-6 -left-6 bg-primary text-foreground font-black px-6 py-2 rounded-full text-sm md:text-base shadow-lg z-10">BÔNUS {i+1}</div>
+                        <div className="space-y-6 w-full text-center">
+                          <div className="relative w-full aspect-square rounded-[2rem] overflow-hidden shadow-xl border-4 border-white mb-6">
+                             <Image 
+                               src={bonus.img}
+                               alt={bonus.title}
+                               fill
+                               className="object-cover"
+                               sizes="(max-width: 768px) 100vw, 33vw"
+                             />
                           </div>
-                          <h4 className="text-2xl md:text-4xl font-headline font-black">{bonus.title}</h4>
-                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">{bonus.desc}</p>
+                          <h4 className="text-2xl md:text-3xl font-headline font-black leading-tight">{bonus.title}</h4>
+                          <p className="text-foreground/70 text-lg font-bold leading-relaxed">{bonus.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -807,8 +838,9 @@ export default function SPA() {
                   <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
                     {[
                       "30 Jogos Bíblicos Para Imprimir",
-                      "Bônus: 10 Atividades Bíblicas Extras",
-                      "Bônus: Cartões de Versículos para Crianças"
+                      "Bônus: Albúm de Figurinhas Heróis da Fé",
+                      "Bônus: Meu Primeiro Guia de Oração",
+                      "Bônus: Cartões de Memorização Bíblica"
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-4 text-left bg-white p-6 rounded-[2rem] shadow-md border-2 border-primary/5">
                         <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" />
@@ -847,10 +879,12 @@ export default function SPA() {
                 <div className="bg-success/10 w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center mx-auto shadow-inner">
                   <ShieldCheck className="w-14 h-14 md:w-20 md:h-20 text-success" />
                 </div>
-                <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 7 dias</h2>
-                <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 presidential leading-relaxed">
-                  Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 7 dias. Simples e sem burocracia.
-                </p>
+                <div className="space-y-4">
+                  <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 7 dias</h2>
+                  <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 presidential leading-relaxed">
+                    Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 7 dias. Simples e sem burocracia.
+                  </p>
+                </div>
               </div>
             </section>
 
