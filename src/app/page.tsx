@@ -257,7 +257,7 @@ export default function SPA() {
                 </div>
                 <div className="flex items-center gap-4 text-left">
                    <div className="bg-secondary/20 p-2 rounded-xl"><Heart className="w-6 h-6 text-secondary" /></div>
-                   <span className="font-bold text-foreground text-base md:text-lg">Perfeito para momentos especiais em família</span>
+                   <span className="font-bold text-foreground text-base md:text-lg">Perfeito para momentos em família</span>
                 </div>
              </div>
 
@@ -416,7 +416,7 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column - Verde Suave */}
-                      <div className="bg-secondary/10 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
+                      <div className="bg-secondary/20 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
@@ -444,7 +444,7 @@ export default function SPA() {
                   </div>
 
                   {/* Reforço de Autoridade - Verde Suave */}
-                  <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
+                  <div className="bg-secondary/20 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
                     </div>
@@ -962,12 +962,10 @@ export default function SPA() {
                     >
                       Comprar agora
                     </Button>
-                    <div className="flex flex-col items-center gap-3">
-                      <p className="text-sm md:text-lg font-black flex items-center justify-center gap-2 text-muted-foreground bg-white/40 px-6 py-2 rounded-full">
-                        <Check className="w-5 h-5 text-success" /> Pagamento único
-                      </p>
-                      <div className="flex items-center gap-2 text-success font-black text-xs md:text-sm">
-                        <ShieldCheck className="w-4 h-4" /> Pagamento 100% Seguro
+                    <div className="flex justify-center">
+                      <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
+                        <ShieldCheck className="w-5 h-5 md:w-6 md:h-6" />
+                        <span>Pagamento único • 100% Seguro</span>
                       </div>
                     </div>
                   </div>
