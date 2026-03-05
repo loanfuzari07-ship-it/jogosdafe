@@ -957,7 +957,7 @@ export default function SPA() {
 
                   <div className="space-y-8 relative z-10">
                     <div className="space-y-2">
-                      <span className="text-muted-foreground line-through text-xl md:text-2xl font-bold">De R$ 67,00 por apenas</span>
+                      <span className="text-muted-foreground line-through text-xl md:text-2xl font-bold">De R$ 127,00 por apenas</span>
                       <div className="text-6xl md:text-9xl font-headline font-black text-accent drop-shadow-sm">R$ 29,90</div>
                     </div>
                     <Button 
