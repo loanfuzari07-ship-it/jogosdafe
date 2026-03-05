@@ -1035,7 +1035,7 @@ export default function SPA() {
 
             {/* Footer */}
             <footer className="bg-accent py-16 md:py-24 px-4 text-white space-y-12">
-               <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-6">
+               <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-4">
                   <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
@@ -1044,7 +1044,11 @@ export default function SPA() {
                       className="object-contain"
                     />
                   </div>
-                  <p className="font-black text-white font-headline text-4xl md:text-5xl">Kit Divina Diversão</p>
+                  <div className="space-y-2">
+                    <p className="font-black text-white font-headline text-4xl md:text-5xl">Kit Divina Diversão</p>
+                    <p className="text-lg font-bold">© 2026 Todos os direitos reservados.</p>
+                    <p className="text-sm font-medium opacity-80">Ensinando a Palavra de forma divertida e em família.</p>
+                  </div>
                </div>
 
                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 border-y border-white/10 py-12">
@@ -1071,11 +1075,6 @@ export default function SPA() {
                       </li>
                     </ul>
                   </div>
-               </div>
-
-               <div className="max-w-6xl mx-auto text-center space-y-4">
-                 <p className="text-lg font-bold">© 2026 Todos os direitos reservados.</p>
-                 <p className="text-sm font-medium opacity-60">Ensinando a Palavra de forma divertida e em família.</p>
                </div>
             </footer>
 
