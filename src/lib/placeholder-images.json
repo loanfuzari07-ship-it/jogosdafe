@@ -77,6 +77,30 @@
       "description": "Jogo Bíblico 9",
       "imageUrl": "https://i.imgur.com/36Sk0fJ.png",
       "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-10",
+      "description": "Jogo Bíblico 10",
+      "imageUrl": "https://i.imgur.com/Z5WBoyP.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-11",
+      "description": "Jogo Bíblico 11",
+      "imageUrl": "https://i.imgur.com/VtY5dY1.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-12",
+      "description": "Jogo Bíblico 12",
+      "imageUrl": "https://i.imgur.com/13Yj6CS.png",
+      "imageHint": "biblical game"
+    },
+    {
+      "id": "vitrine-13",
+      "description": "Jogo Bíblico 13",
+      "imageUrl": "https://i.imgur.com/xBqf6ap.png",
+      "imageHint": "biblical game"
     }
   ]
 }
