@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -226,7 +227,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">especiais</span> que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
@@ -748,7 +749,7 @@ export default function SPA() {
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Divina Diversão foi criado exatamente para:</h2>
-                  <div className="grid lg:grid-cols-2 gap-12 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <ul className="space-y-6 md:space-y-8">
                       {[
                         "Tornar o aprendizado da Bíblia mais interessante",
@@ -922,7 +923,7 @@ export default function SPA() {
                     </h2>
 
                     {/* Full Image Display - Enlarged for Mobile */}
-                    <div className="relative w-[116%] -mx-[8%] md:w-full md:mx-auto aspect-[4/3]">
+                    <div className="relative w-full aspect-[4/3]">
                        <Image 
                          src={offerDisplayImg}
                          alt="Kit Divina Diversão"
