@@ -225,7 +225,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos especiais que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
@@ -303,7 +303,7 @@ export default function SPA() {
 
         {/* PROCESSING SCREEN */}
         {state.currentStep === 'processing' && (
-          <div className="step-transition w-full max-w-md py-10 space-y-10 text-center">
+          <div className="step-transition text-center space-y-10 w-full max-w-md py-10">
              <div className="space-y-4">
                <h2 className="text-2xl md:text-3xl font-headline font-black text-foreground">Analisando suas respostas...</h2>
                <div className="relative h-4 bg-white/50 rounded-full overflow-hidden shadow-inner">
@@ -470,7 +470,7 @@ export default function SPA() {
 
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
-          <div className="step-transition w-full max-2xl py-10 space-y-10 text-center">
+          <div className="step-transition text-center space-y-10 w-full max-2xl py-10">
              {/* Logo Section */}
              <div className="flex justify-center mb-0">
                <div className="relative w-24 h-24 md:w-32 md:h-32">
@@ -512,7 +512,7 @@ export default function SPA() {
 
         {/* FINAL PROCESSING SCREEN */}
         {state.currentStep === 'final-processing' && (
-          <div className="step-transition w-full max-md py-12 space-y-10 text-center px-4">
+          <div className="step-transition text-center px-4 py-12 space-y-10 w-full max-md">
              <div className="space-y-8">
                 <div className="flex justify-center">
                   {finalProcessingDone ? (
@@ -707,7 +707,7 @@ export default function SPA() {
                         </div>
                         <div className="space-y-4">
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">2. Imprima Fácil</h4>
-                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold relaxed">
                             Enviamos junto um guia simples de como imprimir e guardar pra não ter erros.
                           </p>
                         </div>
@@ -778,7 +778,7 @@ export default function SPA() {
             {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pacientes que já transformaram seus lares:</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Famílias que já transformaram seus lares:</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                     {[
                       "Meu filho de 6 anos começou a pedir para fazer as atividades todo sábado!",
