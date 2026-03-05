@@ -470,7 +470,7 @@ export default function SPA() {
 
         {/* FINAL QUESTION */}
         {state.currentStep === 'final-q' && (
-          <div className="step-transition w-full max-w-2xl py-10 space-y-10 text-center">
+          <div className="step-transition w-full max-2xl py-10 space-y-10 text-center">
              {/* Logo Section */}
              <div className="flex justify-center mb-0">
                <div className="relative w-24 h-24 md:w-32 md:h-32">
@@ -929,11 +929,15 @@ export default function SPA() {
 
                   <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
                     {[
-                      "30 Jogos Bíblicos Para Imprimir",
-                      "6 Jogos Online Interativos (MEGA BÔNUS)",
+                      "+30 Jogos Bíblicos Para Imprimir",
                       "Bônus: Albúm de Figurinhas Heróis da Fé",
                       "Bônus: Meu Primeiro Guia de Oração",
-                      "Bônus: Cartões de Memorização Bíblica"
+                      "Bônus: Cartões de Memorização Bíblica",
+                      "6 Jogos Bíblicos Online Interativos (MEGA BÔNUS)",
+                      "Suporte",
+                      "Guia Simples de Como Imprimir",
+                      "30 Dias de Garantia",
+                      "Acesso Vitalício"
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-4 text-left bg-white p-6 rounded-[2rem] shadow-md border-2 border-primary/5">
                         <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" />
