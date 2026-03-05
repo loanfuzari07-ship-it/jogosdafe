@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -733,7 +732,7 @@ export default function SPA() {
             {/* BENEFITS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Os Jogos Bíblicos foram criados exatamente para:</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Divina Diversão foi criado exatamente para:</h2>
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <ul className="space-y-6 md:space-y-8">
                       {[
@@ -904,7 +903,10 @@ export default function SPA() {
                   <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
                   
                   <div className="space-y-4 md:space-y-6 relative z-10">
-                    <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">Garanta seu acesso hoje</h2>
+                    <div className="space-y-2">
+                      <p className="text-accent font-black text-lg md:text-2xl uppercase tracking-wider">Opção 1 (minha recomendação)</p>
+                      <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">Garanta agora seu acesso ao Kit Divina Diversão</h2>
+                    </div>
                     <p className="font-black text-accent tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full">Oferta Especial de Lançamento</p>
                   </div>
 
@@ -1080,7 +1082,7 @@ function QuizQuestion({
   };
 
   return (
-    <div className="step-transition w-full max-w-xl space-y-8 md:space-y-12 py-4 md:py-6">
+    <div className="step-transition w-full max-xl space-y-8 md:space-y-12 py-4 md:py-6">
       {/* Restart Link (Quiz Only) */}
       <div className="absolute top-6 right-6 z-10">
         <button 
