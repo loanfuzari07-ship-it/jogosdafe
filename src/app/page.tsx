@@ -226,7 +226,7 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
@@ -911,8 +911,8 @@ export default function SPA() {
                       Garanta agora seu acesso ao <span className="text-accent">Kit Divina Diversão</span>
                     </h2>
 
-                    {/* Full Image Display - Removed frame container */}
-                    <div className="relative w-full aspect-[4/3] mx-auto">
+                    {/* Full Image Display - Enlarged for Mobile */}
+                    <div className="relative w-[116%] -mx-[8%] md:w-full md:mx-auto aspect-[4/3]">
                        <Image 
                          src={offerDisplayImg}
                          alt="Kit Divina Diversão"
@@ -970,7 +970,7 @@ export default function SPA() {
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
-                <div className="relative w-64 h-64 md:w-48 md:h-48 mx-auto">
+                <div className="relative w-40 h-40 md:w-48 md:h-48 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia de 30 Dias"
