@@ -173,6 +173,12 @@
       "description": "Selo de Garantia",
       "imageUrl": "https://i.imgur.com/BEeSmlX.png",
       "imageHint": "guarantee badge"
+    },
+    {
+      "id": "testimonials-full",
+      "description": "Depoimentos de clientes",
+      "imageUrl": "https://i.imgur.com/FemZeF5.png",
+      "imageHint": "customer reviews"
     }
   ]
 }

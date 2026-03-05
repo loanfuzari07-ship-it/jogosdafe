@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -177,6 +176,7 @@ export default function SPA() {
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl || '';
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl || '';
+  const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl || '';
 
   // Online Games Bonus Images
   const onlineGames = [
@@ -781,20 +781,16 @@ export default function SPA() {
 
             {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
-               <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Famílias que já transformaram seus lares:</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
-                    {[
-                      "Meu filho de 6 anos começou a pedir para fazer as atividades todo sábado!",
-                      "Finalmente um jeito simples de viver a Bíblia em casa sem complicação.",
-                      "Foi só imprimir e já virou nosso momento favorito em família da semana.",
-                      "As histórias ficaram muito mais fáceis de conversar. Ele entende tudo!"
-                    ].map((quote, i) => (
-                      <div key={i} className="bg-white p-10 rounded-[3rem] relative shadow-inner group hover:bg-accent/5 transition-colors">
-                        <Star className="absolute top-8 right-8 text-primary fill-primary w-6 h-6 md:w-8 md:h-8 animate-pulse" />
-                        <p className="text-lg md:text-2xl italic font-bold leading-relaxed text-foreground/80">"{quote}"</p>
-                      </div>
-                    ))}
+               <div className="max-w-6xl mx-auto space-y-12 md:space-y-20 text-center">
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
+                  <div className="relative w-full aspect-[16/9] max-w-4xl mx-auto">
+                    <Image 
+                      src={testimonialsImg}
+                      alt="Depoimentos de clientes"
+                      fill
+                      className="object-contain rounded-[3rem] shadow-2xl"
+                      sizes="(max-width: 768px) 100vw, 896px"
+                    />
                   </div>
                </div>
             </section>
@@ -909,14 +905,12 @@ export default function SPA() {
                <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
                   <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
                   
-                  <div className="space-y-4 md:space-y-6 relative z-10">
-                    <div className="space-y-2">
-                      <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                        Garanta agora seu acesso ao <span className="text-accent">Kit Divina Diversão</span>
-                      </h2>
-                    </div>
+                  <div className="space-y-4 md:space-y-6 relative z-10 text-center">
+                    <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
+                      Garanta agora seu acesso ao <span className="text-accent">Kit Divina Diversão</span>
+                    </h2>
 
-                    {/* Full Image Display */}
+                    {/* Full Image Display - Removed frame container */}
                     <div className="relative w-full aspect-[4/3] mx-auto">
                        <Image 
                          src={offerDisplayImg}
@@ -974,8 +968,8 @@ export default function SPA() {
 
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
-              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background p-12 md:p-20 rounded-[4rem] shadow-2xl border-4 border-success/10">
-                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto">
+              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 p-12 md:p-20">
+                <div className="relative w-32 h-32 md:w-48 md:h-48 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia de 30 Dias"
@@ -998,13 +992,34 @@ export default function SPA() {
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Dúvidas Frequentes</h2>
                 <Accordion type="single" collapsible className="w-full space-y-4">
                   {[
-                    { q: "Esses jogos realmente ajudam as crianças a aprender a Bíblia?", a: "Sim. As crianças aprendem muito mais quando participam ativamente das histórias. Os jogos foram pensados justamente para transformar o ensino bíblico em momentos divertidos e fáceis de entender." },
-                    { q: "Preciso comprar algum material especial?", a: "Não. Os jogos são prontos para imprimir e podem ser utilizados com materiais simples que você já tem em casa, como papel, tesoura e canetas." },
-                    { q: "Para qual idade os jogos são indicados?", a: "Os jogos foram pensados principalmente para crianças de 4 a 12 anos, podendo ser adaptados facilmente para diferentes idades." },
-                    { q: "Eu preciso ter experiência ensinando a Bíblia?", a: "Não. Os jogos são simples e fáceis de aplicar. Mesmo que você nunca tenha ensinado antes, conseguirá usar as atividades sem dificuldade." },
-                    { q: "Como recebo o material?", a: "Assim que o pagamento for confirmado, você receberá o material digital diretamente no seu e-mail e também pelo WhatsApp. Além disso, você receberá um guia simples ensinando como imprimir os jogos corretamente para começar a usar com seu filho." },
-                    { q: "Por quanto tempo terei acesso?", a: "O material é seu e poderá ser utilizado sempre que quiser. Você poderá baixar e imprimir os jogos quantas vezes desejar." },
-                    { q: "E se eu não gostar?", a: "Você terá 30 dias de garantia. Se por qualquer motivo achar que o material não é para você, basta solicitar o reembolso dentro desse período." }
+                    { 
+                      q: "Esses jogos realmente ajudam as crianças a aprender a Bíblia?", 
+                      a: "Sim. As crianças aprendem muito mais quando participam ativamente das histórias. Os jogos foram pensados justamente para transformar o ensino bíblico em momentos divertidos e fáceis de entender." 
+                    },
+                    { 
+                      q: "Preciso comprar algum material especial?", 
+                      a: "Não. Os jogos são prontos para imprimir e podem ser utilizados com materiais simples que você já tem em casa, como papel, tesoura e canetas." 
+                    },
+                    { 
+                      q: "Para qual idade os jogos são indicados?", 
+                      a: "Os jogos foram pensados principalmente para crianças de 4 a 12 anos, podendo ser adaptados facilmente para diferentes idades." 
+                    },
+                    { 
+                      q: "Eu preciso ter experiência ensinando a Bíblia?", 
+                      a: "Não. Os jogos são simples e fáceis de aplicar. Mesmo que você nunca tenha ensinado antes, conseguirá usar as atividades sem dificuldade." 
+                    },
+                    { 
+                      q: "Como recebo o material?", 
+                      a: "Assim que o pagamento for confirmado, você receberá o material digital diretamente no seu e-mail e também pelo WhatsApp.\n\nAlém disso, você receberá um guia simples ensinando como imprimir os jogos corretamente para começar a usar com seu filho." 
+                    },
+                    { 
+                      q: "Por quanto tempo terei acesso?", 
+                      a: "O material é seu e poderá ser utilizado sempre que quiser. Você poderá baixar e imprimir os jogos quantas vezes desejar." 
+                    },
+                    { 
+                      q: "E se eu não gostar?", 
+                      a: "Você terá 30 dias de garantia. Se por qualquer motivo achar que o material não é para você, basta solicitar o reembolso dentro desse período." 
+                    }
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem] bg-white">
                       <AccordionTrigger className="text-lg md:text-2xl font-black hover:text-accent text-left no-underline">{item.q}</AccordionTrigger>
@@ -1066,7 +1081,7 @@ export default function SPA() {
                 </div>
                 <div className="h-1 bg-primary/10 rounded-full" />
                 <div className="flex justify-between text-sm text-muted-foreground font-black uppercase tracking-widest">
-                  <span>Acesso imediato</span>
+                  <span>Pagamento único</span>
                   <span className="text-success">Garantido</span>
                 </div>
               </div>
