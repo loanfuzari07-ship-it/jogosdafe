@@ -959,7 +959,7 @@ export default function SPA() {
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
-                        <ShieldCheck className="w-5 h-5 md:w-6 md:h-6" />
+                        <ShieldCheck className="w-5 h-5 md:w-6 md:h-6 text-success" />
                         <span>Pagamento único • 100% Seguro</span>
                       </div>
                     </div>
@@ -1034,9 +1034,9 @@ export default function SPA() {
             </section>
 
             {/* Footer */}
-            <footer className="bg-accent py-12 md:py-20 px-4 text-center text-white space-y-6">
-               <div className="flex flex-col items-center gap-4">
-                  <div className="relative w-16 h-16 md:w-20 md:h-20">
+            <footer className="bg-accent py-16 md:py-24 px-4 text-white space-y-12">
+               <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-6">
+                  <div className="relative w-20 h-20 md:w-24 md:h-24">
                     <Image 
                       src={logoImg}
                       alt="Logo Divina Diversão"
@@ -1044,11 +1044,38 @@ export default function SPA() {
                       className="object-contain"
                     />
                   </div>
-                  <p className="font-black text-white font-headline text-3xl md:text-4xl">Kit Divina Diversão</p>
+                  <p className="font-black text-white font-headline text-4xl md:text-5xl">Kit Divina Diversão</p>
                </div>
-               <div className="space-y-2">
-                 <p className="text-sm md:text-base font-bold">© 2026 Todos os direitos reservados.</p>
-                 <p className="text-xs md:text-sm font-medium opacity-80">Ensinando a Palavra de forma divertida e em família.</p>
+
+               <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 border-y border-white/10 py-12">
+                  {/* Links Column */}
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-black uppercase tracking-widest opacity-60">Links</h4>
+                    <ul className="space-y-4">
+                      <li><button className="text-xl md:text-2xl font-bold hover:underline">Política de Privacidade</button></li>
+                      <li><button className="text-xl md:text-2xl font-bold hover:underline">Termos de Uso</button></li>
+                    </ul>
+                  </div>
+
+                  {/* Support Column */}
+                  <div className="space-y-6">
+                    <h4 className="text-lg font-black uppercase tracking-widest opacity-60">Suporte</h4>
+                    <ul className="space-y-4">
+                      <li className="flex items-center gap-4 text-xl md:text-2xl font-bold">
+                        <Mail className="w-6 h-6 shrink-0" />
+                        <span>suporte.sabidinhokids@gmail.com</span>
+                      </li>
+                      <li className="flex items-center gap-4 text-xl md:text-2xl font-bold">
+                        <HelpCircle className="w-6 h-6 shrink-0" />
+                        <span>Resposta em até 24h</span>
+                      </li>
+                    </ul>
+                  </div>
+               </div>
+
+               <div className="max-w-6xl mx-auto text-center space-y-4">
+                 <p className="text-lg font-bold">© 2026 Todos os direitos reservados.</p>
+                 <p className="text-sm font-medium opacity-60">Ensinando a Palavra de forma divertida e em família.</p>
                </div>
             </footer>
 
