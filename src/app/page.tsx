@@ -964,7 +964,7 @@ export default function SPA() {
                     <Button 
                       onClick={openCheckout}
                       size="lg" 
-                      className="h-20 md:h-28 w-full md:w-[28rem] px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95"
+                      className="h-auto min-h-20 md:min-h-28 w-full md:w-[32rem] py-6 px-10 md:px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 whitespace-normal leading-tight"
                     >
                       Quero garantir meu Kit Divina Diversão agora
                     </Button>
