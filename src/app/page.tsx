@@ -1034,21 +1034,21 @@ export default function SPA() {
             </section>
 
             {/* Footer */}
-            <footer className="bg-white py-12 md:py-20 px-4 border-t-8 border-primary/10 text-center text-muted-foreground space-y-6">
+            <footer className="bg-accent py-12 md:py-20 px-4 text-center text-white space-y-6">
                <div className="flex flex-col items-center gap-4">
                   <div className="relative w-16 h-16 md:w-20 md:h-20">
                     <Image 
                       src={logoImg}
                       alt="Logo Divina Diversão"
                       fill
-                      className="object-contain grayscale opacity-50"
+                      className="object-contain"
                     />
                   </div>
-                  <p className="font-black text-accent font-headline text-3xl md:text-4xl">Divina Diversão</p>
+                  <p className="font-black text-white font-headline text-3xl md:text-4xl">Divina Diversão</p>
                </div>
                <div className="space-y-2">
-                 <p className="text-sm md:text-base font-bold">© 2024 Todos os direitos reservados.</p>
-                 <p className="text-xs md:text-sm font-medium opacity-60">Ensinando a Palavra de forma divertida e em família.</p>
+                 <p className="text-sm md:text-base font-bold">© 2026 Todos os direitos reservados.</p>
+                 <p className="text-xs md:text-sm font-medium opacity-80">Ensinando a Palavra de forma divertida e em família.</p>
                </div>
             </footer>
 
