@@ -549,9 +549,9 @@ export default function SPA() {
           <div className="step-transition w-full" ref={salesPageRef}>
             
             {/* HERO SECTION WITH GRADIENT */}
-            <section className="bg-gradient-to-b from-accent/15 via-accent/5 to-white py-16 md:py-24 px-4">
+            <section className="bg-gradient-to-b from-accent/15 via-accent/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
                <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-12">
-                  <div className="flex justify-center mb-4">
+                  <div className="flex justify-center mb-0">
                     <div className="relative w-24 h-24 md:w-32 md:h-32">
                       <Image 
                         src={logoImg}
@@ -567,13 +567,23 @@ export default function SPA() {
                   <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
                     Veja abaixo alguns dos jogos na prática 👇
                   </p>
-                  <Button 
-                    onClick={scrollToOffer}
-                    size="lg" 
-                    className="h-16 md:h-24 w-full md:w-auto px-16 text-xl md:text-3xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_50px_rgba(0,128,255,0.4)] transition-all hover:scale-105"
-                  >
-                    Quero acesso agora
-                  </Button>
+                  
+                  {/* Vturb Video Player */}
+                  <div className="flex justify-center w-full">
+                    <div 
+                      className="w-full max-w-[400px]"
+                      dangerouslySetInnerHTML={{
+                        __html: `
+                          <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script> 
+                          <div id="ifr_69a9bdfe6975d631dcdff295_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> 
+                            <div style="position: relative; padding: 133.33333333333331% 0 0 0;" id="ifr_69a9bdfe6975d631dcdff295_aspect"> 
+                              <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_69a9bdfe6975d631dcdff295" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/15c55340-cc1a-4abb-9c8a-da5918cd9642/players/69a9bdfe6975d631dcdff295/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
+                            </div> 
+                          </div>
+                        `
+                      }}
+                    />
+                  </div>
                </div>
             </section>
 
