@@ -293,11 +293,9 @@ export default function SPA() {
             }
             onSelect={(val) => {
               const next: Record<string, Step> = { 'q1': 'q2', 'q2': 'q3', 'q3': 'q4', 'q4': 'q5', 'q5': 'processing' };
-              onSelect(val);
               setTimeout(() => {
                 const n = next[state.currentStep];
-                if (n === 'processing') startProcessing();
-                updateStep(n);
+                saveAnswer(state.currentStep, val, n);
               }, 300);
             }}
             stepNum={['q1', 'q2', 'q3', 'q4', 'q5'].indexOf(state.currentStep) + 1}
