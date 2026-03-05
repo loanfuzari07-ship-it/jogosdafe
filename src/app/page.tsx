@@ -235,7 +235,7 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
+                    src={PlaceHolderImages.find(img => img.id === 'hero-new-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
@@ -416,8 +416,8 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column - Verde Suave */}
-                      <div className="bg-secondary/20 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/10 rounded-bl-full -mr-12 -mt-12" />
+                      <div className="bg-secondary/10 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/20 shadow-lg relative overflow-hidden text-center">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
                           <div className="bg-white w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
                             <Check className="w-8 h-8 text-secondary" />
@@ -444,7 +444,7 @@ export default function SPA() {
                   </div>
 
                   {/* Reforço de Autoridade - Verde Suave */}
-                  <div className="bg-secondary/20 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
+                  <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
                     </div>
@@ -581,9 +581,7 @@ export default function SPA() {
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-6">
-                    <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">
-                      São +30 jogos prontos para imprimir e jogar com toda a família
-                    </h2>
+                    <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">São +30 jogos prontos para imprimir e jogar com toda a família</h2>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4">
                     {/* Category: Cartas e Cartelas */}
@@ -711,7 +709,7 @@ export default function SPA() {
                         </div>
                         <div className="space-y-4">
                           <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">2. Imprima Fácil</h4>
-                          <p className="text-foreground/70 text-lg md:text-xl font-bold relaxed">
+                          <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
                             Enviamos junto um guia simples de como imprimir e guardar pra não ter erros.
                           </p>
                         </div>
@@ -757,7 +755,7 @@ export default function SPA() {
                         </li>
                       ))}
                     </ul>
-                    <div className="bg-secondary/20 text-foreground p-10 md:p-16 rounded-[3rem] space-y-8 shadow-xl border-2 border-secondary/10 rotate-2">
+                    <div className="bg-secondary/10 text-foreground p-10 md:p-16 rounded-[3rem] space-y-8 shadow-xl border-2 border-secondary/10 rotate-2">
                       <div className="space-y-8">
                         <div className="flex gap-6">
                           <div className="bg-destructive/10 p-3 rounded-2xl h-fit shadow-inner text-destructive"><X className="w-8 h-8" /></div>
@@ -781,16 +779,19 @@ export default function SPA() {
 
             {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
-               <div className="max-w-6xl mx-auto space-y-12 md:space-y-20 text-center">
+               <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
-                  <div className="relative w-full aspect-[16/9] max-w-4xl mx-auto">
-                    <Image 
-                      src={testimonialsImg}
-                      alt="Depoimentos de clientes"
-                      fill
-                      className="object-contain rounded-[3rem] shadow-2xl"
-                      sizes="(max-width: 768px) 100vw, 896px"
-                    />
+                  <div className="max-w-4xl mx-auto">
+                    <div className="relative w-full rounded-[3rem] overflow-hidden shadow-2xl">
+                      <Image 
+                        src={testimonialsImg}
+                        alt="Depoimentos de clientes"
+                        width={1200}
+                        height={800}
+                        className="w-full h-auto"
+                        priority
+                      />
+                    </div>
                   </div>
                </div>
             </section>
@@ -927,19 +928,20 @@ export default function SPA() {
 
                   <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
                     {[
-                      "+30 Jogos Bíblicos Para Imprimir",
-                      "Bônus: Albúm de Figurinhas Heróis da Fé",
-                      "Bônus: Meu Primeiro Guia de Oração",
-                      "Bônus: Cartões de Memorização Bíblica",
-                      "6 Jogos Bíblicos Online Interativos (MEGA BÔNUS)",
-                      "Suporte",
-                      "Guia Simples de Como Imprimir",
-                      "30 Dias de Garantia",
-                      "Acesso Vitalício"
+                      { text: "+30 Jogos Bíblicos Para Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Bônus: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Bônus: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Bônus: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "6 Jogos Bíblicos Online Interativos (MEGA BÔNUS)", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Suporte", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                      { text: "Pagamento único", icon: <Check className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> }
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-4 text-left bg-white p-6 rounded-[2rem] shadow-md border-2 border-primary/5">
-                        <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" />
-                        <span className="font-black text-base md:text-xl text-foreground/90">{item}</span>
+                        {item.icon}
+                        <span className="font-black text-base md:text-xl text-foreground/90">{item.text}</span>
                       </div>
                     ))}
                   </div>
@@ -969,7 +971,7 @@ export default function SPA() {
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 p-12 md:p-20">
-                <div className="relative w-32 h-32 md:w-48 md:h-48 mx-auto">
+                <div className="relative w-48 h-48 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia de 30 Dias"
@@ -994,11 +996,11 @@ export default function SPA() {
                   {[
                     { 
                       q: "Esses jogos realmente ajudam as crianças a aprender a Bíblia?", 
-                      a: "Sim. As crianças aprendem muito mais quando participam ativamente das histórias. Os jogos foram pensados justamente para transformar o ensino bíblico em momentos divertidos e fáceis de entender." 
+                      a: "Sim. As crianças aprendem muito mais quando participam ativamente das histórias.\nOs jogos foram pensados justamente para transformar o ensino bíblico em momentos divertidos e fáceis de entender." 
                     },
                     { 
                       q: "Preciso comprar algum material especial?", 
-                      a: "Não. Os jogos são prontos para imprimir e podem ser utilizados com materiais simples que você já tem em casa, como papel, tesoura e canetas." 
+                      a: "Não.\nOs jogos são prontos para imprimir e podem ser utilizados com materiais simples que você já tem em casa, como papel, tesoura e canetas." 
                     },
                     { 
                       q: "Para qual idade os jogos são indicados?", 
@@ -1006,7 +1008,7 @@ export default function SPA() {
                     },
                     { 
                       q: "Eu preciso ter experiência ensinando a Bíblia?", 
-                      a: "Não. Os jogos são simples e fáceis de aplicar. Mesmo que você nunca tenha ensinado antes, conseguirá usar as atividades sem dificuldade." 
+                      a: "Não.\nOs jogos são simples e fáceis de aplicar. Mesmo que você nunca tenha ensinado antes, conseguirá usar as atividades sem dificuldade." 
                     },
                     { 
                       q: "Como recebo o material?", 
@@ -1014,11 +1016,11 @@ export default function SPA() {
                     },
                     { 
                       q: "Por quanto tempo terei acesso?", 
-                      a: "O material é seu e poderá ser utilizado sempre que quiser. Você poderá baixar e imprimir os jogos quantas vezes desejar." 
+                      a: "O material é seu e poderá ser utilizado sempre que quiser.\nVocê poderá baixar e imprimir os jogos quantas vezes desejar." 
                     },
                     { 
                       q: "E se eu não gostar?", 
-                      a: "Você terá 30 dias de garantia. Se por qualquer motivo achar que o material não é para você, basta solicitar o reembolso dentro desse período." 
+                      a: "Você terá 30 dias de garantia.\nSe por qualquer motivo achar que o material não é para você, basta solicitar o reembolso dentro desse período." 
                     }
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem] bg-white">
