@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -421,15 +420,15 @@ export default function SPA() {
                   </div>
 
                   {/* Reforço de Autoridade */}
-                  <div className="bg-accent/10 p-10 md:p-14 rounded-[3rem] border-2 border-accent/20 space-y-6 text-center shadow-inner relative">
-                    <div className="bg-accent w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-white shadow-xl">
+                  <div className="bg-orange-500 text-white p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner relative">
+                    <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-white shadow-xl">
                       <Zap className="w-10 h-10 fill-white" />
                     </div>
                     <div className="space-y-4">
-                      <p className="text-xl md:text-3xl font-black text-foreground/90 leading-tight">
+                      <p className="text-xl md:text-3xl font-black leading-tight">
                         Esse tipo de atividade funciona porque as crianças aprendem melhor brincando.
                       </p>
-                      <p className="text-lg md:text-2xl font-black text-accent tracking-tight">
+                      <p className="text-lg md:text-2xl font-black tracking-tight opacity-90">
                         Quando elas participam da história, o aprendizado acontece de forma natural.
                       </p>
                     </div>
@@ -780,8 +779,7 @@ export default function SPA() {
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-4">
-                    <h2 className="text-3xl md:text-6xl font-headline font-black">Bônus Exclusivos para Você</h2>
-                    <p className="text-xl md:text-2xl text-foreground/70 font-bold">Levando hoje você garante alguns bônus especiais:</p>
+                    <h2 className="text-3xl md:text-6xl font-headline font-black">Levando hoje você garante alguns bônus especiais:</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                     {[
@@ -894,7 +892,7 @@ export default function SPA() {
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground">Dúvidas Frequentes</h2>
                 <Accordion type="single" collapsible className="w-full space-y-4">
                   {[
-                    { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem com instruções claras." },
+                    { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem with instruções claras." },
                     { q: "Para qual idade os jogos são indicados?", a: "A maioria das atividades é focada em crianças de 4 a 12 anos, mas crianças menores podem participar com ajuda e as maiores adoram os desafios competitivos." },
                     { q: "Como vou receber os jogos?", a: "Você receberá o acesso imediato em seu e-mail após a confirmação do pagamento. Os jogos estão em formato PDF, prontos para baixar e imprimir." },
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
