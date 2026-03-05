@@ -969,17 +969,17 @@ export default function SPA() {
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background p-12 md:p-20 rounded-[4rem] shadow-2xl border-4 border-success/10">
-                <div className="bg-success/10 w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center mx-auto shadow-inner overflow-hidden relative">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
                     alt="Garantia"
                     fill
-                    className="object-contain p-4"
+                    className="object-contain"
                   />
                 </div>
                 <div className="space-y-4">
                   <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 30 dias</h2>
-                  <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 presidential leading-relaxed">
+                  <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 leading-relaxed">
                     Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 30 dias. Simples e sem burocracia.
                   </p>
                 </div>
