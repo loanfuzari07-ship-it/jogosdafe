@@ -232,7 +232,7 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'vitrine-1')?.imageUrl || ''}
+                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
@@ -757,7 +757,7 @@ export default function SPA() {
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
                           <div className="space-y-2">
                             <span className="block font-black opacity-80 uppercase text-sm tracking-widest">Antes</span>
-                            <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com the Palavra.</p>
+                            <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com a Palavra.</p>
                           </div>
                         </div>
                         <div className="flex gap-6">
@@ -906,12 +906,12 @@ export default function SPA() {
                   <div className="space-y-4 md:space-y-6 relative z-10">
                     <div className="space-y-2">
                       <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                        Garanta agora seu acesso ao <span className="text-orange-500">Kit Divina Diversão</span>
+                        Garanta agora seu acesso ao <span className="text-accent">Kit Divina Diversão</span>
                       </h2>
                     </div>
 
                     {/* New Highlight Image - Full Image No Crop */}
-                    <div className="relative w-full aspect-[4/3] max-w-4xl mx-auto">
+                    <div className="relative w-full aspect-[4/3] mx-auto">
                        <Image 
                          src={offerDisplayImg}
                          alt="Kit Divina Diversão"
@@ -922,7 +922,7 @@ export default function SPA() {
                        />
                     </div>
 
-                    <p className="font-black text-accent tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full">Oferta Especial de Lançamento</p>
+                    <p className="font-black text-orange-500 tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full shadow-sm">Oferta Especial de Lançamento</p>
                   </div>
 
                   <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
