@@ -1044,7 +1044,7 @@ export default function SPA() {
                       className="object-contain"
                     />
                   </div>
-                  <p className="font-black text-white font-headline text-3xl md:text-4xl">Divina Diversão</p>
+                  <p className="font-black text-white font-headline text-3xl md:text-4xl">Kit Divina Diversão</p>
                </div>
                <div className="space-y-2">
                  <p className="text-sm md:text-base font-bold">© 2026 Todos os direitos reservados.</p>
