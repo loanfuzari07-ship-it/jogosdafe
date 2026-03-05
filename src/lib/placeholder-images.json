@@ -119,6 +119,48 @@
       "description": "Cartões de Memorização",
       "imageUrl": "https://i.imgur.com/Kmm6K7f.png",
       "imageHint": "bible memory cards"
+    },
+    {
+      "id": "hero-new-imgur",
+      "description": "Nova imagem Hero da página inicial",
+      "imageUrl": "https://i.imgur.com/Cce5zF4.png",
+      "imageHint": "biblical games kit"
+    },
+    {
+      "id": "online-game-1",
+      "description": "Jogo Online A Criação de Deus",
+      "imageUrl": "https://picsum.photos/seed/creation-game/600/400",
+      "imageHint": "creation story"
+    },
+    {
+      "id": "online-game-2",
+      "description": "Jogo Online Caim e Abel",
+      "imageUrl": "https://picsum.photos/seed/caim-abel/600/400",
+      "imageHint": "biblical story"
+    },
+    {
+      "id": "online-game-3",
+      "description": "Jogo Online Noé e a Arca",
+      "imageUrl": "https://picsum.photos/seed/noah-ark/600/400",
+      "imageHint": "noah ark"
+    },
+    {
+      "id": "online-game-4",
+      "description": "Jogo Online Abraão",
+      "imageUrl": "https://picsum.photos/seed/abraham/600/400",
+      "imageHint": "desert landscape"
+    },
+    {
+      "id": "online-game-5",
+      "description": "Jogo Online Esaú e Jacó",
+      "imageUrl": "https://picsum.photos/seed/esau-jacob/600/400",
+      "imageHint": "mountains fields"
+    },
+    {
+      "id": "online-game-6",
+      "description": "Jogo Online José do Egito",
+      "imageUrl": "https://picsum.photos/seed/joseph-egypt/600/400",
+      "imageHint": "ancient egypt"
     }
   ]
 }

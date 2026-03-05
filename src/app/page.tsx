@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -25,7 +26,10 @@ import {
   Brain,
   Trophy,
   Mail,
-  Sparkles
+  Sparkles,
+  Smartphone,
+  Monitor,
+  Tablet
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -45,6 +49,7 @@ import {
 } from "@/components/ui/dialog";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
 
 // Types
 type Step = 'intro' | 'q1' | 'q2' | 'q3' | 'q4' | 'q5' | 'processing' | 'result' | 'final-q' | 'final-processing' | 'sales-page';
@@ -170,6 +175,19 @@ export default function SPA() {
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl || '';
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
 
+  // Online Games Bonus Images
+  const onlineGames = [
+    { id: 'online-game-1', title: 'A Criação de Deus', desc: 'Aprenda sobre os 7 dias da criação' },
+    { id: 'online-game-2', title: 'Caim e Abel', desc: 'A importância de um coração puro' },
+    { id: 'online-game-3', title: 'Noé e a Arca', desc: 'Fé e obediência a Deus' },
+    { id: 'online-game-4', title: 'Abraão', desc: 'O pai da fé e suas promessas' },
+    { id: 'online-game-5', title: 'Esaú e Jacó', desc: 'Escolhas e consequências' },
+    { id: 'online-game-6', title: 'José do Egito', desc: 'De escravo a governador' },
+  ].map(game => ({
+    ...game,
+    imageUrl: PlaceHolderImages.find(img => img.id === game.id)?.imageUrl || ''
+  }));
+
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
       {/* Fixed Progress Bar (Quiz Only) */}
@@ -214,13 +232,13 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
+                    src={PlaceHolderImages.find(img => img.id === 'hero-new-imgur')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
                     priority
                     sizes="(max-width: 768px) 100vw, 896px"
-                    data-ai-hint="biblical games"
+                    data-ai-hint="biblical games kit"
                   />
                 </div>
              </div>
@@ -392,24 +410,24 @@ export default function SPA() {
                       </div>
 
                       {/* Depois Column */}
-                      <div className="bg-success/5 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-lg relative overflow-hidden text-center">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-success/10 rounded-bl-full -mr-12 -mt-12" />
+                      <div className="bg-orange-500 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-orange-600/20 shadow-lg relative overflow-hidden text-center text-white">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
-                          <div className="bg-success/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
-                            <CheckCircle2 className="w-8 h-8 text-success" />
+                          <div className="bg-white/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
+                            <CheckCircle2 className="w-8 h-8 text-white" />
                           </div>
-                          <h4 className="text-2xl md:text-3xl font-headline font-black text-success tracking-wide uppercase">Depois</h4>
+                          <h4 className="text-2xl md:text-3xl font-headline font-black text-white tracking-wide uppercase">Depois</h4>
                         </div>
                         <ul className="space-y-6 text-left inline-block">
                           {[
                             "Família reunida aprendendo e brincando juntos",
                             "É só imprimir, abrir e começar",
                             "As histórias da Bíblia viram momentos divertidos",
-                            "Alegria de ver seu filho se aproximando de Deus"
+                            "Diversão garantida, união familiar e muita vontade de aprender sobre Deus."
                           ].map((item, i) => (
-                            <li key={i} className="flex items-start gap-4 text-foreground font-black text-base md:text-lg leading-snug">
-                              <div className="bg-success rounded-full p-1 mt-0.5 shadow-sm">
-                                <CheckCircle2 className="w-5 h-5 text-white" />
+                            <li key={i} className="flex items-start gap-4 text-white font-black text-base md:text-lg leading-snug">
+                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-orange-500">
+                                <CheckCircle2 className="w-5 h-5" />
                               </div>
                               <span>{item}</span>
                             </li>
@@ -715,7 +733,7 @@ export default function SPA() {
             {/* BENEFITS - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Os Jogos Bíblicos foram criados exatamente para:</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Os Jogos Bíblicos foram criados exatamente para:</h2>
                   <div className="grid lg:grid-cols-2 gap-12 items-center">
                     <ul className="space-y-6 md:space-y-8">
                       {[
@@ -758,7 +776,7 @@ export default function SPA() {
             {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center">Pais que já transformaram seus lares:</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pais que já transformaram seus lares:</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                     {[
                       "Meu filho de 6 anos começou a pedir para fazer as atividades todo sábado!",
@@ -779,7 +797,7 @@ export default function SPA() {
             <section className="bg-white py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
                   <div className="text-center space-y-4">
-                    <h2 className="text-3xl md:text-6xl font-headline font-black">Levando hoje você garante alguns bônus especiais:</h2>
+                    <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">Levando hoje você garante alguns bônus especiais:</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
                     {[
@@ -820,6 +838,69 @@ export default function SPA() {
                       </div>
                     ))}
                   </div>
+
+                  {/* MEGA BONUS SECTION */}
+                  <div className="mt-20 md:mt-32 space-y-12 md:space-y-20">
+                    <div className="text-center space-y-6">
+                      <div className="inline-block px-8 py-4 bg-accent text-white rounded-full shadow-xl">
+                        <h2 className="text-3xl md:text-5xl font-headline font-black uppercase tracking-tight">
+                          E UM SUPER BÔNUS MEGA ESPECIAL:
+                        </h2>
+                      </div>
+                      <p className="text-xl md:text-3xl font-black text-destructive animate-pulse">
+                        Somente para as primeiras 50 pessoas que levarem hoje:
+                      </p>
+                      <h3 className="text-4xl md:text-7xl font-headline font-black text-accent underline decoration-primary decoration-8 underline-offset-8">
+                        6 Jogos Online Interativos
+                      </h3>
+                      <p className="text-xl md:text-2xl text-foreground/80 font-bold max-w-4xl mx-auto leading-relaxed">
+                        Seus filhos vão mergulhar nas aventuras dos maiores heróis da Bíblia através de jogos digitais com perguntas e respostas!
+                      </p>
+                      
+                      {/* Info Box */}
+                      <div className="flex justify-center">
+                        <div className="bg-secondary/10 border-2 border-secondary/30 px-10 py-6 rounded-3xl flex items-center gap-6 shadow-md">
+                          <div className="flex gap-2">
+                             <Smartphone className="w-8 h-8 text-secondary" />
+                             <Tablet className="w-8 h-8 text-secondary" />
+                             <Monitor className="w-8 h-8 text-secondary" />
+                          </div>
+                          <span className="text-secondary-foreground font-black text-lg md:text-2xl">
+                            Direto do tablet, celular ou computador.
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
+                      {onlineGames.map((game, i) => (
+                        <Card key={i} className="border-none bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all group">
+                          <div className="relative aspect-[16/10]">
+                            <Image 
+                              src={game.imageUrl}
+                              alt={game.title}
+                              fill
+                              className="object-cover transition-transform group-hover:scale-110 duration-500"
+                            />
+                            <div className="absolute top-4 right-4 z-10">
+                              <Badge className="bg-primary text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg uppercase tracking-widest">NOVO</Badge>
+                            </div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                            <div className="absolute bottom-4 left-4 right-4">
+                               <div className="bg-white/90 backdrop-blur-sm p-3 rounded-2xl flex items-center justify-between shadow-lg">
+                                 <span className="text-accent font-black text-sm uppercase">Começar Jogo</span>
+                                 <ArrowRight className="w-5 h-5 text-accent" />
+                               </div>
+                            </div>
+                          </div>
+                          <CardContent className="p-8 space-y-3">
+                            <h4 className="text-2xl font-headline font-black text-foreground group-hover:text-accent transition-colors">{game.title}</h4>
+                            <p className="text-muted-foreground font-bold text-lg leading-snug">{game.desc}</p>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
                </div>
             </section>
 
@@ -836,6 +917,7 @@ export default function SPA() {
                   <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
                     {[
                       "30 Jogos Bíblicos Para Imprimir",
+                      "6 Jogos Online Interativos (MEGA BÔNUS)",
                       "Bônus: Albúm de Figurinhas Heróis da Fé",
                       "Bônus: Meu Primeiro Guia de Oração",
                       "Bônus: Cartões de Memorização Bíblica"
@@ -889,10 +971,10 @@ export default function SPA() {
             {/* FAQ - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
               <div className="max-w-4xl mx-auto space-y-12 md:space-y-20">
-                <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground">Dúvidas Frequentes</h2>
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Dúvidas Frequentes</h2>
                 <Accordion type="single" collapsible className="w-full space-y-4">
                   {[
-                    { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem with instruções claras." },
+                    { q: "Preciso ter algum conhecimento bíblico para usar os jogos?", a: "Não! Os jogos foram feitos para que qualquer pai ou mãe possa aplicar, mesmo que esteja começando a ensinar agora. Cada jogo vem com instruções claras." },
                     { q: "Para qual idade os jogos são indicados?", a: "A maioria das atividades é focada em crianças de 4 a 12 anos, mas crianças menores podem participar com ajuda e as maiores adoram os desafios competitivos." },
                     { q: "Como vou receber os jogos?", a: "Você receberá o acesso imediato em seu e-mail após a confirmação do pagamento. Os jogos estão em formato PDF, prontos para baixar e imprimir." },
                     { q: "Preciso comprar algum material extra?", a: "Apenas papel e impressora! Alguns jogos podem usar tesoura, cola ou lápis de cor, que são materiais que a maioria das famílias já tem em casa." }
