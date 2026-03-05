@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Divina Diversão - 30 Jogos Bíblicos Para Imprimir',
+  title: 'Kit Divina Diversão - 30 Jogos Bíblicos Para Imprimir',
   description: 'Transforme o ensino da Bíblia em momentos divertidos e especiais em família.',
 };
 

@@ -227,22 +227,26 @@ export default function SPA() {
                 </div>
 
                 <h1 className="text-3xl md:text-6xl font-headline font-black text-foreground leading-tight px-2 mt-0">
-                  Transforme histórias da Bíblia em momentos <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">especiais</span> que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">para sempre!</span>
+                  Transforme histórias da Bíblia em momentos <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">especiais</span> que seu filho vai lembrar <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">para sempre!</span>
                 </h1>
                 <p className="text-lg md:text-2xl text-foreground/90 font-bold max-w-2xl mx-auto px-4">
                   30 jogos bíblicos interativos e prontos para imprimir que ensinam a Palavra de forma divertida em família.
                 </p>
 
-                {/* Hero Image Mockup */}
-                <div className="relative w-full aspect-[16/9] mt-4">
-                  <Image 
-                    src="https://i.imgur.com/5O1BtKA.png"
-                    alt="Divina Diversão - Jogos Bíblicos"
-                    fill
-                    className="object-contain"
-                    priority
-                    sizes="(max-width: 768px) 100vw, 896px"
-                    data-ai-hint="biblical games kit"
+                {/* Vturb Video Player */}
+                <div className="flex justify-center w-full pt-4">
+                  <div 
+                    className="w-full max-w-[400px]"
+                    dangerouslySetInnerHTML={{
+                      __html: `
+                        <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script> 
+                        <div id="ifr_69a9bdfe6975d631dcdff295_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> 
+                          <div style="position: relative; padding: 133.33333333333331% 0 0 0;" id="ifr_69a9bdfe6975d631dcdff295_aspect"> 
+                            <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_69a9bdfe6975d631dcdff295" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/15c55340-cc1a-4abb-9c8a-da5918cd9642/players/69a9bdfe6975d631dcdff295/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
+                          </div> 
+                        </div>
+                      `
+                    }}
                   />
                 </div>
              </div>
@@ -535,7 +539,8 @@ export default function SPA() {
                 </h2>
                 <div className="relative h-6 bg-white/50 rounded-full overflow-hidden shadow-2xl">
                   <div 
-                    className={`h-full bg-accent transition-all duration-[3000ms] ease-out rounded-full shadow-[0_0_20px_rgba(0,128,255,0.5)] ${isFinalProcessing ? 'w-full' : 'w-0'}`} 
+                    className="h-full bg-accent animate-[progress_3s_linear_forwards] rounded-full shadow-[0_0_20px_rgba(0,128,255,0.5)]" 
+                    style={{ width: '100%' }}
                   />
                 </div>
              </div>
@@ -922,7 +927,7 @@ export default function SPA() {
                       Garanta agora seu Kit Divina Diversão
                     </h2>
 
-                    {/* Full Image Display - Enlarged for Mobile */}
+                    {/* Full Image Display */}
                     <div className="relative w-full aspect-[4/3]">
                        <Image 
                          src={offerDisplayImg}
