@@ -236,7 +236,7 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-new-imgur')?.imageUrl || ''}
+                    src="https://i.imgur.com/5O1BtKA.png"
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
@@ -919,7 +919,7 @@ export default function SPA() {
                   
                   <div className="space-y-4 md:space-y-6 relative z-10 text-center">
                     <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                      Garanta agora seu acesso ao <span className="text-accent">Kit Divina Diversão</span>
+                      Garanta agora seu Kit Divina Diversão
                     </h2>
 
                     {/* Full Image Display - Enlarged for Mobile */}
@@ -966,7 +966,7 @@ export default function SPA() {
                       size="lg" 
                       className="h-20 md:h-28 w-full md:w-[28rem] px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95"
                     >
-                      Comprar agora
+                      Quero garantir meu Kit Divina Diversão agora
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
