@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -233,7 +232,7 @@ export default function SPA() {
                 {/* Hero Image Mockup */}
                 <div className="relative w-full aspect-[16/9] mt-4">
                   <Image 
-                    src={PlaceHolderImages.find(img => img.id === 'hero-imgur')?.imageUrl || ''}
+                    src={PlaceHolderImages.find(img => img.id === 'vitrine-1')?.imageUrl || ''}
                     alt="Divina Diversão - Jogos Bíblicos"
                     fill
                     className="object-contain"
@@ -911,14 +910,15 @@ export default function SPA() {
                       </h2>
                     </div>
 
-                    {/* New Highlight Image */}
-                    <div className="relative w-full aspect-[16/9] max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-2xl">
+                    {/* New Highlight Image - Full Image No Crop */}
+                    <div className="relative w-full aspect-[4/3] max-w-4xl mx-auto">
                        <Image 
                          src={offerDisplayImg}
                          alt="Kit Divina Diversão"
                          fill
-                         className="object-cover"
-                         sizes="(max-width: 768px) 100vw, 896px"
+                         className="object-contain"
+                         priority
+                         sizes="(max-width: 768px) 100vw, 1152px"
                        />
                     </div>
 
