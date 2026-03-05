@@ -443,7 +443,7 @@ export default function SPA() {
                     </div>
                   </div>
 
-                  {/* Reforço de Autoridade - Verde Suave */}
+                  {/* Reforço de Autoridade */}
                   <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
@@ -778,7 +778,7 @@ export default function SPA() {
             </section>
 
             {/* TESTIMONIALS - BACKGROUND COLOR */}
-            <section className="bg-background py-16 md:py-24 px-4">
+            <section className="bg-background py-16 md:py-24 px-4 text-center">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
                   <div className="max-w-4xl mx-auto">
@@ -970,7 +970,7 @@ export default function SPA() {
 
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
-              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 p-12 md:p-20">
+              <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
                 <div className="relative w-48 h-48 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
