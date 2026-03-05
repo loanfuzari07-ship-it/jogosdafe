@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -174,6 +175,7 @@ export default function SPA() {
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl || '';
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl || '';
+  const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl || '';
 
   // Online Games Bonus Images
   const onlineGames = [
@@ -851,7 +853,7 @@ export default function SPA() {
                         Somente para as primeiras 50 pessoas que levarem hoje:
                       </p>
                       <h3 className="text-4xl md:text-7xl font-headline font-black text-accent underline decoration-primary decoration-8 underline-offset-8">
-                        6 Jogos Online Interativos
+                        6 Jogos Bíblicos Online Interativos
                       </h3>
                       <p className="text-xl md:text-2xl text-foreground/80 font-bold max-w-4xl mx-auto leading-relaxed">
                         Seus filhos vão mergulhar nas aventuras dos maiores heróis da Bíblia através de jogos digitais com perguntas e respostas!
@@ -967,13 +969,18 @@ export default function SPA() {
             {/* GUARANTEE - WHITE BACKGROUND */}
             <section className="bg-white py-16 md:py-24 px-4 text-center">
               <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background p-12 md:p-20 rounded-[4rem] shadow-2xl border-4 border-success/10">
-                <div className="bg-success/10 w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center mx-auto shadow-inner">
-                  <ShieldCheck className="w-14 h-14 md:w-20 md:h-20 text-success" />
+                <div className="bg-success/10 w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center mx-auto shadow-inner overflow-hidden relative">
+                  <Image 
+                    src={guaranteeBadgeImg}
+                    alt="Garantia"
+                    fill
+                    className="object-contain p-4"
+                  />
                 </div>
                 <div className="space-y-4">
-                  <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 7 dias</h2>
+                  <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 30 dias</h2>
                   <p className="text-xl md:text-2xl text-foreground/80 font-bold px-2 presidential leading-relaxed">
-                    Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 7 dias. Simples e sem burocracia.
+                    Se você não ficar 100% satisfeito com o material, devolvemos seu dinheiro integralmente em até 30 dias. Simples e sem burocracia.
                   </p>
                 </div>
               </div>

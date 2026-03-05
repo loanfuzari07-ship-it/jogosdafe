@@ -167,6 +167,12 @@
       "description": "Display dos itens do Kit Divina Diversão",
       "imageUrl": "https://i.imgur.com/nZglMkp.png",
       "imageHint": "biblical kit"
+    },
+    {
+      "id": "guarantee-badge",
+      "description": "Selo de Garantia",
+      "imageUrl": "https://i.imgur.com/BEeSmlX.png",
+      "imageHint": "guarantee badge"
     }
   ]
 }
