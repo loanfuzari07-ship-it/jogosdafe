@@ -781,8 +781,8 @@ export default function SPA() {
             <section className="bg-background py-16 md:py-24 px-4 text-center">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
                   <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
-                  <div className="max-w-4xl mx-auto">
-                    <div className="relative w-full rounded-[3rem] overflow-hidden shadow-2xl">
+                  <div className="max-w-5xl mx-auto">
+                    <div className="relative w-full rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
                       <Image 
                         src={testimonialsImg}
                         alt="Depoimentos de clientes"
@@ -936,8 +936,7 @@ export default function SPA() {
                       { text: "Suporte", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                       { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                       { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                      { text: "Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                      { text: "Pagamento único", icon: <Check className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> }
+                      { text: "Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> }
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-4 text-left bg-white p-6 rounded-[2rem] shadow-md border-2 border-primary/5">
                         {item.icon}
