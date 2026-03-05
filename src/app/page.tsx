@@ -562,7 +562,7 @@ export default function SPA() {
                     </div>
                   </div>
                   <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-nowrap">Momentos Inesquecíveis</span> com Seu Filho
+                    Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4">Momentos Inesquecíveis</span> com Seu Filho
                   </h1>
                   <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
                     Veja abaixo alguns dos jogos na prática 👇
