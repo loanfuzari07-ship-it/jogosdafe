@@ -411,14 +411,14 @@ export default function SPA() {
                         </ul>
                       </div>
 
-                      {/* Depois Column */}
-                      <div className="bg-success p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-success/20 shadow-lg relative overflow-hidden text-center text-white">
-                        <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full -mr-12 -mt-12" />
+                      {/* Depois Column - Verde Suave */}
+                      <div className="bg-secondary/20 p-8 md:p-10 rounded-[2.5rem] space-y-8 border-2 border-secondary/30 shadow-lg relative overflow-hidden text-center">
+                        <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/30 rounded-bl-full -mr-12 -mt-12" />
                         <div className="text-center space-y-3">
-                          <div className="bg-white/10 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
-                            <CheckCircle2 className="w-8 h-8 text-white" />
+                          <div className="bg-secondary/40 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner">
+                            <CheckCircle2 className="w-8 h-8 text-foreground" />
                           </div>
-                          <h4 className="text-2xl md:text-3xl font-headline font-black text-white tracking-wide uppercase">Depois</h4>
+                          <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground tracking-wide uppercase">Depois</h4>
                         </div>
                         <ul className="space-y-6 text-left inline-block">
                           {[
@@ -427,8 +427,8 @@ export default function SPA() {
                             "As histórias da Bíblia viram momentos divertidos",
                             "Diversão garantida, união familiar e muita vontade de aprender sobre Deus."
                           ].map((item, i) => (
-                            <li key={i} className="flex items-start gap-4 text-white font-black text-base md:text-lg leading-snug">
-                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-success">
+                            <li key={i} className="flex items-start gap-4 text-foreground font-black text-base md:text-lg leading-snug">
+                              <div className="bg-white rounded-full p-1 mt-0.5 shadow-sm text-secondary-foreground">
                                 <CheckCircle2 className="w-5 h-5" />
                               </div>
                               <span>{item}</span>
@@ -439,10 +439,10 @@ export default function SPA() {
                     </div>
                   </div>
 
-                  {/* Reforço de Autoridade */}
-                  <div className="bg-success text-white p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner relative">
-                    <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-white shadow-xl">
-                      <Zap className="w-10 h-10 fill-white" />
+                  {/* Reforço de Autoridade - Verde Suave */}
+                  <div className="bg-secondary/20 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/20 relative">
+                    <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
+                      <Zap className="w-10 h-10 fill-secondary" />
                     </div>
                     <div className="space-y-4">
                       <p className="text-xl md:text-3xl font-black leading-tight">
@@ -753,19 +753,19 @@ export default function SPA() {
                         </li>
                       ))}
                     </ul>
-                    <div className="bg-success text-white p-10 md:p-16 rounded-[3rem] space-y-8 shadow-[0_30px_60px_rgba(51,168,31,0.4)] rotate-2">
+                    <div className="bg-secondary/20 text-foreground p-10 md:p-16 rounded-[3rem] space-y-8 shadow-xl border-2 border-secondary/10 rotate-2">
                       <div className="space-y-8">
                         <div className="flex gap-6">
-                          <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
+                          <div className="bg-destructive/10 p-3 rounded-2xl h-fit shadow-inner text-destructive"><X className="w-8 h-8" /></div>
                           <div className="space-y-2">
-                            <span className="block font-black opacity-80 uppercase text-sm tracking-widest">Antes</span>
+                            <span className="block font-black opacity-60 uppercase text-sm tracking-widest">Antes</span>
                             <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com a Palavra.</p>
                           </div>
                         </div>
                         <div className="flex gap-6">
-                          <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><CheckCircle2 className="w-8 h-8" /></div>
+                          <div className="bg-success/10 p-3 rounded-2xl h-fit shadow-inner text-success"><CheckCircle2 className="w-8 h-8" /></div>
                           <div className="space-y-2">
-                            <span className="block font-black opacity-80 uppercase text-sm tracking-widest">Depois</span>
+                            <span className="block font-black opacity-60 uppercase text-sm tracking-widest">Depois</span>
                             <p className="font-bold text-lg md:text-2xl leading-tight">Diversão garantida, união familiar e muita vontade de aprender sobre Deus.</p>
                           </div>
                         </div>
@@ -778,7 +778,7 @@ export default function SPA() {
             {/* TESTIMONIALS - BACKGROUND COLOR */}
             <section className="bg-background py-16 md:py-24 px-4">
                <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pais que já transformaram seus lares:</h2>
+                  <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pacientes que já transformaram seus lares:</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-10">
                     {[
                       "Meu filho de 6 anos começou a pedir para fazer as atividades todo sábado!",
