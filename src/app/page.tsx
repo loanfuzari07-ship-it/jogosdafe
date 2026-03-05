@@ -443,7 +443,7 @@ export default function SPA() {
                     </div>
                   </div>
 
-                  {/* Reforço de Autoridade */}
+                  {/* Reforço de Autoridade - Verde Suave */}
                   <div className="bg-secondary/10 text-foreground p-10 md:p-14 rounded-[3rem] space-y-6 text-center shadow-inner border-2 border-secondary/10 relative">
                     <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 text-secondary shadow-xl">
                       <Zap className="w-10 h-10 fill-secondary" />
