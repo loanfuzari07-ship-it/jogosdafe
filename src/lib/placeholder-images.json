@@ -129,37 +129,37 @@
     {
       "id": "online-game-1",
       "description": "Jogo Online A Criação de Deus",
-      "imageUrl": "https://picsum.photos/seed/creation-game/600/400",
+      "imageUrl": "https://i.imgur.com/CSVdaQM.png",
       "imageHint": "creation story"
     },
     {
       "id": "online-game-2",
       "description": "Jogo Online Caim e Abel",
-      "imageUrl": "https://picsum.photos/seed/caim-abel/600/400",
+      "imageUrl": "https://i.imgur.com/P0vS2Tp.png",
       "imageHint": "biblical story"
     },
     {
       "id": "online-game-3",
       "description": "Jogo Online Noé e a Arca",
-      "imageUrl": "https://picsum.photos/seed/noah-ark/600/400",
+      "imageUrl": "https://i.imgur.com/dCLCfxJ.png",
       "imageHint": "noah ark"
     },
     {
       "id": "online-game-4",
       "description": "Jogo Online Abraão",
-      "imageUrl": "https://picsum.photos/seed/abraham/600/400",
+      "imageUrl": "https://i.imgur.com/dCLCfxJ.png",
       "imageHint": "desert landscape"
     },
     {
       "id": "online-game-5",
       "description": "Jogo Online Esaú e Jacó",
-      "imageUrl": "https://picsum.photos/seed/esau-jacob/600/400",
+      "imageUrl": "https://i.imgur.com/mfKz5TN.png",
       "imageHint": "mountains fields"
     },
     {
       "id": "online-game-6",
       "description": "Jogo Online José do Egito",
-      "imageUrl": "https://picsum.photos/seed/joseph-egypt/600/400",
+      "imageUrl": "https://i.imgur.com/r3RfxPw.png",
       "imageHint": "ancient egypt"
     }
   ]

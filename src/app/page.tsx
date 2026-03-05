@@ -757,7 +757,7 @@ export default function SPA() {
                           <div className="bg-white/20 p-3 rounded-2xl h-fit shadow-inner"><X className="w-8 h-8" /></div>
                           <div className="space-y-2">
                             <span className="block font-black opacity-80 uppercase text-sm tracking-widest">Antes</span>
-                            <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com a Palavra.</p>
+                            <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com the Palavra.</p>
                           </div>
                         </div>
                         <div className="flex gap-6">
@@ -883,15 +883,9 @@ export default function SPA() {
                               className="object-cover transition-transform group-hover:scale-110 duration-500"
                             />
                             <div className="absolute top-4 right-4 z-10">
-                              <Badge className="bg-primary text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg uppercase tracking-widest">NOVO</Badge>
+                              <Badge className="bg-primary text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg uppercase tracking-widest">EXCLUSIVO</Badge>
                             </div>
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                            <div className="absolute bottom-4 left-4 right-4">
-                               <div className="bg-white/90 backdrop-blur-sm p-3 rounded-2xl flex items-center justify-between shadow-lg">
-                                 <span className="text-accent font-black text-sm uppercase">Começar Jogo</span>
-                                 <ArrowRight className="w-5 h-5 text-accent" />
-                               </div>
-                            </div>
                           </div>
                           <CardContent className="p-8 space-y-3">
                             <h4 className="text-2xl font-headline font-black text-foreground group-hover:text-accent transition-colors">{game.title}</h4>
