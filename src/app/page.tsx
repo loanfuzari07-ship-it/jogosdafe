@@ -350,7 +350,7 @@ export default function SPA() {
                 </div>
 
                 <h2 className="text-3xl md:text-5xl font-headline font-black leading-tight text-foreground px-4">
-                   Encontramos uma forma simples de envolver seu filho com a Bíblia!
+                   Encontramos uma forma simples e divertida de envolver seu filho com a Bíblia!
                 </h2>
                 <div className="space-y-4">
                   <p className="text-lg md:text-xl text-foreground/90 max-w-2xl mx-auto font-bold px-4">
@@ -971,7 +971,7 @@ export default function SPA() {
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
                         <ShieldCheck className="w-5 h-5 md:w-6 md:h-6 text-success" />
-                        <span>Pagamento único • 100% Seguro</span>
+                        <span>100% Seguro</span>
                       </div>
                     </div>
                   </div>
