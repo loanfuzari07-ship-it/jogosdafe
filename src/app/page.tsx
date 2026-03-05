@@ -916,7 +916,7 @@ export default function SPA() {
                       </h2>
                     </div>
 
-                    {/* New Highlight Image - Full Image No Crop */}
+                    {/* Full Image Display */}
                     <div className="relative w-full aspect-[4/3] mx-auto">
                        <Image 
                          src={offerDisplayImg}
@@ -964,7 +964,7 @@ export default function SPA() {
                     </Button>
                     <div className="flex flex-col items-center gap-3">
                       <p className="text-sm md:text-lg font-black flex items-center justify-center gap-2 text-muted-foreground bg-white/40 px-6 py-2 rounded-full">
-                        <Clock className="w-5 h-5" /> Acesso imediato em seu e-mail
+                        <Check className="w-5 h-5 text-success" /> Pagamento único
                       </p>
                       <div className="flex items-center gap-2 text-success font-black text-xs md:text-sm">
                         <ShieldCheck className="w-4 h-4" /> Pagamento 100% Seguro
@@ -980,7 +980,7 @@ export default function SPA() {
                 <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto">
                   <Image 
                     src={guaranteeBadgeImg}
-                    alt="Garantia"
+                    alt="Garantia de 30 Dias"
                     fill
                     className="object-contain"
                   />
@@ -1010,7 +1010,7 @@ export default function SPA() {
                   ].map((item, i) => (
                     <AccordionItem key={i} value={`item-${i}`} className="border-b-4 border-primary/10 px-4 md:px-8 py-2 hover:bg-primary/5 transition-colors rounded-[2rem] bg-white">
                       <AccordionTrigger className="text-lg md:text-2xl font-black hover:text-accent text-left no-underline">{item.q}</AccordionTrigger>
-                      <AccordionContent className="text-foreground/70 text-lg md:text-xl leading-relaxed font-bold pb-6">
+                      <AccordionContent className="text-foreground/70 text-lg md:text-xl leading-relaxed font-bold pb-6 whitespace-pre-line">
                         {item.a}
                       </AccordionContent>
                     </AccordionItem>
@@ -1089,7 +1089,7 @@ export default function SPA() {
   );
 }
 
-// Subcomponents for cleaner architecture
+// Subcomponents
 function QuizQuestion({ 
   title, 
   options, 
@@ -1116,7 +1116,6 @@ function QuizQuestion({
 
   return (
     <div className="step-transition w-full max-xl space-y-8 md:space-y-12 py-4 md:py-6">
-      {/* Restart Link (Quiz Only) */}
       <div className="absolute top-6 right-6 z-10">
         <button 
           onClick={onRestart}
@@ -1126,7 +1125,6 @@ function QuizQuestion({
         </button>
       </div>
 
-      {/* Logo inside Quiz */}
       <div className="flex justify-center mb-0">
         <div className="relative w-20 h-20 md:w-24 md:h-24">
           <Image 
