@@ -118,7 +118,7 @@ export default function SalesPage() {
               {/* DETAILED GAMES LIST SECTION */}
               <div className="space-y-12 md:space-y-16">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">
-                  São +30 Jogos Bíblicos Incríveis!
+                  São +20 Jogos Bíblicos Incríveis!
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -396,18 +396,18 @@ export default function SalesPage() {
         {/* OFFER BOX */}
         <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-16 md:space-y-24">
-              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Escolha o melhor plano para você:</h2>
+              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Escolha o melhor kit para você:</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                 
                 {/* PLANO BÁSICO */}
                 <div className="bg-white rounded-[3rem] p-0 border-2 border-border flex flex-col h-full shadow-lg relative overflow-hidden group hover:border-primary/50 transition-all">
                   <div className="bg-muted/30 py-8 px-8 border-b border-border text-center">
-                    <h3 className="text-3xl md:text-4xl font-headline font-black text-foreground">PLANO BÁSICO</h3>
+                    <h3 className="text-3xl md:text-4xl font-headline font-black text-foreground">KIT BÁSICO</h3>
                   </div>
                   <div className="p-8 md:p-12 flex-1 space-y-6">
                     <div className="space-y-4">
                       {[
-                        { text: "+30 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
+                        { text: "+20 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
                         { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> }
                       ].map((item, i) => (
                         <div key={i} className="flex items-center gap-4 text-left p-4 rounded-2xl bg-muted/20">
@@ -425,7 +425,7 @@ export default function SalesPage() {
                       size="lg" 
                       className="h-16 w-full text-xl font-black bg-foreground text-white hover:bg-foreground/90 rounded-full transition-all"
                     >
-                      COMPRAR AGORA
+                      QUERO O KIT BÁSICO
                     </Button>
                   </div>
                 </div>
@@ -437,13 +437,13 @@ export default function SalesPage() {
                   </div>
 
                   <div className="bg-[#002147] py-10 px-8 text-center rounded-t-[1.5rem]">
-                    <h3 className="text-3xl md:text-5xl font-headline font-black text-white">SUPER OFERTA</h3>
+                    <h3 className="text-3xl md:text-5xl font-headline font-black text-white">SUPER KIT</h3>
                   </div>
 
                   <div className="p-8 md:p-10 flex-1 relative z-10 space-y-6">
                     <div className="space-y-4">
                       {[
-                        { text: "+30 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "+20 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
@@ -470,7 +470,7 @@ export default function SalesPage() {
                       size="lg" 
                       className="h-16 md:h-20 w-full text-lg md:text-2xl font-black bg-success text-white hover:bg-success/90 rounded-full shadow-[0_15px_40px_rgba(51,168,31,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
                     >
-                      QUERO A SUPER OFERTA
+                      QUERO O SUPER KIT
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 font-black text-sm md:text-base text-black">
