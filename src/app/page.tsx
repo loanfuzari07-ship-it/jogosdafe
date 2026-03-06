@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -100,7 +99,6 @@ export default function SalesPage() {
               {/* Marquee Showcase */}
               <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
                 <div className="animate-marquee flex items-center gap-6">
-                  {/* Note: vitrine-4 is correctly handled via placeholder-images.json or direct URL fix if needed */}
                   {[...vitrineImages, ...vitrineImages].map((img, i) => (
                     <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
                        {img.imageUrl ? (
@@ -396,7 +394,7 @@ export default function SalesPage() {
         </section>
 
         {/* OFFER BOX */}
-        <section id="offer" border-offer ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
+        <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-16 md:space-y-24">
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Escolha o melhor plano para você:</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
