@@ -87,7 +87,7 @@ export default function SalesPage() {
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
         {/* HERO SECTION */}
-        <section className="w-full bg-gradient-to-b from-blue-200 via-blue-50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
+        <section className="w-full bg-gradient-to-b from-[#002147] via-[#003366] to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image - Full width on mobile */}
               <div className="flex justify-center mb-0 mt-0 -mx-4 md:mx-0">
@@ -105,12 +105,12 @@ export default function SalesPage() {
               </div>
 
               {/* Headline with Highlight */}
-              <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                Tire seus filhos das telas e <span className="text-accent underline decoration-primary decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">traga-os para a mesa com Jesus!</span>
+              <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-white">
+                Tire seus filhos das telas e <span className="text-primary underline decoration-accent decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">traga-os para a mesa com Jesus!</span>
               </h1>
 
               {/* Subheadline */}
-              <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-3xl text-white/90 font-bold max-w-4xl mx-auto leading-relaxed">
                 Transforme o tempo em família no momento mais esperado do dia e ensine os valores bíblicos através da diversão.
               </p>
            </div>
@@ -191,7 +191,7 @@ export default function SalesPage() {
                     </div>
                     <div className="space-y-4">
                       <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">2. Imprima Fácil</h4>
-                      <p className="text-foreground/70 text-lg md:text-xl font-bold daily-relaxed">
+                      <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
                         Enviamos junto um guia simples de como imprimir e guardar pra não ter erros.
                       </p>
                     </div>
