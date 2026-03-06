@@ -381,7 +381,7 @@ export default function SalesPage() {
                     <Button 
                       onClick={() => handleCheckoutRedirect()}
                       size="lg" 
-                      className="h-20 w-full text-2xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_40px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
+                      className="h-16 md:h-20 w-full text-lg md:text-2xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_40px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
                     >
                       QUERO A SUPER OFERTA
                     </Button>
