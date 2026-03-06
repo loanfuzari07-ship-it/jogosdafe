@@ -25,9 +25,6 @@ import {
   Trophy,
   Mail,
   Sparkles,
-  Smartphone,
-  Monitor,
-  Tablet,
   Check,
   Dices,
   Puzzle,
@@ -81,19 +78,6 @@ export default function SalesPage() {
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
   const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
-
-  // Online Games Bonus Images
-  const onlineGames = [
-    { id: 'online-game-1', title: 'A Criação de Deus', desc: 'Aprenda sobre os 7 dias da criação' },
-    { id: 'online-game-2', title: 'Caim e Abel', desc: 'Aprenda a importância de um coração puro' },
-    { id: 'online-game-3', title: 'Noé e a Arca', desc: 'Aprenda sobre fé e obediência a Deus' },
-    { id: 'online-game-4', title: 'Abraão', desc: 'O pai da fé e suas promessas' },
-    { id: 'online-game-5', title: 'Esaú e Jacó', desc: 'Aprenda sobre escolhas e consequências' },
-    { id: 'online-game-6', title: 'José do Egito', desc: 'De escravo a governador' },
-  ].map(game => ({
-    ...game,
-    imageUrl: PlaceHolderImages.find(img => img.id === game.id)?.imageUrl
-  }));
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
@@ -347,46 +331,6 @@ export default function SalesPage() {
            </div>
         </section>
 
-        {/* FOR WHOM IT IS INDICATED */}
-        <section className="w-full bg-blue-50/50 py-16 md:py-24 px-4">
-           <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pra quem é indicado</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-                {/* Parents */}
-                <div className="relative group">
-                  <div className="absolute inset-0 bg-primary/20 rounded-[3rem] rotate-1 group-hover:rotate-0 transition-transform duration-300" />
-                  <div className="relative bg-primary/10 p-10 md:p-14 rounded-[3rem] border-2 border-primary/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
-                    <div className="w-20 h-20 md:w-24 md:h-24 bg-primary rounded-[2rem] flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
-                      <Users className="w-10 h-10 md:w-12 md:h-12" />
-                    </div>
-                    <div className="space-y-4">
-                      <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground">Pais</h3>
-                      <p className="text-foreground/70 text-xl md:text-2xl font-bold leading-relaxed">
-                        Que querem ensinar a Bíblia aos filhos de forma divertida, criando momentos em família mesmo com a rotina corrida.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Educators */}
-                <div className="relative group">
-                  <div className="absolute inset-0 bg-accent/20 rounded-[3rem] -rotate-1 group-hover:rotate-0 transition-transform duration-300" />
-                  <div className="relative bg-accent/5 p-10 md:p-14 rounded-[3rem] border-2 border-accent/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
-                    <div className="w-20 h-20 md:w-24 md:h-24 bg-accent rounded-[2rem] flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
-                      <BookOpen className="w-10 h-10 md:w-12 md:h-12" />
-                    </div>
-                    <div className="space-y-4">
-                      <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground">Educadores</h3>
-                      <p className="text-foreground/70 text-xl md:text-2xl font-bold leading-relaxed">
-                        Que buscam atividades bíblicas prontas para tornar o ensino mais dinâmico e envolvente.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-           </div>
-        </section>
-
         {/* TESTIMONIALS */}
         <section className="w-full bg-background py-16 md:py-24 px-4 text-center">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
@@ -455,65 +399,6 @@ export default function SalesPage() {
                   </div>
                 ))}
               </div>
-
-              {/* MEGA BONUS SECTION */}
-              <div className="mt-20 md:mt-32 space-y-12 md:space-y-20">
-                <div className="text-center space-y-6">
-                  <div className="inline-block px-8 py-4 bg-accent text-white rounded-full shadow-xl">
-                    <h2 className="text-3xl md:text-5xl font-headline font-black uppercase tracking-tight">
-                      E UM SUPER BÔNUS MEGA ESPECIAL:
-                    </h2>
-                  </div>
-                  <p className="text-xl md:text-2xl font-black text-destructive animate-pulse">
-                    Somente para as primeiras 50 pessoas que levarem hoje:
-                  </p>
-                  <h3 className="text-4xl md:text-7xl font-headline font-black text-accent underline decoration-primary decoration-8 underline-offset-8">
-                    6 Jogos Bíblicos Online Interativos
-                  </h3>
-                  <p className="text-xl md:text-2xl text-foreground/80 font-bold max-w-4xl mx-auto leading-relaxed">
-                    Seus filhos vão mergulhar nas aventuras dos maiores heróis da Bíblia através de jogos digitais com perguntas e respostas!
-                  </p>
-                  
-                  {/* Info Box */}
-                  <div className="flex justify-center">
-                    <div className="bg-secondary/10 border-2 border-secondary/30 px-10 py-6 rounded-3xl flex items-center gap-6 shadow-md">
-                      <div className="flex gap-2">
-                         <Smartphone className="w-8 h-8 text-secondary" />
-                         <Tablet className="w-8 h-8 text-secondary" />
-                         <Monitor className="w-8 h-8 text-secondary" />
-                      </div>
-                      <span className="text-secondary-foreground font-black text-lg md:text-2xl">
-                        Direto do tablet, celular ou computador.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
-                  {onlineGames.map((game, i) => (
-                    <Card key={i} className="border-none bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all group">
-                      <div className="relative aspect-[16/10]">
-                        {game.imageUrl ? (
-                          <Image 
-                            src={game.imageUrl}
-                            alt={game.title}
-                            fill
-                            className="object-cover transition-transform group-hover:scale-110 duration-500"
-                          />
-                        ) : null}
-                        <div className="absolute top-4 right-4 z-10">
-                          <Badge className="bg-primary text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg uppercase tracking-widest">EXCLUSIVO</Badge>
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      </div>
-                      <CardContent className="p-8 space-y-3">
-                        <h4 className="text-2xl font-headline font-black text-foreground group-hover:text-accent transition-colors">{game.title}</h4>
-                        <p className="text-muted-foreground font-bold text-lg leading-snug">{game.desc}</p>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
            </div>
         </section>
 
@@ -550,7 +435,6 @@ export default function SalesPage() {
                   { text: "Bônus: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Bônus: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Bônus: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "6 Jogos Bíblicos Online Interativos (MEGA BÔNUS)", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Suporte", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
