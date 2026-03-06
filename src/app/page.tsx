@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -59,9 +58,9 @@ export default function SalesPage() {
     logEvent('view_sales_page');
   }, []);
 
-  const handleCheckoutRedirect = () => {
-    logEvent('click_cta_checkout_redirect');
-    window.location.href = 'https://pay.wiapy.com/3HL8yRrfWx';
+  const handleCheckoutRedirect = (url: string = 'https://pay.wiapy.com/3HL8yRrfWx') => {
+    logEvent('click_cta_checkout_redirect', { url });
+    window.location.href = url;
   };
 
   if (!isMounted) return null;
@@ -412,68 +411,87 @@ export default function SalesPage() {
 
         {/* OFFER BOX */}
         <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
-           <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
-              <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
-              
-              <div className="space-y-4 md:space-y-6 relative z-10 text-center">
-                <h2 className="text-3xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                  Garanta agora seu Kit Divina Diversão
-                </h2>
-
-                {/* Full Image Display */}
-                <div className="relative w-full aspect-[4/3] -mx-4 md:mx-0 w-[calc(100%+2rem)] md:w-full">
-                   {offerDisplayImg ? (
-                     <Image 
-                       src={offerDisplayImg}
-                       alt="Kit Divina Diversão"
-                       fill
-                       className="object-contain"
-                       priority
-                       sizes="(max-width: 768px) 100vw, 1152px"
-                     />
-                   ) : null}
-                </div>
-
-                <p className="font-black text-orange-500 tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full shadow-sm">Oferta Especial de Lançamento</p>
-              </div>
-
-              <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
-                {[
-                  { text: "+30 Jogos Bíblicos Para Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "BÔNUS: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "BÔNUS: 6 Jogos Bíblicos Online Interativos", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Suporte", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> }
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-4 text-left bg-white p-6 rounded-[2rem] shadow-md border-2 border-primary/5">
-                    {item.icon}
-                    <span className="font-black text-base md:text-xl text-foreground/90">{item.text}</span>
+           <div className="max-w-6xl mx-auto space-y-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                
+                {/* PLANO BÁSICO */}
+                <div className="bg-white rounded-[3rem] p-8 md:p-12 border-2 border-border flex flex-col h-full shadow-lg relative overflow-hidden">
+                  <div className="space-y-6 flex-1">
+                    <h3 className="text-3xl md:text-4xl font-headline font-black text-foreground text-center">PLANO BÁSICO</h3>
+                    <div className="space-y-4">
+                      {[
+                        { text: "+20 Jogos Bíblicos Interativos", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
+                        { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> }
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-left p-4 rounded-2xl bg-muted/20">
+                          {item.icon}
+                          <span className="font-bold text-lg text-foreground/80">{item.text}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
 
-              <div className="space-y-8 relative z-10">
-                <div className="space-y-2">
-                  <span className="text-muted-foreground line-through text-xl md:text-2xl font-bold">De R$ 127,00 por apenas</span>
-                  <div className="text-6xl md:text-9xl font-headline font-black text-accent drop-shadow-sm">R$ 29,90</div>
-                </div>
-                <Button 
-                  onClick={handleCheckoutRedirect}
-                  size="lg" 
-                  className="h-auto min-h-20 md:min-h-28 w-full md:w-[32rem] py-6 px-10 md:px-12 text-2xl md:text-4xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_20px_60px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 whitespace-normal leading-tight"
-                >
-                  QUERO GARANTIR MEU KIT AGORA
-                </Button>
-                <div className="flex justify-center">
-                  <div className="flex items-center gap-2 text-success font-black text-sm md:text-lg bg-white/60 backdrop-blur-sm px-8 py-3 rounded-full shadow-sm border border-success/10">
-                    <ShieldCheck className="w-5 h-5 md:w-6 md:h-6 text-success" />
-                    <span>Pagamento único • 100% Seguro</span>
+                  <div className="mt-12 space-y-6 text-center">
+                    <div className="text-5xl md:text-6xl font-headline font-black text-foreground">R$ 10,00</div>
+                    <Button 
+                      onClick={() => handleCheckoutRedirect()}
+                      size="lg" 
+                      className="h-16 w-full text-xl font-black bg-foreground text-white hover:bg-foreground/90 rounded-full transition-all"
+                    >
+                      COMPRAR AGORA
+                    </Button>
                   </div>
                 </div>
+
+                {/* SUPER OFERTA (HIGHLIGHTED) */}
+                <div className="bg-primary/5 rounded-[3rem] p-8 md:p-12 border-8 border-primary flex flex-col h-full shadow-[0_30px_60px_rgba(245,199,61,0.25)] relative overflow-visible transform md:scale-105 z-20">
+                  {/* Badge Mais Vendido */}
+                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-accent text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
+                    🔥 MAIS VENDIDO
+                  </div>
+
+                  <div className="space-y-6 flex-1 relative z-10">
+                    <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground text-center">SUPER OFERTA</h3>
+                    
+                    <div className="space-y-4">
+                      {[
+                        { text: "+30 Jogos Bíblicos Para Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "BÔNUS: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "BÔNUS: 6 Jogos Bíblicos Online Interativos", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "Suporte e Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> }
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-left bg-white p-4 rounded-2xl shadow-sm border border-primary/10">
+                          {item.icon}
+                          <span className="font-black text-base md:text-lg text-foreground">{item.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-12 space-y-6 text-center relative z-10">
+                    <div className="space-y-1">
+                      <span className="text-muted-foreground line-through text-lg font-bold">De R$ 127,00 por</span>
+                      <div className="text-7xl md:text-8xl font-headline font-black text-accent drop-shadow-sm">R$ 27,00</div>
+                    </div>
+                    <Button 
+                      onClick={() => handleCheckoutRedirect()}
+                      size="lg" 
+                      className="h-20 w-full text-2xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_40px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
+                    >
+                      APROVEITAR AGORA
+                    </Button>
+                    <div className="flex justify-center">
+                      <div className="flex items-center gap-2 text-success font-black text-sm md:text-base">
+                        <ShieldCheck className="w-5 h-5" />
+                        <span>Acesso imediato e seguro</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
            </div>
         </section>
