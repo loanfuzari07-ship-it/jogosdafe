@@ -98,7 +98,7 @@ export default function SalesPage() {
         {/* HERO SECTION */}
         <section className="w-full bg-gradient-to-b from-blue-200 via-blue-50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image - Removed mix-blend-multiply to keep original colors */}
+              {/* Main Image */}
               <div className="flex justify-center mb-0 mt-0">
                 <div className="relative w-full max-w-5xl aspect-video md:aspect-[16/9]">
                   {heroMainImg ? (
@@ -113,7 +113,7 @@ export default function SalesPage() {
                 </div>
               </div>
 
-              {/* Headline with Highlight starting from "traga-os..." */}
+              {/* Headline with Highlight */}
               <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
                 Tire seus filhos das telas e <span className="text-accent underline decoration-primary decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">traga-os para a mesa com Jesus!</span>
               </h1>
@@ -128,6 +128,26 @@ export default function SalesPage() {
         {/* WHAT YOU GET */}
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
+              
+              {/* Image Showcase (Marquee) - Moved to the Top of Section 2 */}
+              <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
+                <div className="animate-marquee flex items-center gap-6">
+                  {[...vitrineImages, ...vitrineImages].map((img, i) => (
+                    <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
+                       {img.imageUrl ? (
+                         <Image 
+                           src={img.imageUrl}
+                           alt={img.description}
+                           fill
+                           className="object-cover"
+                           sizes="(max-width: 768px) 256px, 320px"
+                         />
+                       ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <div className="text-center space-y-6">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">São +30 jogos prontos para imprimir e jogar com toda a família</h2>
               </div>
@@ -208,25 +228,6 @@ export default function SalesPage() {
                 <p className="text-2xl md:text-4xl font-headline font-black text-accent animate-bounce">
                   +15 jogos adicionais e muita diversão!
                 </p>
-                
-                {/* Image Showcase (Marquee) */}
-                <div className="relative w-full overflow-hidden py-4">
-                  <div className="animate-marquee flex items-center gap-6">
-                    {[...vitrineImages, ...vitrineImages].map((img, i) => (
-                      <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
-                         {img.imageUrl ? (
-                           <Image 
-                             src={img.imageUrl}
-                             alt={img.description}
-                             fill
-                             className="object-cover"
-                             sizes="(max-width: 768px) 256px, 320px"
-                           />
-                         ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
            </div>
         </section>
@@ -386,7 +387,7 @@ export default function SalesPage() {
                              fill
                              className="object-cover"
                              sizes="(max-width: 768px) 100vw, 33vw"
-                           />
+                         />
                          ) : null}
                       </div>
                       <h4 className="text-2xl md:text-3xl font-headline font-black leading-tight">{bonus.title}</h4>
