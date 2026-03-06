@@ -128,11 +128,11 @@ export default function SalesPage() {
            </div>
         </section>
 
-        {/* WHAT YOU GET (Com carrossel movido para o topo) */}
+        {/* WHAT YOU GET */}
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               
-              {/* Image Showcase (Marquee) - MOVIDO PARA O TOPO DA SEÇÃO 2 */}
+              {/* Image Showcase (Marquee) */}
               <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
                 <div className="animate-marquee flex items-center gap-6">
                   {[...vitrineImages, ...vitrineImages].map((img, i) => (
@@ -325,42 +325,23 @@ export default function SalesPage() {
         {/* BENEFITS */}
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Divina Diversão foi criado exatamente para:</h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <ul className="space-y-6 md:space-y-8">
-                  {[
-                    "Tornar o aprendizado da Bíblia mais interessante",
-                    "Criar momentos especiais em família",
-                    "Ajudar seu filho a memorizar histórias e personagens",
-                    "Diminuir drasticamente o tempo de tela",
-                    "Ensinar valores cristãos de forma leve e natural"
-                  ].map((benefit, i) => (
-                    <li key={i} className="flex items-center gap-6 bg-background p-6 md:p-8 rounded-[2rem] shadow-lg border-l-8 border-secondary group hover:translate-x-4 transition-all">
-                      <div className="bg-secondary/20 p-2 rounded-full group-hover:bg-secondary group-hover:text-white transition-all">
-                        <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8" />
-                      </div>
-                      <span className="font-black text-lg md:text-2xl text-foreground/90">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="bg-secondary/10 text-foreground p-10 md:p-16 rounded-[3rem] space-y-8 shadow-xl border-2 border-secondary/10 rotate-2">
-                  <div className="space-y-8">
-                    <div className="flex gap-6">
-                      <div className="bg-destructive/10 p-3 rounded-2xl h-fit shadow-inner text-destructive"><X className="w-8 h-8" /></div>
-                      <div className="space-y-2">
-                        <span className="block font-black opacity-60 uppercase text-sm tracking-widest">Antes</span>
-                        <p className="font-bold text-lg md:text-2xl leading-tight">Filhos distraídos, tédio e falta de conexão com a Palavra.</p>
-                      </div>
+              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Jogos da Fé foi criado exatamente para:</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+                {[
+                  "Tornar o aprendizado da Bíblia mais interessante",
+                  "Criar momentos especiais em família",
+                  "Diminuir drasticamente o tempo de tela",
+                  "Ensinar valores cristãos de forma leve e natural"
+                ].map((benefit, i) => (
+                  <div key={i} className="flex flex-col items-center text-center gap-6 bg-background p-10 md:p-14 rounded-[3rem] shadow-xl border-2 border-secondary/10 group hover:bg-secondary/5 transition-all">
+                    <div className="bg-secondary text-white p-4 rounded-[2rem] shadow-lg group-hover:scale-110 transition-transform">
+                      <CheckCircle2 className="w-8 h-8 md:w-12 md:h-12" />
                     </div>
-                    <div className="flex gap-6">
-                      <div className="bg-success/10 p-3 rounded-2xl h-fit shadow-inner text-success"><CheckCircle2 className="w-8 h-8" /></div>
-                      <div className="space-y-2">
-                        <span className="block font-black opacity-60 uppercase text-sm tracking-widest">Depois</span>
-                        <p className="font-bold text-lg md:text-2xl leading-tight">Diversão garantida, união familiar e muita vontade de aprender sobre Deus.</p>
-                      </div>
-                    </div>
+                    <span className="font-black text-xl md:text-3xl text-foreground leading-tight">
+                      {benefit}
+                    </span>
                   </div>
-                </div>
+                ))}
               </div>
            </div>
         </section>
@@ -496,7 +477,7 @@ export default function SalesPage() {
         </section>
 
         {/* OFFER BOX */}
-        <section id="offer" id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
+        <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
               <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
               
