@@ -81,10 +81,10 @@ export default function SalesPage() {
   // Online Games Bonus Images
   const onlineGames = [
     { id: 'online-game-1', title: 'A Criação de Deus', desc: 'Aprenda sobre os 7 dias da criação' },
-    { id: 'online-game-2', title: 'Caim e Abel', desc: 'A importância de um coração puro' },
-    { id: 'online-game-3', title: 'Noé e a Arca', desc: 'Fé e obediência a Deus' },
+    { id: 'online-game-2', title: 'Caim e Abel', desc: 'Aprenda a importância de um coração puro' },
+    { id: 'online-game-3', title: 'Noé e a Arca', desc: 'Aprenda sobre fé e obediência a Deus' },
     { id: 'online-game-4', title: 'Abraão', desc: 'O pai da fé e suas promessas' },
-    { id: 'online-game-5', title: 'Esaú e Jacó', desc: 'Escolhas e consequências' },
+    { id: 'online-game-5', title: 'Esaú e Jacó', desc: 'Aprenda sobre escolhas e consequências' },
     { id: 'online-game-6', title: 'José do Egito', desc: 'De escravo a governador' },
   ].map(game => ({
     ...game,
@@ -98,7 +98,7 @@ export default function SalesPage() {
         {/* HERO SECTION */}
         <section className="w-full bg-gradient-to-b from-[#5D4037]/15 via-[#5D4037]/5 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image - Size Real */}
+              {/* Main Image - Size Real with Blend Mode */}
               <div className="flex justify-center mb-0 mt-0">
                 <div className="relative w-full max-w-4xl aspect-video md:aspect-[16/9]">
                   {heroMainImg && (
@@ -106,7 +106,7 @@ export default function SalesPage() {
                       src={heroMainImg}
                       alt="Kit Divina Diversão - Crianças na Mesa"
                       fill
-                      className="object-contain"
+                      className="object-contain mix-blend-multiply"
                       priority
                     />
                   )}
