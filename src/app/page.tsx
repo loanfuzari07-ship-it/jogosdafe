@@ -65,10 +65,10 @@ export default function SalesPage() {
         
         {/* HERO SECTION - SOLID NAVY BLUE */}
         <section className="w-full bg-[#002147] pt-4 pb-16 md:pt-8 md:pb-24 px-4">
-           <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image - Full width on mobile */}
+           <div className="max-w-7xl mx-auto text-center space-y-8 md:space-y-10">
+              {/* Main Image - Full width on mobile, larger on desktop */}
               <div className="flex justify-center mb-0 mt-0 -mx-4 md:mx-0">
-                <div className="relative w-full max-w-5xl aspect-[4/3] md:aspect-[16/9]">
+                <div className="relative w-full max-w-none md:max-w-6xl aspect-[4/3] md:aspect-[16/9]">
                   {heroMainImg ? (
                     <Image 
                       src={heroMainImg}
