@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -99,7 +100,7 @@ export default function SalesPage() {
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image */}
               <div className="flex justify-center mb-0 mt-0">
-                <div className="relative w-full max-w-4xl aspect-video md:aspect-[16/9]">
+                <div className="relative w-full max-w-5xl aspect-video md:aspect-[16/9]">
                   {heroMainImg ? (
                     <Image 
                       src={heroMainImg}
@@ -114,7 +115,7 @@ export default function SalesPage() {
 
               {/* Headline with Highlight */}
               <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                Tire seus filhos das telas e traga-os para a <span className="text-accent underline decoration-primary decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">mesa com Jesus!</span>
+                Tire seus filhos das telas e <span className="text-accent underline decoration-primary decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">traga-os para a mesa com Jesus!</span>
               </h1>
 
               {/* Subheadline */}
