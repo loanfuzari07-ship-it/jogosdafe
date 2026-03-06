@@ -5,7 +5,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { 
   CheckCircle2, 
-  ChevronRight, 
   Users, 
   Gamepad2, 
   Heart, 
@@ -65,19 +64,19 @@ export default function SalesPage() {
 
   if (!isMounted) return null;
 
-  const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || '';
-  const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl || '';
+  const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl;
+  const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl;
   
   // Vitrine Images
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
   
   // Bonus Images
-  const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl || '';
-  const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl || '';
-  const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl || '';
-  const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl || '';
-  const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl || '';
-  const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl || '';
+  const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
+  const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
+  const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
+  const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
+  const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
+  const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
 
   // Online Games Bonus Images
   const onlineGames = [
@@ -89,7 +88,7 @@ export default function SalesPage() {
     { id: 'online-game-6', title: 'José do Egito', desc: 'De escravo a governador' },
   ].map(game => ({
     ...game,
-    imageUrl: PlaceHolderImages.find(img => img.id === game.id)?.imageUrl || ''
+    imageUrl: PlaceHolderImages.find(img => img.id === game.id)?.imageUrl
   }));
 
   return (
@@ -97,18 +96,20 @@ export default function SalesPage() {
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
         {/* HERO SECTION */}
-        <section className="w-full bg-gradient-to-b from-[#5D4037]/15 via-[#5D4037]/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
+        <section className="w-full bg-gradient-to-b from-[#5D4037]/15 via-[#5D4037]/5 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image - Size Real */}
               <div className="flex justify-center mb-0 mt-0">
                 <div className="relative w-full max-w-4xl aspect-video md:aspect-[16/9]">
-                  <Image 
-                    src={heroMainImg}
-                    alt="Kit Divina Diversão - Crianças na Mesa"
-                    fill
-                    className="object-contain"
-                    priority
-                  />
+                  {heroMainImg && (
+                    <Image 
+                      src={heroMainImg}
+                      alt="Kit Divina Diversão - Crianças na Mesa"
+                      fill
+                      className="object-contain"
+                      priority
+                    />
+                  )}
                 </div>
               </div>
 
@@ -213,13 +214,15 @@ export default function SalesPage() {
                   <div className="animate-marquee flex items-center gap-6">
                     {[...vitrineImages, ...vitrineImages].map((img, i) => (
                       <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
-                         <Image 
-                           src={img.imageUrl}
-                           alt={img.description}
-                           fill
-                           className="object-cover"
-                           sizes="(max-width: 768px) 256px, 320px"
-                         />
+                         {img.imageUrl && (
+                           <Image 
+                             src={img.imageUrl}
+                             alt={img.description}
+                             fill
+                             className="object-cover"
+                             sizes="(max-width: 768px) 256px, 320px"
+                           />
+                         )}
                       </div>
                     ))}
                   </div>
@@ -330,14 +333,16 @@ export default function SalesPage() {
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
               <div className="max-w-5xl mx-auto">
                 <div className="relative w-full rounded-[3rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
-                  <Image 
-                    src={testimonialsImg}
-                    alt="Depoimentos de clientes"
-                    width={1200}
-                    height={800}
-                    className="w-full h-auto"
-                    priority
-                  />
+                  {testimonialsImg && (
+                    <Image 
+                      src={testimonialsImg}
+                      alt="Depoimentos de clientes"
+                      width={1200}
+                      height={800}
+                      className="w-full h-auto"
+                      priority
+                    />
+                  )}
                 </div>
               </div>
            </div>
@@ -374,13 +379,15 @@ export default function SalesPage() {
                     <div className="absolute -top-6 -left-6 bg-primary text-foreground font-black px-6 py-2 rounded-full text-sm md:text-base shadow-lg z-10">BÔNUS {i+1}</div>
                     <div className="space-y-6 w-full text-center">
                       <div className="relative w-full aspect-square rounded-[2rem] overflow-hidden shadow-xl border-4 border-white mb-6">
-                         <Image 
-                           src={bonus.img}
-                           alt={bonus.title}
-                           fill
-                           className="object-cover"
-                           sizes="(max-width: 768px) 100vw, 33vw"
-                         />
+                         {bonus.img && (
+                           <Image 
+                             src={bonus.img}
+                             alt={bonus.title}
+                             fill
+                             className="object-cover"
+                             sizes="(max-width: 768px) 100vw, 33vw"
+                           />
+                         )}
                       </div>
                       <h4 className="text-2xl md:text-3xl font-headline font-black leading-tight">{bonus.title}</h4>
                       <p className="text-foreground/70 text-lg font-bold leading-relaxed">{bonus.desc}</p>
@@ -426,12 +433,14 @@ export default function SalesPage() {
                   {onlineGames.map((game, i) => (
                     <Card key={i} className="border-none bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all group">
                       <div className="relative aspect-[16/10]">
-                        <Image 
-                          src={game.imageUrl}
-                          alt={game.title}
-                          fill
-                          className="object-cover transition-transform group-hover:scale-110 duration-500"
-                        />
+                        {game.imageUrl && (
+                          <Image 
+                            src={game.imageUrl}
+                            alt={game.title}
+                            fill
+                            className="object-cover transition-transform group-hover:scale-110 duration-500"
+                          />
+                        )}
                         <div className="absolute top-4 right-4 z-10">
                           <Badge className="bg-primary text-foreground font-black px-4 py-1.5 rounded-full text-xs shadow-lg uppercase tracking-widest">EXCLUSIVO</Badge>
                         </div>
@@ -460,14 +469,16 @@ export default function SalesPage() {
 
                 {/* Full Image Display - Mobile Total Width */}
                 <div className="relative w-full aspect-[4/3] -mx-4 md:mx-0 w-[calc(100%+2rem)] md:w-full">
-                   <Image 
-                     src={offerDisplayImg}
-                     alt="Kit Divina Diversão"
-                     fill
-                     className="object-contain"
-                     priority
-                     sizes="(max-width: 768px) 100vw, 1152px"
-                   />
+                   {offerDisplayImg && (
+                     <Image 
+                       src={offerDisplayImg}
+                       alt="Kit Divina Diversão"
+                       fill
+                       className="object-contain"
+                       priority
+                       sizes="(max-width: 768px) 100vw, 1152px"
+                     />
+                   )}
                 </div>
 
                 <p className="font-black text-orange-500 tracking-[0.2em] text-sm md:text-xl uppercase bg-white/50 inline-block px-6 py-2 rounded-full shadow-sm">Oferta Especial de Lançamento</p>
@@ -518,12 +529,14 @@ export default function SalesPage() {
         <section className="w-full bg-white py-16 md:py-24 px-4 text-center">
           <div className="max-w-3xl mx-auto space-y-6 md:space-y-10 bg-background/50 p-12 md:p-20 rounded-[3rem] border-4 border-dashed border-primary/20 shadow-inner">
             <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto">
-              <Image 
-                src={guaranteeBadgeImg}
-                alt="Garantia de 30 Dias"
-                fill
-                className="object-contain"
-              />
+              {guaranteeBadgeImg && (
+                <Image 
+                  src={guaranteeBadgeImg}
+                  alt="Garantia de 30 Dias"
+                  fill
+                  className="object-contain"
+                />
+              )}
             </div>
             <div className="space-y-4">
               <h2 className="text-3xl md:text-5xl font-headline font-black text-foreground">Garantia Total de 30 dias</h2>
@@ -584,12 +597,14 @@ export default function SalesPage() {
         <footer className="w-full bg-accent py-16 md:py-24 px-4 text-white space-y-12">
            <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-4">
               <div className="relative w-20 h-20 md:w-24 md:h-24">
-                <Image 
-                  src={logoImg}
-                  alt="Logo Kit Divina Diversão"
-                  fill
-                  className="object-contain"
-                />
+                {logoImg && (
+                  <Image 
+                    src={logoImg}
+                    alt="Logo Kit Divina Diversão"
+                    fill
+                    className="object-contain"
+                  />
+                )}
               </div>
               <div className="space-y-2">
                 <p className="font-black text-white font-headline text-4xl md:text-5xl">Kit Divina Diversão</p>
