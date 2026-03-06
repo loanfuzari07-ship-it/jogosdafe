@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -96,7 +95,7 @@ export default function SalesPage() {
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
         {/* HERO SECTION */}
-        <section className="w-full bg-gradient-to-b from-orange-100 via-orange-50/50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
+        <section className="w-full bg-gradient-to-b from-orange-200 via-orange-100 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image - Size Real with Blend Mode to remove white background */}
               <div className="flex justify-center mb-0 mt-0">
