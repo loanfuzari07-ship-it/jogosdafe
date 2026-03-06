@@ -307,6 +307,18 @@ export default function SalesPage() {
                   </CardContent>
                 </Card>
               </div>
+
+              {/* INFO BOX - MANUAL E INSTRUÇÕES */}
+              <div className="mt-8 md:mt-16 bg-primary/10 border-4 border-dashed border-primary/30 p-8 md:p-12 rounded-[3rem] text-center max-w-4xl mx-auto shadow-xl hover:scale-[1.01] transition-transform">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+                  <div className="bg-primary/20 p-4 rounded-2xl">
+                    <Info className="w-10 h-10 text-primary shrink-0" />
+                  </div>
+                  <p className="text-xl md:text-3xl font-black text-foreground leading-tight">
+                    Todos os jogos vem com manual e instruções de como jogar, simples e fácil.
+                  </p>
+                </div>
+              </div>
            </div>
         </section>
 
@@ -484,7 +496,7 @@ export default function SalesPage() {
         </section>
 
         {/* OFFER BOX */}
-        <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
+        <section id="offer" id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-4xl mx-auto bg-primary/10 rounded-[3rem] md:rounded-[5rem] p-8 md:p-20 border-8 border-primary space-y-10 md:space-y-16 text-center relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)]">
               <div className="absolute top-0 right-0 w-40 h-40 md:w-60 md:h-60 bg-primary/20 rounded-bl-full -mr-20 -mt-20" />
               
