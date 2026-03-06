@@ -5,34 +5,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { 
   CheckCircle2, 
-  Users, 
-  Gamepad2, 
-  Heart, 
   ArrowRight,
   Printer,
   ShieldCheck,
   PlusCircle,
   HelpCircle,
-  X,
-  AlertCircle,
-  Zap,
-  Clock,
-  Star,
-  Info,
-  Loader2,
-  Layers,
-  LayoutGrid,
-  Brain,
-  Trophy,
   Mail,
   Sparkles,
-  Check,
-  Dices,
-  Puzzle,
-  Target,
-  MessageCircle,
-  BookOpen,
-  Lock
+  Lock,
+  Info
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -43,8 +24,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 
 // Event Logger
 const logEvent = (name: string, data?: any) => {
@@ -67,14 +46,9 @@ export default function SalesPage() {
 
   if (!isMounted) return null;
 
-  const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl;
   const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl;
   const footerBrandImg = PlaceHolderImages.find(img => img.id === 'footer-brand')?.imageUrl;
-  
-  // Vitrine Images
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
-  
-  // Bonus Images
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
@@ -86,7 +60,7 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION */}
+        {/* HERO SECTION - SOLID NAVY BLUE */}
         <section className="w-full bg-[#002147] pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image - Full width on mobile */}
@@ -104,7 +78,7 @@ export default function SalesPage() {
                 </div>
               </div>
 
-              {/* Headline with Highlight */}
+              {/* Headline */}
               <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-white px-2">
                 Tire seus filhos das telas e <span className="text-primary block md:inline mt-2 md:mt-0">traga-os para a mesa com Jesus!</span>
               </h1>
@@ -120,7 +94,7 @@ export default function SalesPage() {
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               
-              {/* Image Showcase (Marquee) */}
+              {/* Marquee Showcase */}
               <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
                 <div className="animate-marquee flex items-center gap-6">
                   {[...vitrineImages, ...vitrineImages].map((img, i) => (
@@ -168,7 +142,6 @@ export default function SalesPage() {
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">E é tudo muito simples...</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {/* Step 1 */}
                 <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
                   <CardContent className="p-10 md:p-12 space-y-6 text-center">
                     <div className="w-20 h-20 bg-accent/10 rounded-[2rem] flex items-center justify-center text-accent mx-auto group-hover:bg-accent group-hover:text-white transition-all shadow-inner">
@@ -183,7 +156,6 @@ export default function SalesPage() {
                   </CardContent>
                 </Card>
 
-                {/* Step 2 */}
                 <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
                   <CardContent className="p-10 md:p-12 space-y-6 text-center">
                     <div className="w-20 h-20 bg-secondary/20 rounded-[2rem] flex items-center justify-center text-secondary mx-auto group-hover:bg-secondary group-hover:text-white transition-all shadow-inner">
@@ -198,7 +170,6 @@ export default function SalesPage() {
                   </CardContent>
                 </Card>
 
-                {/* Step 3 */}
                 <Card className="border-none bg-white rounded-[3rem] hover:shadow-2xl transition-all overflow-hidden group">
                   <CardContent className="p-10 md:p-12 space-y-6 text-center">
                     <div className="w-20 h-20 bg-primary/20 rounded-[2rem] flex items-center justify-center text-primary mx-auto group-hover:bg-primary group-hover:text-white transition-all shadow-inner">
@@ -214,7 +185,6 @@ export default function SalesPage() {
                 </Card>
               </div>
 
-              {/* INFO BOX - MANUAL E INSTRUÇÕES */}
               <div className="mt-8 md:mt-16 bg-primary/10 border-4 border-dashed border-primary/30 p-8 md:p-12 rounded-[3rem] text-center max-w-4xl mx-auto shadow-xl hover:scale-[1.01] transition-transform">
                 <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
                   <div className="bg-primary/20 p-4 rounded-2xl">
@@ -342,9 +312,8 @@ export default function SalesPage() {
                   </div>
                 </div>
 
-                {/* SUPER OFERTA (HIGHLIGHTED) */}
+                {/* SUPER OFERTA */}
                 <div className="bg-white rounded-[3rem] p-0 border-8 border-primary flex flex-col h-full shadow-[0_30px_60px_rgba(245,199,61,0.25)] relative overflow-visible transform md:scale-105 z-20">
-                  {/* Badge Mais Vendido */}
                   <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-accent text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
                     🔥 MAIS VENDIDO
                   </div>
@@ -444,7 +413,7 @@ export default function SalesPage() {
                 },
                 { 
                   q: "Como recebo o material?", 
-                  a: "Assim que o pagamento for confirmado, você receberá o material digital diretamente no seu e-mail e também pelo WhatsApp.\n\nAlém disso, você receberá um guia simples ensinando como imprimir os jogos corretamente para começar a usar com seu filho." 
+                  a: "Assim que o pagamento for confirmado, você receberá o material digital diretamente no seu e-mail e também pelo WhatsApp." 
                 },
                 { 
                   q: "Por quanto tempo terei acesso?", 
