@@ -348,14 +348,14 @@ export default function SalesPage() {
         </section>
 
         {/* FOR WHOM IT IS INDICATED */}
-        <section className="w-full bg-white pb-16 md:pb-24 px-4">
+        <section className="w-full bg-blue-50/50 py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Pra quem é indicado</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                 {/* Parents */}
                 <div className="relative group">
                   <div className="absolute inset-0 bg-primary/20 rounded-[3rem] rotate-1 group-hover:rotate-0 transition-transform duration-300" />
-                  <div className="relative bg-white p-10 md:p-14 rounded-[3rem] border-2 border-primary/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
+                  <div className="relative bg-primary/10 p-10 md:p-14 rounded-[3rem] border-2 border-primary/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
                     <div className="w-20 h-20 md:w-24 md:h-24 bg-primary rounded-[2rem] flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
                       <Users className="w-10 h-10 md:w-12 md:h-12" />
                     </div>
@@ -371,7 +371,7 @@ export default function SalesPage() {
                 {/* Educators */}
                 <div className="relative group">
                   <div className="absolute inset-0 bg-accent/20 rounded-[3rem] -rotate-1 group-hover:rotate-0 transition-transform duration-300" />
-                  <div className="relative bg-white p-10 md:p-14 rounded-[3rem] border-2 border-accent/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
+                  <div className="relative bg-accent/5 p-10 md:p-14 rounded-[3rem] border-2 border-accent/20 shadow-xl space-y-8 flex flex-col items-center text-center h-full">
                     <div className="w-20 h-20 md:w-24 md:h-24 bg-accent rounded-[2rem] flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
                       <BookOpen className="w-10 h-10 md:w-12 md:h-12" />
                     </div>
