@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -75,6 +76,7 @@ export default function SalesPage() {
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
+  const bonus4Img = PlaceHolderImages.find(img => img.id === 'bonus-4')?.imageUrl;
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
   const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
@@ -358,7 +360,7 @@ export default function SalesPage() {
               <div className="text-center space-y-4">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">Levando hoje você garante alguns bônus especiais:</h2>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
                 {[
                   { 
                     id: 'bonus-1',
@@ -377,6 +379,12 @@ export default function SalesPage() {
                     title: "Cartões de Memorização", 
                     desc: "Cartões de memorização Bíblica, para sua criança ter a Palavra de Deus na ponta da língua.",
                     img: bonus3Img
+                  },
+                  { 
+                    id: 'bonus-4',
+                    title: "6 Jogos Bíblicos Online Interativos", 
+                    desc: "A tela também pode ser sua aliada. Você terá acesso a 6 jogos bíblicos interativos, pra jogar direto do celular, tablet ou computador.",
+                    img: bonus4Img
                   }
                 ].map((bonus, i) => (
                   <div key={i} className="bg-background p-8 rounded-[3rem] border-4 border-primary border-dashed relative shadow-2xl hover:scale-[1.02] transition-transform flex flex-col items-center">
@@ -389,7 +397,7 @@ export default function SalesPage() {
                              alt={bonus.title}
                              fill
                              className="object-cover"
-                             sizes="(max-width: 768px) 100vw, 33vw"
+                             sizes="(max-width: 768px) 100vw, 50vw"
                          />
                          ) : null}
                       </div>
@@ -432,9 +440,10 @@ export default function SalesPage() {
               <div className="space-y-4 md:space-y-6 max-w-lg mx-auto relative z-10">
                 {[
                   { text: "+30 Jogos Bíblicos Para Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Bônus: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Bônus: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
-                  { text: "Bônus: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                  { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                  { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                  { text: "BÔNUS: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
+                  { text: "BÔNUS: 6 Jogos Bíblicos Online Interativos", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Suporte", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
                   { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 md:w-8 md:h-8 text-success shrink-0" /> },
