@@ -317,7 +317,7 @@ export default function SalesPage() {
         </section>
 
         {/* TESTIMONIALS */}
-        <section className="w-full bg-background py-16 md:py-24 px-4 text-center">
+        <section className="w-full bg-[#F0F7FF] py-16 md:py-24 px-4 text-center">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-16 text-center">
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Quem comprou, amou:</h2>
               <div className="max-w-5xl mx-auto">
@@ -396,7 +396,7 @@ export default function SalesPage() {
         </section>
 
         {/* OFFER BOX */}
-        <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
+        <section id="offer" border-offer ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-16 md:space-y-24">
               <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Escolha o melhor plano para você:</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
