@@ -64,20 +64,18 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION - PATTERN BACKGROUND */}
-        <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden">
-           {/* Background Pattern Overlay */}
-           {heroPatternImg && (
-             <div 
-               className="absolute inset-0 z-0 pointer-events-none"
-               style={{ 
-                 backgroundImage: `url('${heroPatternImg}')`,
-                 backgroundSize: '400px',
-                 backgroundRepeat: 'repeat',
-                 opacity: 0.8
-               }}
-             />
-           )}
+        {/* HERO SECTION - PATTERN BACKGROUND 80% */}
+        <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden bg-transparent">
+           {/* Background Pattern Layer */}
+           <div 
+             className="absolute inset-0 z-0 pointer-events-none"
+             style={{ 
+               backgroundImage: `url('https://i.imgur.com/gDSB7iR.png')`,
+               backgroundSize: '400px',
+               backgroundRepeat: 'repeat',
+               opacity: 0.8
+             }}
+           />
            
            <div className="relative z-10 max-w-7xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image */}
@@ -445,7 +443,7 @@ export default function SalesPage() {
                   </div>
                 </div>
 
-                {/* SUPER OFERTA */}
+                {/* SUPER KIT */}
                 <div className="bg-white rounded-[3rem] p-0 border-8 border-[#002147] flex flex-col h-full shadow-[0_30px_60px_rgba(0,33,71,0.15)] relative overflow-visible transform md:scale-105 z-20">
                   <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-600 text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
                     🔥 MAIS VENDIDO

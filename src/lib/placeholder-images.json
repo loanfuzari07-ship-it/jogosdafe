@@ -161,6 +161,12 @@
       "description": "Logo footer brand",
       "imageUrl": "https://i.imgur.com/cN5XDG3.png",
       "imageHint": "bible logo footer"
+    },
+    {
+      "id": "hero-pattern",
+      "description": "Padrão de fundo para a seção hero",
+      "imageUrl": "https://i.imgur.com/gDSB7iR.png",
+      "imageHint": "playful pattern"
     }
   ]
 }
