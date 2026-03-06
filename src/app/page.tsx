@@ -50,7 +50,6 @@ export default function SalesPage() {
   if (!isMounted) return null;
 
   const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl;
-  const heroPatternImg = PlaceHolderImages.find(img => img.id === 'hero-pattern')?.imageUrl;
   const footerBrandImg = PlaceHolderImages.find(img => img.id === 'footer-brand')?.imageUrl;
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
@@ -64,16 +63,17 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION - PATTERN BACKGROUND 80% */}
+        {/* HERO SECTION - EXPANDED BACKGROUND */}
         <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden bg-transparent">
-           {/* Background Pattern Layer */}
+           {/* Background Image Layer */}
            <div 
              className="absolute inset-0 z-0 pointer-events-none"
              style={{ 
                backgroundImage: `url('https://i.imgur.com/gDSB7iR.png')`,
-               backgroundSize: '400px',
-               backgroundRepeat: 'repeat',
-               opacity: 0.8
+               backgroundSize: 'cover',
+               backgroundPosition: 'center',
+               backgroundRepeat: 'no-repeat',
+               opacity: 0.7
              }}
            />
            
