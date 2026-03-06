@@ -66,6 +66,7 @@ export default function SalesPage() {
   if (!isMounted) return null;
 
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl || '';
+  const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl || '';
   
   // Vitrine Images
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
@@ -96,41 +97,30 @@ export default function SalesPage() {
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
         {/* HERO SECTION */}
-        <section className="w-full bg-gradient-to-b from-accent/15 via-accent/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
-           <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-12">
+        <section className="w-full bg-gradient-to-b from-[#5D4037]/15 via-[#5D4037]/5 to-white pt-8 pb-16 md:pt-12 md:pb-24 px-4">
+           <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
+              {/* Main Image - Size Real */}
               <div className="flex justify-center mb-0 mt-0">
-                <div className="relative w-24 h-24 md:w-32 md:h-32">
+                <div className="relative w-full max-w-4xl aspect-video md:aspect-[16/9]">
                   <Image 
-                    src={logoImg}
-                    alt="Logo Kit Divina Diversão"
+                    src={heroMainImg}
+                    alt="Kit Divina Diversão - Crianças na Mesa"
                     fill
                     className="object-contain"
+                    priority
                   />
                 </div>
               </div>
+
+              {/* Headline */}
               <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
-                Transforme as Histórias da Bíblia em <span className="text-accent underline decoration-primary decoration-8 underline-offset-4 whitespace-normal">Momentos Inesquecíveis</span> com Seu Filho
+                Tire seus filhos das telas e traga-os para a mesa com Jesus!
               </h1>
+
+              {/* Subheadline */}
               <p className="text-xl md:text-3xl text-foreground/90 font-bold max-w-4xl mx-auto leading-relaxed">
-                Veja abaixo alguns dos jogos na prática 👇
+                Transforme o tempo em família no momento mais esperado do dia com o <span className="text-accent underline decoration-primary decoration-4 underline-offset-4">método de aprendizado interativo</span> que grava os valores bíblicos no coração das crianças através da diversão.
               </p>
-              
-              {/* Vturb Video Player */}
-              <div className="flex justify-center w-full">
-                <div 
-                  className="w-full max-w-[400px]"
-                  dangerouslySetInnerHTML={{
-                    __html: `
-                      <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js", s.async=!0,document.head.appendChild(s); </script> 
-                      <div id="ifr_69a9bdfe6975d631dcdff295_wrapper" style="margin: 0 auto; width: 100%; max-width: 400px;"> 
-                        <div style="position: relative; padding: 133.33333333333331% 0 0 0;" id="ifr_69a9bdfe6975d631dcdff295_aspect"> 
-                          <iframe frameborder="0" allowfullscreen src="about:blank" id="ifr_69a9bdfe6975d631dcdff295" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" referrerpolicy="origin" onload=" this.onload=null, this.src='https://scripts.converteai.net/15c55340-cc1a-4abb-9c8a-da5918cd9642/players/69a9bdfe6975d631dcdff295/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)"></iframe> 
-                        </div> 
-                      </div>
-                    `
-                  }}
-                />
-              </div>
            </div>
         </section>
 
