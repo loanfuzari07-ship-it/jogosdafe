@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -78,7 +77,7 @@ export default function SalesPage() {
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
-  const bonus4Img = "https://imgur.com/MM4tHfR";
+  const bonus4Img = "https://i.imgur.com/MM4tHfR.png";
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
   const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
@@ -192,7 +191,7 @@ export default function SalesPage() {
                     </div>
                     <div className="space-y-4">
                       <h4 className="text-2xl md:text-3xl font-headline font-black text-foreground">2. Imprima Fácil</h4>
-                      <p className="text-foreground/70 text-lg md:text-xl font-bold leading-relaxed">
+                      <p className="text-foreground/70 text-lg md:text-xl font-bold daily-relaxed">
                         Enviamos junto um guia simples de como imprimir e guardar pra não ter erros.
                       </p>
                     </div>
