@@ -128,11 +128,11 @@ export default function SalesPage() {
            </div>
         </section>
 
-        {/* WHAT YOU GET */}
+        {/* WHAT YOU GET (Com carrossel movido para o topo) */}
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               
-              {/* Image Showcase (Marquee) */}
+              {/* Image Showcase (Marquee) - MOVIDO PARA O TOPO DA SEÇÃO 2 */}
               <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
                 <div className="animate-marquee flex items-center gap-6">
                   {[...vitrineImages, ...vitrineImages].map((img, i) => (
@@ -156,13 +156,13 @@ export default function SalesPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4">
-                {/* Category 1: Jogos de Memória e Associação */}
+                {/* Category 1: Memória e Associação */}
                 <div className="bg-primary/5 p-10 rounded-[3rem] border-2 border-primary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
                   <div className="flex items-center gap-4">
                     <div className="bg-primary text-white p-4 rounded-2xl shadow-lg">
                       <Dices className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Memória e Associação</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Memória e Associação</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -180,13 +180,13 @@ export default function SalesPage() {
                   </ul>
                 </div>
 
-                {/* Category 2: Jogos de Perguntas e Descoberta */}
+                {/* Category 2: Perguntas e Descoberta */}
                 <div className="bg-accent/5 p-10 rounded-[3rem] border-2 border-accent/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
                   <div className="flex items-center gap-4">
                     <div className="bg-accent text-white p-4 rounded-2xl shadow-lg">
                       <Brain className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Perguntas e Descoberta</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Perguntas e Descoberta</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -206,13 +206,13 @@ export default function SalesPage() {
                   </ul>
                 </div>
 
-                {/* Category 3: Jogos Clássicos Adaptados */}
+                {/* Category 3: Clássicos da Bíblia */}
                 <div className="bg-secondary/10 p-10 rounded-[3rem] border-2 border-secondary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
                   <div className="flex items-center gap-4">
                     <div className="bg-secondary text-foreground p-4 rounded-2xl shadow-lg">
                       <Target className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos Clássicos Adaptados para a Bíblia</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Clássicos da Bíblia</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -230,13 +230,13 @@ export default function SalesPage() {
                   </ul>
                 </div>
 
-                {/* Category 4: Jogos de Atividade e Desafios */}
+                {/* Category 4: Atividade e Desafios */}
                 <div className="bg-success/5 p-10 rounded-[3rem] border-2 border-success/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
                   <div className="flex items-center gap-4">
                     <div className="bg-success text-white p-4 rounded-2xl shadow-lg">
                       <Puzzle className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Atividade e Desafios</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Atividade e Desafios</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
