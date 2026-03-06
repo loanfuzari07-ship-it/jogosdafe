@@ -100,6 +100,7 @@ export default function SalesPage() {
               {/* Marquee Showcase */}
               <div className="relative w-full overflow-hidden py-4 -mt-12 md:-mt-20">
                 <div className="animate-marquee flex items-center gap-6">
+                  {/* Note: vitrine-4 is correctly handled via placeholder-images.json or direct URL fix if needed */}
                   {[...vitrineImages, ...vitrineImages].map((img, i) => (
                     <div key={`${img.id}-${i}`} className="relative w-64 h-80 md:w-80 md:h-[28rem] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white shrink-0 group hover:scale-105 transition-transform cursor-default">
                        {img.imageUrl ? (
@@ -119,7 +120,7 @@ export default function SalesPage() {
               {/* DETAILED GAMES LIST SECTION */}
               <div className="space-y-12 md:space-y-16">
                 <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">
-                  São +20 jogos pra se divertir muito em família
+                  São +30 Jogos Bíblicos Incríveis!
                 </h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -222,9 +223,16 @@ export default function SalesPage() {
                   </div>
                 </div>
               </div>
+           </div>
+        </section>
 
+        {/* BENEFITS SECTION - UNIQUE LIGHT BLUE BACKGROUND */}
+        <section className="w-full bg-[#F0F7FF] py-16 md:py-24 px-4">
+           <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
               <div className="text-center space-y-6">
-                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">O Kit Jogos da Fé foi criado exatamente para:</h2>
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4 leading-tight">
+                  O Kit Jogos da Fé foi criado exatamente para:
+                </h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4">
@@ -234,11 +242,11 @@ export default function SalesPage() {
                   "Diminuir drasticamente o tempo de tela",
                   "Ensinar valores cristãos de forma leve e natural"
                 ].map((benefit, i) => (
-                  <div key={i} className="flex flex-col items-center text-center gap-6 bg-background p-10 md:p-14 rounded-[3rem] shadow-xl border-2 border-secondary/10 group hover:bg-secondary/5 transition-all">
-                    <div className="bg-secondary text-white p-4 rounded-[2rem] shadow-lg group-hover:scale-110 transition-transform">
-                      <CheckCircle2 className="w-8 h-8 md:w-12 md:h-12" />
+                  <div key={i} className="flex flex-col items-center text-center gap-8 bg-white p-12 md:p-16 rounded-[3rem] shadow-xl border-2 border-primary/5 group hover:shadow-2xl transition-all">
+                    <div className="bg-[#BDE630] text-white p-5 rounded-[2.5rem] shadow-lg group-hover:scale-110 transition-transform">
+                      <CheckCircle2 className="w-10 h-10 md:w-14 md:h-14" />
                     </div>
-                    <span className="font-black text-xl md:text-3xl text-foreground leading-tight">
+                    <span className="font-black text-2xl md:text-4xl text-foreground leading-[1.2] px-2">
                       {benefit}
                     </span>
                   </div>
@@ -333,7 +341,9 @@ export default function SalesPage() {
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               <div className="text-center space-y-4">
-                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">Receba 4 bônus especiais comprando hoje:</h2>
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4 leading-tight">
+                  Receba 4 bônus especiais comprando hoje:
+                </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
                 {[
@@ -399,7 +409,7 @@ export default function SalesPage() {
                   <div className="p-8 md:p-12 flex-1 space-y-6">
                     <div className="space-y-4">
                       {[
-                        { text: "+20 Jogos Bíblicos Interativos", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
+                        { text: "+30 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
                         { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> }
                       ].map((item, i) => (
                         <div key={i} className="flex items-center gap-4 text-left p-4 rounded-2xl bg-muted/20">
@@ -435,7 +445,7 @@ export default function SalesPage() {
                   <div className="p-8 md:p-10 flex-1 relative z-10 space-y-6">
                     <div className="space-y-4">
                       {[
-                        { text: "+20 Jogos Bíblicos Interativos", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "+30 Jogos Bíblicos Incríveis", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
