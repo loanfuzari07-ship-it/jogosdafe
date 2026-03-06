@@ -487,7 +487,7 @@ export default function SalesPage() {
                       size="lg" 
                       className="h-20 w-full text-2xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_40px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
                     >
-                      APROVEITAR AGORA
+                      QUERO A SUPER OFERTA
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-base">
