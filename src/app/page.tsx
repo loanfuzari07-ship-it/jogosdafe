@@ -42,7 +42,7 @@ export default function SalesPage() {
     logEvent('view_sales_page');
   }, []);
 
-  const handleCheckoutRedirect = (url: string = 'https://pay.wiapy.com/3HL8yRrfWx') => {
+  const handleCheckoutRedirect = (url: string) => {
     logEvent('click_cta_checkout_redirect', { url });
     window.location.href = url;
   };
@@ -434,7 +434,7 @@ export default function SalesPage() {
                   <div className="p-8 md:p-12 bg-white space-y-6 text-center border-t border-border">
                     <div className="text-5xl md:text-6xl font-headline font-black text-foreground">R$ 10,00</div>
                     <Button 
-                      onClick={() => handleCheckoutRedirect()}
+                      onClick={() => handleCheckoutRedirect('https://pay.wiapy.com/4aPzCYv-am')}
                       size="lg" 
                       className="h-16 w-full text-xl font-black bg-foreground text-white hover:bg-foreground/90 rounded-full transition-all"
                     >
@@ -479,7 +479,7 @@ export default function SalesPage() {
                       <div className="text-7xl md:text-8xl font-headline font-black text-success drop-shadow-sm">R$ 27,00</div>
                     </div>
                     <Button 
-                      onClick={() => handleCheckoutRedirect()}
+                      onClick={() => handleCheckoutRedirect('https://pay.wiapy.com/3HL8yRrfWx')}
                       size="lg" 
                       className="h-16 md:h-20 w-full text-lg md:text-2xl font-black bg-success text-white hover:bg-success/90 rounded-full shadow-[0_15px_40px_rgba(51,168,31,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
                     >
