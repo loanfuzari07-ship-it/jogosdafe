@@ -358,7 +358,7 @@ export default function SalesPage() {
         <section className="w-full bg-white py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
               <div className="text-center space-y-4">
-                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">Levando hoje você garante alguns bônus especiais:</h2>
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">Receba 4 bônus especiais comprando hoje:</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
                 {[
@@ -413,6 +413,7 @@ export default function SalesPage() {
         {/* OFFER BOX */}
         <section id="offer" ref={offerRef} className="w-full bg-background py-16 md:py-24 px-4">
            <div className="max-w-6xl mx-auto space-y-12">
+              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">Escolha o melhor plano para você</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                 
                 {/* PLANO BÁSICO */}
