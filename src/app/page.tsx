@@ -431,13 +431,13 @@ export default function SalesPage() {
                 </div>
 
                 {/* SUPER OFERTA */}
-                <div className="bg-white rounded-[3rem] p-0 border-8 border-primary flex flex-col h-full shadow-[0_30px_60px_rgba(245,199,61,0.25)] relative overflow-visible transform md:scale-105 z-20">
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-accent text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
+                <div className="bg-white rounded-[3rem] p-0 border-8 border-[#002147] flex flex-col h-full shadow-[0_30px_60px_rgba(0,33,71,0.15)] relative overflow-visible transform md:scale-105 z-20">
+                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-600 text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
                     🔥 MAIS VENDIDO
                   </div>
 
-                  <div className="bg-primary py-10 px-8 text-center rounded-t-[1.5rem]">
-                    <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground">SUPER OFERTA</h3>
+                  <div className="bg-[#002147] py-10 px-8 text-center rounded-t-[1.5rem]">
+                    <h3 className="text-3xl md:text-5xl font-headline font-black text-white">SUPER OFERTA</h3>
                   </div>
 
                   <div className="p-8 md:p-10 flex-1 relative z-10 space-y-6">
@@ -452,7 +452,7 @@ export default function SalesPage() {
                         { text: "Suporte e Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> }
                       ].map((item, i) => (
-                        <div key={i} className="flex items-center gap-4 text-left bg-background p-4 rounded-2xl shadow-sm border border-primary/10">
+                        <div key={i} className="flex items-center gap-4 text-left bg-background p-4 rounded-2xl shadow-sm border border-[#002147]/10">
                           {item.icon}
                           <span className="font-black text-base md:text-lg text-foreground">{item.text}</span>
                         </div>
@@ -460,21 +460,21 @@ export default function SalesPage() {
                     </div>
                   </div>
 
-                  <div className="p-8 md:p-12 bg-primary/5 space-y-6 text-center relative z-10 border-t border-primary/20">
+                  <div className="p-8 md:p-12 bg-[#002147]/5 space-y-6 text-center relative z-10 border-t border-[#002147]/20">
                     <div className="space-y-1">
                       <span className="text-muted-foreground line-through text-lg font-bold">De R$ 127,00 por</span>
-                      <div className="text-7xl md:text-8xl font-headline font-black text-accent drop-shadow-sm">R$ 27,00</div>
+                      <div className="text-7xl md:text-8xl font-headline font-black text-success drop-shadow-sm">R$ 27,00</div>
                     </div>
                     <Button 
                       onClick={() => handleCheckoutRedirect()}
                       size="lg" 
-                      className="h-16 md:h-20 w-full text-lg md:text-2xl font-black bg-accent text-white hover:bg-accent/90 rounded-full shadow-[0_15px_40px_rgba(0,128,255,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
+                      className="h-16 md:h-20 w-full text-lg md:text-2xl font-black bg-success text-white hover:bg-success/90 rounded-full shadow-[0_15px_40px_rgba(51,168,31,0.4)] transition-all hover:scale-105 active:scale-95 animate-pulse-cta"
                     >
                       QUERO A SUPER OFERTA
                     </Button>
                     <div className="flex justify-center">
-                      <div className="flex items-center gap-2 text-success font-black text-sm md:text-base">
-                        <Lock className="w-5 h-5" />
+                      <div className="flex items-center gap-2 font-black text-sm md:text-base text-black">
+                        <Lock className="w-5 h-5 text-success" />
                         <span>Acesso imediato • Pagamento 100% Seguro</span>
                       </div>
                     </div>
