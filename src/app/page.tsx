@@ -64,16 +64,17 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION - LIGHT PATTERN BACKGROUND */}
-        <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden bg-white">
-           {/* Background Pattern */}
+        {/* HERO SECTION - PATTERN BACKGROUND */}
+        <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden">
+           {/* Background Pattern Overlay */}
            {heroPatternImg && (
              <div 
-               className="absolute inset-0 opacity-80 pointer-events-none"
+               className="absolute inset-0 z-0 pointer-events-none"
                style={{ 
                  backgroundImage: `url('${heroPatternImg}')`,
                  backgroundSize: '400px',
-                 backgroundRepeat: 'repeat'
+                 backgroundRepeat: 'repeat',
+                 opacity: 0.8
                }}
              />
            )}
