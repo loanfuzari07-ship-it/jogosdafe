@@ -98,7 +98,7 @@ export default function SalesPage() {
         {/* HERO SECTION */}
         <section className="w-full bg-gradient-to-b from-blue-200 via-blue-50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image */}
+              {/* Main Image - Removed mix-blend-multiply to keep original colors */}
               <div className="flex justify-center mb-0 mt-0">
                 <div className="relative w-full max-w-5xl aspect-video md:aspect-[16/9]">
                   {heroMainImg ? (
@@ -106,14 +106,14 @@ export default function SalesPage() {
                       src={heroMainImg}
                       alt="Kit Divina Diversão - Crianças na Mesa"
                       fill
-                      className="object-contain mix-blend-multiply"
+                      className="object-contain"
                       priority
                     />
                   ) : null}
                 </div>
               </div>
 
-              {/* Headline with Highlight */}
+              {/* Headline with Highlight starting from "traga-os..." */}
               <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-foreground">
                 Tire seus filhos das telas e <span className="text-accent underline decoration-primary decoration-4 md:decoration-8 underline-offset-4 md:underline-offset-8">traga-os para a mesa com Jesus!</span>
               </h1>
