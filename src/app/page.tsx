@@ -30,7 +30,8 @@ import {
   Puzzle,
   Target,
   MessageCircle,
-  BookOpen
+  BookOpen,
+  Lock
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -415,9 +416,11 @@ export default function SalesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                 
                 {/* PLANO BÁSICO */}
-                <div className="bg-white rounded-[3rem] p-8 md:p-12 border-2 border-border flex flex-col h-full shadow-lg relative overflow-hidden">
-                  <div className="space-y-6 flex-1">
-                    <h3 className="text-3xl md:text-4xl font-headline font-black text-foreground text-center">PLANO BÁSICO</h3>
+                <div className="bg-white rounded-[3rem] p-0 border-2 border-border flex flex-col h-full shadow-lg relative overflow-hidden group hover:border-primary/50 transition-all">
+                  <div className="bg-muted/30 py-8 px-8 border-b border-border text-center">
+                    <h3 className="text-3xl md:text-4xl font-headline font-black text-foreground">PLANO BÁSICO</h3>
+                  </div>
+                  <div className="p-8 md:p-12 flex-1 space-y-6">
                     <div className="space-y-4">
                       {[
                         { text: "+20 Jogos Bíblicos Interativos", icon: <CheckCircle2 className="w-6 h-6 text-muted-foreground shrink-0" /> },
@@ -431,7 +434,7 @@ export default function SalesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-12 space-y-6 text-center">
+                  <div className="p-8 md:p-12 bg-white space-y-6 text-center border-t border-border">
                     <div className="text-5xl md:text-6xl font-headline font-black text-foreground">R$ 10,00</div>
                     <Button 
                       onClick={() => handleCheckoutRedirect()}
@@ -444,18 +447,21 @@ export default function SalesPage() {
                 </div>
 
                 {/* SUPER OFERTA (HIGHLIGHTED) */}
-                <div className="bg-primary/5 rounded-[3rem] p-8 md:p-12 border-8 border-primary flex flex-col h-full shadow-[0_30px_60px_rgba(245,199,61,0.25)] relative overflow-visible transform md:scale-105 z-20">
+                <div className="bg-white rounded-[3rem] p-0 border-8 border-primary flex flex-col h-full shadow-[0_30px_60px_rgba(245,199,61,0.25)] relative overflow-visible transform md:scale-105 z-20">
                   {/* Badge Mais Vendido */}
                   <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-accent text-white font-black px-8 py-2 rounded-full text-lg shadow-xl z-30 animate-pulse whitespace-nowrap">
                     🔥 MAIS VENDIDO
                   </div>
 
-                  <div className="space-y-6 flex-1 relative z-10">
-                    <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground text-center">SUPER OFERTA</h3>
-                    
+                  <div className="bg-primary py-10 px-8 text-center rounded-t-[1.5rem]">
+                    <h3 className="text-3xl md:text-5xl font-headline font-black text-foreground">SUPER OFERTA</h3>
+                  </div>
+
+                  <div className="p-8 md:p-10 flex-1 relative z-10 space-y-6">
                     <div className="space-y-4">
                       {[
-                        { text: "+30 Jogos Bíblicos Para Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "+20 Jogos Bíblicos Interativos", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
+                        { text: "Guia Simples de Como Imprimir", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Albúm de Figurinhas Heróis da Fé", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Meu Primeiro Guia de Oração", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "BÔNUS: Cartões de Memorização Bíblica", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
@@ -463,7 +469,7 @@ export default function SalesPage() {
                         { text: "Suporte e Acesso Vitalício", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> },
                         { text: "30 Dias de Garantia", icon: <CheckCircle2 className="w-6 h-6 text-success shrink-0" /> }
                       ].map((item, i) => (
-                        <div key={i} className="flex items-center gap-4 text-left bg-white p-4 rounded-2xl shadow-sm border border-primary/10">
+                        <div key={i} className="flex items-center gap-4 text-left bg-background p-4 rounded-2xl shadow-sm border border-primary/10">
                           {item.icon}
                           <span className="font-black text-base md:text-lg text-foreground">{item.text}</span>
                         </div>
@@ -471,7 +477,7 @@ export default function SalesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-12 space-y-6 text-center relative z-10">
+                  <div className="p-8 md:p-12 bg-primary/5 space-y-6 text-center relative z-10 border-t border-primary/20">
                     <div className="space-y-1">
                       <span className="text-muted-foreground line-through text-lg font-bold">De R$ 127,00 por</span>
                       <div className="text-7xl md:text-8xl font-headline font-black text-accent drop-shadow-sm">R$ 27,00</div>
@@ -485,8 +491,8 @@ export default function SalesPage() {
                     </Button>
                     <div className="flex justify-center">
                       <div className="flex items-center gap-2 text-success font-black text-sm md:text-base">
-                        <ShieldCheck className="w-5 h-5" />
-                        <span>Acesso imediato e seguro</span>
+                        <Lock className="w-5 h-5" />
+                        <span>Acesso imediato • Pagamento 100% Seguro</span>
                       </div>
                     </div>
                   </div>
