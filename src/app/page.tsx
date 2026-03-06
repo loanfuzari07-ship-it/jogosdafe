@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -163,7 +162,7 @@ export default function SalesPage() {
                     <div className="bg-primary text-white p-4 rounded-2xl shadow-lg">
                       <Dices className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">🎲 Memória e Associação</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Memória e Associação</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -187,7 +186,7 @@ export default function SalesPage() {
                     <div className="bg-accent text-white p-4 rounded-2xl shadow-lg">
                       <Brain className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">🧠 Perguntas e Descoberta</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Perguntas e Descoberta</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -213,7 +212,7 @@ export default function SalesPage() {
                     <div className="bg-secondary text-foreground p-4 rounded-2xl shadow-lg">
                       <Target className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">🎯 Clássicos Bíblicos</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos Clássicos Adaptados para a Bíblia</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
@@ -237,7 +236,7 @@ export default function SalesPage() {
                     <div className="bg-success text-white p-4 rounded-2xl shadow-lg">
                       <Puzzle className="w-8 h-8" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">🧩 Atividade e Desafios</h3>
+                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Jogos de Atividade e Desafios</h3>
                   </div>
                   <ul className="grid grid-cols-1 gap-4">
                     {[
