@@ -78,7 +78,7 @@ export default function SalesPage() {
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
-  const bonus4Img = PlaceHolderImages.find(img => img.id === 'bonus-4')?.imageUrl;
+  const bonus4Img = "https://imgur.com/MM4tHfR";
   const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
   const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
@@ -90,9 +90,9 @@ export default function SalesPage() {
         {/* HERO SECTION */}
         <section className="w-full bg-gradient-to-b from-blue-200 via-blue-50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image */}
-              <div className="flex justify-center mb-0 mt-0">
-                <div className="relative w-full max-w-5xl aspect-video md:aspect-[16/9]">
+              {/* Main Image - Full width on mobile */}
+              <div className="flex justify-center mb-0 mt-0 -mx-4 md:mx-0">
+                <div className="relative w-full max-w-5xl aspect-[4/3] md:aspect-[16/9]">
                   {heroMainImg ? (
                     <Image 
                       src={heroMainImg}
