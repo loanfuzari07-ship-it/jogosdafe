@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -68,6 +69,7 @@ export default function SalesPage() {
 
   const logoImg = PlaceHolderImages.find(img => img.id === 'logo-imgur')?.imageUrl;
   const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl;
+  const footerBrandImg = PlaceHolderImages.find(img => img.id === 'footer-brand')?.imageUrl;
   
   // Vitrine Images
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
@@ -139,107 +141,25 @@ export default function SalesPage() {
               </div>
 
               <div className="text-center space-y-6">
-                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">São +20 jogos pra se divertir muito em família</h2>
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-foreground px-4">O Kit Jogos da Fé foi criado exatamente para:</h2>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 px-4">
-                {/* Category 1: Memória e Associação */}
-                <div className="bg-primary/5 p-10 rounded-[3rem] border-2 border-primary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-primary text-white p-4 rounded-2xl shadow-lg">
-                      <Dices className="w-8 h-8" />
+                {[
+                  "Tornar o aprendizado da Bíblia mais interessante",
+                  "Criar momentos especiais em família",
+                  "Diminuir drasticamente o tempo de tela",
+                  "Ensinar valores cristãos de forma leve e natural"
+                ].map((benefit, i) => (
+                  <div key={i} className="flex flex-col items-center text-center gap-6 bg-background p-10 md:p-14 rounded-[3rem] shadow-xl border-2 border-secondary/10 group hover:bg-secondary/5 transition-all">
+                    <div className="bg-secondary text-white p-4 rounded-[2rem] shadow-lg group-hover:scale-110 transition-transform">
+                      <CheckCircle2 className="w-8 h-8 md:w-12 md:h-12" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Memória e Associação</h3>
+                    <span className="font-black text-xl md:text-3xl text-foreground leading-tight">
+                      {benefit}
+                    </span>
                   </div>
-                  <ul className="grid grid-cols-1 gap-4">
-                    {[
-                      "Jogo da Memória Versículos",
-                      "Jogos da Memória – Casais Bíblicos",
-                      "Mico Bíblico",
-                      "Mico Bíblico Casais",
-                      "Dominó – Milagres de Jesus"
-                    ].map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 font-bold text-lg text-foreground/80 leading-tight">
-                        <div className="w-2.5 h-2.5 bg-primary rounded-full shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Category 2: Perguntas e Descoberta */}
-                <div className="bg-accent/5 p-10 rounded-[3rem] border-2 border-accent/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-accent text-white p-4 rounded-2xl shadow-lg">
-                      <Brain className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Perguntas e Descoberta</h3>
-                  </div>
-                  <ul className="grid grid-cols-1 gap-4">
-                    {[
-                      "Quem Sou Eu Bíblico",
-                      "Quem Sou Eu Casais",
-                      "Que Livro é Esse",
-                      "Quiz Bíblico",
-                      "Tá na Bíblia",
-                      "Verdade ou Mentira Bíblico",
-                      "Jogo das 3 Pistas"
-                    ].map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 font-bold text-lg text-foreground/80 leading-tight">
-                        <div className="w-2.5 h-2.5 bg-accent rounded-full shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Category 3: Clássicos da Bíblia */}
-                <div className="bg-secondary/10 p-10 rounded-[3rem] border-2 border-secondary/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-secondary text-foreground p-4 rounded-2xl shadow-lg">
-                      <Target className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Clássicos da Bíblia</h3>
-                  </div>
-                  <ul className="grid grid-cols-1 gap-4">
-                    {[
-                      "Bingo de Jesus",
-                      "Jogo da Velha",
-                      "Uno Bíblico",
-                      "Super Trunfo Livros",
-                      "Siga a Cristo"
-                    ].map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 font-bold text-lg text-foreground/80 leading-tight">
-                        <div className="w-2.5 h-2.5 bg-secondary rounded-full shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Category 4: Atividade e Desafios */}
-                <div className="bg-success/5 p-10 rounded-[3rem] border-2 border-success/10 shadow-xl space-y-6 hover:translate-y-[-5px] transition-transform">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-success text-white p-4 rounded-2xl shadow-lg">
-                      <Puzzle className="w-8 h-8" />
-                    </div>
-                    <h3 className="text-2xl md:text-3xl font-headline font-black text-foreground">Atividade e Desafios</h3>
-                  </div>
-                  <ul className="grid grid-cols-1 gap-4">
-                    {[
-                      "Biblicamente",
-                      "Encontre – Spot It",
-                      "Jogo das Emoções Bíblicas",
-                      "Passatempo Bíblico",
-                      "Quebra-Cabeças"
-                    ].map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 font-bold text-lg text-foreground/80 leading-tight">
-                        <div className="w-2.5 h-2.5 bg-success rounded-full shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                ))}
               </div>
            </div>
         </section>
@@ -305,30 +225,6 @@ export default function SalesPage() {
                     Todos os jogos vem com manual e instruções de como jogar, simples e fácil.
                   </p>
                 </div>
-              </div>
-           </div>
-        </section>
-
-        {/* BENEFITS */}
-        <section className="w-full bg-white py-16 md:py-24 px-4">
-           <div className="max-w-6xl mx-auto space-y-12 md:space-y-20">
-              <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">O Kit Jogos da Fé foi criado exatamente para:</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-                {[
-                  "Tornar o aprendizado da Bíblia mais interessante",
-                  "Criar momentos especiais em família",
-                  "Diminuir drasticamente o tempo de tela",
-                  "Ensinar valores cristãos de forma leve e natural"
-                ].map((benefit, i) => (
-                  <div key={i} className="flex flex-col items-center text-center gap-6 bg-background p-10 md:p-14 rounded-[3rem] shadow-xl border-2 border-secondary/10 group hover:bg-secondary/5 transition-all">
-                    <div className="bg-secondary text-white p-4 rounded-[2rem] shadow-lg group-hover:scale-110 transition-transform">
-                      <CheckCircle2 className="w-8 h-8 md:w-12 md:h-12" />
-                    </div>
-                    <span className="font-black text-xl md:text-3xl text-foreground leading-tight">
-                      {benefit}
-                    </span>
-                  </div>
-                ))}
               </div>
            </div>
         </section>
@@ -573,19 +469,18 @@ export default function SalesPage() {
 
         {/* Footer */}
         <footer className="w-full bg-accent py-16 md:py-24 px-4 text-white space-y-12">
-           <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-4">
-              <div className="relative w-20 h-20 md:w-24 md:h-24">
-                {logoImg ? (
+           <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-6">
+              <div className="relative w-full max-w-[300px] aspect-[3/1]">
+                {footerBrandImg ? (
                   <Image 
-                    src={logoImg}
-                    alt="Logo Kit Divina Diversão"
+                    src={footerBrandImg}
+                    alt="Kit Divina Diversão"
                     fill
                     className="object-contain"
                   />
                 ) : null}
               </div>
               <div className="space-y-2">
-                <p className="font-black text-white font-headline text-4xl md:text-5xl">Kit Divina Diversão</p>
                 <p className="text-lg font-bold">© 2026 Todos os direitos reservados.</p>
                 <p className="text-sm font-medium opacity-80">Ensinando a Palavra de forma divertida e em família.</p>
               </div>

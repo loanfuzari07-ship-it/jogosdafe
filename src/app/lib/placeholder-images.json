@@ -130,7 +130,7 @@
     {
       "id": "bonus-4",
       "description": "6 Jogos Bíblicos Online Interativos",
-      "imageUrl": "https://i.imgur.com/ANZB76K.png",
+      "imageUrl": "https://i.imgur.com/MM4tHfR.png",
       "imageHint": "online games"
     },
     {
@@ -156,6 +156,12 @@
       "description": "Depoimentos de clientes",
       "imageUrl": "https://i.imgur.com/FemZeF5.png",
       "imageHint": "customer reviews"
+    },
+    {
+      "id": "footer-brand",
+      "description": "Logo footer brand",
+      "imageUrl": "https://i.imgur.com/aBcmwGS.png",
+      "imageHint": "bible logo footer"
     }
   ]
 }

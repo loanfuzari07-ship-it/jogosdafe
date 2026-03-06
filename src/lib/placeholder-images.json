@@ -155,6 +155,12 @@
       "description": "Depoimentos de clientes",
       "imageUrl": "https://i.imgur.com/FemZeF5.png",
       "imageHint": "customer reviews"
+    },
+    {
+      "id": "footer-brand",
+      "description": "Logo footer brand",
+      "imageUrl": "https://i.imgur.com/aBcmwGS.png",
+      "imageHint": "bible logo footer"
     }
   ]
 }
