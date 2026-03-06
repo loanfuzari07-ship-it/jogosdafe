@@ -254,12 +254,6 @@ export default function SalesPage() {
                   </ul>
                 </div>
               </div>
-
-              <div className="text-center pt-8 space-y-8">
-                <p className="text-2xl md:text-4xl font-headline font-black text-accent animate-bounce">
-                  E muito mais diversão em família!
-                </p>
-              </div>
            </div>
         </section>
 
