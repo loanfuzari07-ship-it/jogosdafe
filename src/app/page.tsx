@@ -50,6 +50,7 @@ export default function SalesPage() {
   if (!isMounted) return null;
 
   const heroMainImg = PlaceHolderImages.find(img => img.id === 'hero-main-new')?.imageUrl;
+  const heroPatternImg = PlaceHolderImages.find(img => img.id === 'hero-pattern')?.imageUrl;
   const footerBrandImg = PlaceHolderImages.find(img => img.id === 'footer-brand')?.imageUrl;
   const vitrineImages = PlaceHolderImages.filter(img => img.id.startsWith('vitrine-'));
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
@@ -63,9 +64,21 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION - SOLID NAVY BLUE */}
-        <section className="w-full bg-[#002147] pt-4 pb-16 md:pt-8 md:pb-24 px-4">
-           <div className="max-w-7xl mx-auto text-center space-y-8 md:space-y-10">
+        {/* HERO SECTION - SOLID NAVY BLUE WITH PATTERN */}
+        <section className="relative w-full bg-[#002147] pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden">
+           {/* Background Pattern Overlay */}
+           {heroPatternImg && (
+             <div 
+               className="absolute inset-0 opacity-10 pointer-events-none"
+               style={{ 
+                 backgroundImage: `url('${heroPatternImg}')`,
+                 backgroundSize: '300px',
+                 backgroundRepeat: 'repeat'
+               }}
+             />
+           )}
+           
+           <div className="relative z-10 max-w-7xl mx-auto text-center space-y-8 md:space-y-10">
               {/* Main Image - Full width on mobile, larger on desktop */}
               <div className="flex justify-center mb-0 mt-0 -mx-4 md:mx-0">
                 <div className="relative w-full max-w-none md:max-w-6xl aspect-[4/3] md:aspect-[16/9]">

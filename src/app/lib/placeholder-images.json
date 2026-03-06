@@ -26,6 +26,12 @@
       "imageHint": "children bible"
     },
     {
+      "id": "hero-pattern",
+      "description": "Padrão de fundo para a seção hero",
+      "imageUrl": "https://i.imgur.com/gDSB7iR.png",
+      "imageHint": "playful pattern"
+    },
+    {
       "id": "logo-imgur",
       "description": "Logo do projeto Divina Diversão",
       "imageUrl": "https://i.imgur.com/kCt4367.png",
