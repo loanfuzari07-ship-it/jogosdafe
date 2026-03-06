@@ -597,9 +597,9 @@ export default function SalesPage() {
               <div className="space-y-6 text-center md:text-left">
                 <h4 className="text-lg font-black uppercase tracking-widest opacity-60">Suporte</h4>
                 <ul className="space-y-4">
-                  <li className="flex items-center justify-center md:justify-start gap-4 text-xl md:text-2xl font-bold">
-                    <Mail className="w-6 h-6 shrink-0" />
-                    <span className="break-all">suporte.sabidinhokids@gmail.com</span>
+                  <li className="flex items-center justify-center md:justify-start gap-3 text-base sm:text-xl md:text-2xl font-bold">
+                    <Mail className="w-5 h-5 md:w-6 md:h-6 shrink-0" />
+                    <span className="break-words">suporte.sabidinhokids@gmail.com</span>
                   </li>
                   <li className="flex items-center justify-center md:justify-start gap-4 text-xl md:text-2xl font-bold">
                     <HelpCircle className="w-6 h-6 shrink-0" />
