@@ -13,7 +13,10 @@ import {
   Mail,
   Sparkles,
   Lock,
-  Info
+  Info,
+  Brain,
+  Dices,
+  Puzzle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -110,6 +113,113 @@ export default function SalesPage() {
                        ) : null}
                     </div>
                   ))}
+                </div>
+              </div>
+
+              {/* DETAILED GAMES LIST SECTION */}
+              <div className="space-y-12 md:space-y-16">
+                <h2 className="text-3xl md:text-6xl font-headline font-black text-center text-foreground px-4">
+                  São +20 jogos pra se divertir muito em família
+                </h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                  {/* Memória e Associação */}
+                  <div className="bg-[#FFFCEB] p-8 md:p-10 rounded-[3rem] shadow-sm border border-yellow-100 flex flex-col gap-6">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-[#F5C73D] p-3 rounded-full text-white">
+                        <Brain className="w-6 h-6 md:w-8 md:h-8" />
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-headline font-black">Memória e Associação</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      {[
+                        "Jogo da Memória Versículos",
+                        "Jogos da Memória – Casais Bíblicos",
+                        "Mico Bíblico",
+                        "Mico Bíblico Casais",
+                        "Dominó – Milagres de Jesus"
+                      ].map((game, i) => (
+                        <li key={i} className="flex items-start gap-3 text-lg md:text-xl font-bold text-foreground/80">
+                          <div className="w-2 h-2 rounded-full bg-[#F5C73D] mt-2.5 shrink-0" />
+                          {game}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Perguntas e Descoberta */}
+                  <div className="bg-[#F0F7FF] p-8 md:p-10 rounded-[3rem] shadow-sm border border-blue-100 flex flex-col gap-6">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-[#0080FF] p-3 rounded-full text-white">
+                        <HelpCircle className="w-6 h-6 md:w-8 md:h-8" />
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-headline font-black">Perguntas e Descoberta</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      {[
+                        "Quem Sou Eu Bíblico",
+                        "Quem Sou Eu Casais",
+                        "Que Livro é Esse",
+                        "Quiz Bíblico",
+                        "Tá na Bíblia",
+                        "Verdade ou Mentira Bíblico",
+                        "Jogo das 3 Pistas"
+                      ].map((game, i) => (
+                        <li key={i} className="flex items-start gap-3 text-lg md:text-xl font-bold text-foreground/80">
+                          <div className="w-2 h-2 rounded-full bg-[#0080FF] mt-2.5 shrink-0" />
+                          {game}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Clássicos da Bíblia */}
+                  <div className="bg-[#F7FBEB] p-8 md:p-10 rounded-[3rem] shadow-sm border border-secondary/20 flex flex-col gap-6">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-[#BDE630] p-3 rounded-full text-foreground">
+                        <Dices className="w-6 h-6 md:w-8 md:h-8" />
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-headline font-black">Clássicos da Bíblia</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      {[
+                        "Bingo de Jesus",
+                        "Jogo da Velha",
+                        "Uno Bíblico",
+                        "Super Trunfo Livros",
+                        "Siga a Cristo"
+                      ].map((game, i) => (
+                        <li key={i} className="flex items-start gap-3 text-lg md:text-xl font-bold text-foreground/80">
+                          <div className="w-2 h-2 rounded-full bg-[#BDE630] mt-2.5 shrink-0" />
+                          {game}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Atividade e Desafios */}
+                  <div className="bg-[#F0F9F0] p-8 md:p-10 rounded-[3rem] shadow-sm border border-green-100 flex flex-col gap-6">
+                    <div className="flex items-center gap-4">
+                      <div className="bg-[#33A81F] p-3 rounded-full text-white">
+                        <Puzzle className="w-6 h-6 md:w-8 md:h-8" />
+                      </div>
+                      <h3 className="text-2xl md:text-3xl font-headline font-black">Atividade e Desafios</h3>
+                    </div>
+                    <ul className="space-y-3">
+                      {[
+                        "Biblicamente",
+                        "Encontre – Spot It",
+                        "Jogo das Emoções Bíblicas",
+                        "Passatempo Bíblico",
+                        "Quebra-Cabeças"
+                      ].map((game, i) => (
+                        <li key={i} className="flex items-start gap-3 text-lg md:text-xl font-bold text-foreground/80">
+                          <div className="w-2 h-2 rounded-full bg-[#33A81F] mt-2.5 shrink-0" />
+                          {game}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
 
