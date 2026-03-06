@@ -127,46 +127,16 @@
       "imageHint": "bible memory cards"
     },
     {
+      "id": "bonus-4",
+      "description": "6 Jogos Bíblicos Online Interativos",
+      "imageUrl": "https://i.imgur.com/MM4tHfR.png",
+      "imageHint": "online games"
+    },
+    {
       "id": "hero-new-imgur",
       "description": "Nova imagem Hero da página inicial",
       "imageUrl": "https://i.imgur.com/5O1BtKA.png",
       "imageHint": "biblical games kit"
-    },
-    {
-      "id": "online-game-1",
-      "description": "Jogo Online A Criação de Deus",
-      "imageUrl": "https://i.imgur.com/CSVdaQM.png",
-      "imageHint": "creation story"
-    },
-    {
-      "id": "online-game-2",
-      "description": "Jogo Online Caim e Abel",
-      "imageUrl": "https://i.imgur.com/P0vS2Tp.png",
-      "imageHint": "biblical story"
-    },
-    {
-      "id": "online-game-3",
-      "description": "Jogo Online Noé e a Arca",
-      "imageUrl": "https://i.imgur.com/dCLCfxJ.png",
-      "imageHint": "noah ark"
-    },
-    {
-      "id": "online-game-4",
-      "description": "Jogo Online Abraão",
-      "imageUrl": "https://i.imgur.com/dCLCfxJ.png",
-      "imageHint": "desert landscape"
-    },
-    {
-      "id": "online-game-5",
-      "description": "Jogo Online Esaú e Jacó",
-      "imageUrl": "https://i.imgur.com/mfKz5TN.png",
-      "imageHint": "mountains fields"
-    },
-    {
-      "id": "online-game-6",
-      "description": "Jogo Online José do Egito",
-      "imageUrl": "https://i.imgur.com/r3RfxPw.png",
-      "imageHint": "ancient egypt"
     },
     {
       "id": "offer-display",
