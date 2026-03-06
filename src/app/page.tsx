@@ -64,24 +64,24 @@ export default function SalesPage() {
     <div className="min-h-screen flex flex-col relative overflow-hidden bg-white">
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
-        {/* HERO SECTION - SOLID NAVY BLUE WITH PATTERN */}
-        <section className="relative w-full bg-[#002147] pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden">
-           {/* Background Pattern Overlay */}
+        {/* HERO SECTION - LIGHT PATTERN BACKGROUND */}
+        <section className="relative w-full pt-4 pb-16 md:pt-8 md:pb-24 px-4 overflow-hidden bg-white">
+           {/* Background Pattern */}
            {heroPatternImg && (
              <div 
-               className="absolute inset-0 opacity-10 pointer-events-none"
+               className="absolute inset-0 opacity-30 pointer-events-none"
                style={{ 
                  backgroundImage: `url('${heroPatternImg}')`,
-                 backgroundSize: '300px',
+                 backgroundSize: '400px',
                  backgroundRepeat: 'repeat'
                }}
              />
            )}
            
            <div className="relative z-10 max-w-7xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image - Full width on mobile, larger on desktop */}
+              {/* Main Image */}
               <div className="flex justify-center mb-0 mt-0 -mx-4 md:mx-0">
-                <div className="relative w-full max-w-none md:max-w-6xl aspect-[4/3] md:aspect-[16/9]">
+                <div className="relative w-full max-w-6xl aspect-[4/3] md:aspect-[16/9]">
                   {heroMainImg ? (
                     <Image 
                       src={heroMainImg}
@@ -95,12 +95,12 @@ export default function SalesPage() {
               </div>
 
               {/* Headline */}
-              <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-white px-2">
-                Tire seus filhos das telas e <span className="text-primary block md:inline mt-2 md:mt-0">traga-os para a mesa com Jesus!</span>
+              <h1 className="text-4xl md:text-7xl font-headline font-black leading-tight text-[#002147] px-2 drop-shadow-sm">
+                Tire seus filhos das telas e <span className="text-accent block md:inline mt-2 md:mt-0">traga-os para a mesa com Jesus!</span>
               </h1>
 
               {/* Subheadline */}
-              <p className="text-xl md:text-3xl text-white/80 font-bold max-w-4xl mx-auto leading-relaxed px-4">
+              <p className="text-xl md:text-3xl text-[#002147]/80 font-bold max-w-4xl mx-auto leading-relaxed px-4">
                 Transforme o tempo em família no momento mais esperado do dia e ensine os valores bíblicos através da diversão.
               </p>
            </div>
