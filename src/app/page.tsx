@@ -69,7 +69,7 @@ export default function SalesPage() {
            {/* Background Pattern */}
            {heroPatternImg && (
              <div 
-               className="absolute inset-0 opacity-30 pointer-events-none"
+               className="absolute inset-0 opacity-100 pointer-events-none"
                style={{ 
                  backgroundImage: `url('${heroPatternImg}')`,
                  backgroundSize: '400px',
