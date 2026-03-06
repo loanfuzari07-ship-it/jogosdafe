@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -77,8 +78,7 @@ export default function SalesPage() {
   const bonus1Img = PlaceHolderImages.find(img => img.id === 'bonus-1')?.imageUrl;
   const bonus2Img = PlaceHolderImages.find(img => img.id === 'bonus-2')?.imageUrl;
   const bonus3Img = PlaceHolderImages.find(img => img.id === 'bonus-3')?.imageUrl;
-  const bonus4Img = "https://i.imgur.com/MM4tHfR.png";
-  const offerDisplayImg = PlaceHolderImages.find(img => img.id === 'offer-display')?.imageUrl;
+  const bonus4Img = PlaceHolderImages.find(img => img.id === 'bonus-4')?.imageUrl;
   const guaranteeBadgeImg = PlaceHolderImages.find(img => img.id === 'guarantee-badge')?.imageUrl;
   const testimonialsImg = PlaceHolderImages.find(img => img.id === 'testimonials-full')?.imageUrl;
 
@@ -467,7 +467,7 @@ export default function SalesPage() {
         </section>
 
         {/* Footer */}
-        <footer className="w-full bg-accent py-16 md:py-24 px-4 text-white space-y-12">
+        <footer className="w-full bg-[#002147] py-16 md:py-24 px-4 text-white space-y-12">
            <div className="max-w-6xl mx-auto flex flex-col items-center text-center gap-6">
               <div className="relative w-full max-w-[300px] aspect-[3/1]">
                 {footerBrandImg ? (
