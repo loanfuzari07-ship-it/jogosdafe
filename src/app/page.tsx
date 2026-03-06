@@ -96,9 +96,9 @@ export default function SalesPage() {
       <main className="flex-1 w-full mx-auto flex flex-col items-center max-w-none">
         
         {/* HERO SECTION */}
-        <section className="w-full bg-gradient-to-b from-[#5D4037]/15 via-[#5D4037]/5 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
+        <section className="w-full bg-gradient-to-b from-orange-100 via-orange-50/50 to-white pt-4 pb-16 md:pt-8 md:pb-24 px-4">
            <div className="max-w-5xl mx-auto text-center space-y-8 md:space-y-10">
-              {/* Main Image - Size Real with Blend Mode */}
+              {/* Main Image - Size Real with Blend Mode to remove white background */}
               <div className="flex justify-center mb-0 mt-0">
                 <div className="relative w-full max-w-4xl aspect-video md:aspect-[16/9]">
                   {heroMainImg && (
